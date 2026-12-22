@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Éclat — Une carte pour toi"><meta property="og:description" content="Ouvre ta carte personnalisée, animée et musicale."><meta property="og:image" content="https://gracielmawala-cell.github.io/eclat/partage/christmas.png"><meta property="og:type" content="website"><meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
 <title>Éclat — Cartes de vœux</title>
-<link rel="stylesheet" href="style.css?v=studio-20261222">
+<link rel="stylesheet" href="style.css?v=transco-20261222">
 </head>
 <body>
 <header class="header"><div class="shell head-inner">
@@ -56,8 +56,9 @@
 <option value="sugar-plum">Dance of the Sugar Plum Fairy</option><option value="silent-night">Douce nuit (Silent Night)</option><option value="first-noel">The First Noel</option>
 </optgroup><optgroup label="Ambiance congolaise — instrumental original">
 <option value="fete-kinshasa">Fête à Kinshasa · instrumental Éclat</option>
-</optgroup><optgroup label="Ambiance congolaise — lecteurs officiels">
-<option value="lelo">Transco Léopard × Tidiane Mario — Lelo</option><option value="mulunge">Rebo × Transco Léopard — Mulunge</option><option value="auditorat">Transco Léopard — Auditorat Diabo</option><option value="grand-monde">Transco Léopard — Grand Monde</option><option value="eloko">Fally Ipupa — Eloko Oyo</option><option value="yo-pe">Innoss’B — Yo Pe</option><option value="loi">Koffi Olomidé — Loi</option><option value="yolele">Papa Wemba — Yolele</option>
+</optgroup><optgroup label="Transco Léopard — lecteurs audio">
+<option value="lelo">Transco Léopard × Tidiane Mario — Lelo</option><option value="mulunge">Rebo × Transco Léopard — Mulunge</option><option value="auditorat">Transco Léopard — Auditorat Diabo</option><option value="grand-monde">Transco Léopard — Grand Monde</option><option value="bilolo">Transco Léopard — Bilolo</option><option value="likolo">Transco Léopard — Likolo</option>
+</optgroup><optgroup label="Autres artistes congolais — lecteurs officiels"><option value="eloko">Fally Ipupa — Eloko Oyo</option><option value="yo-pe">Innoss’B — Yo Pe</option><option value="loi">Koffi Olomidé — Loi</option><option value="yolele">Papa Wemba — Yolele</option>
 </optgroup></select>
 <div class="custom-music hidden" id="customMusic">
 <label for="customTitle">Titre et artiste</label><input id="customTitle" maxlength="100" placeholder="Ex. Ma sélection — Graciel MAWALA">
@@ -81,7 +82,7 @@
 <div class="trim-numbers"><label for="trimStartSec">Début (sec.)<input type="number" id="trimStartSec" min="0" max="1" step=".1" value="0" disabled></label><label for="trimEndSec">Fin (sec.)<input type="number" id="trimEndSec" min="0" max="1" step=".1" value="1" disabled></label></div>
 <div class="trim-actions"><button type="button" id="listenTrim" class="music-edit-btn" disabled>▶ Écouter l’extrait</button><button type="button" id="resetTrim" class="music-edit-btn" disabled>Piste entière</button></div>
 <button id="confirmTrim" type="button" class="primary trim-confirm" disabled>Valider l’extrait</button></dialog></div><p class="music-status" id="previewMusicStatus" role="status"></p><div class="music-edit-actions"><button type="button" id="changeMusic" class="music-edit-btn">Changer la musique</button><button type="button" id="removeMusic" class="music-edit-btn music-remove-btn">Retirer</button></div></div>
-<p class="hint" id="musicHint">Les pistes audio intégrées jouent en arrière-plan dès l’ouverture. Les titres officiels se lancent dans leur lecteur.</p></div>
+<p class="hint" id="musicHint">Les musiques de fond démarrent à l’ouverture. Les chansons de Transco Léopard se lisent dans le lecteur audio de la carte.</p></div>
 <section class="voice-panel" aria-label="Message vocal"><div class="voice-head"><span class="music-emblem" aria-hidden="true">♩</span><div><strong>Message vocal</strong><small>Facultatif · 1 minute maximum</small></div></div>
 <div class="voice-actions"><button type="button" class="music-edit-btn" id="voiceRecord">Enregistrer ma voix</button><button type="button" class="music-edit-btn music-remove-btn hidden" id="voiceStop">■ Arrêter</button><label for="voiceImport" class="music-edit-btn voice-file">Importer une voix<input type="file" id="voiceImport" accept="audio/*,.mp3,.m4a,.wav,.ogg,.webm"></label><button type="button" class="music-edit-btn music-remove-btn hidden" id="voiceRemove">Retirer</button></div>
 <p id="voiceStatus" class="hint" role="status">Aucun message vocal.</p><audio controls id="voicePreview" class="hidden" preload="metadata"></audio>
@@ -163,15 +164,15 @@
 <dialog class="feature-dialog" id="videoDialog" aria-labelledby="videoTitle"><div class="feature-head"><h2 id="videoTitle">Exporter en vidéo</h2><button class="share-close" type="button" id="videoClose" aria-label="Fermer">×</button></div><label for="videoDuration">Durée minimale</label><select id="videoDuration"><option value="10">10 secondes</option><option value="15" selected>15 secondes</option><option value="25">25 secondes</option></select><label class="checkline"><input id="videoSound" type="checkbox" checked> Inclure la musique et le message vocal</label><p class="hint" id="videoHint">La voix est conservée en entier. Le format MP4 ou WebM dépend du navigateur.</p><progress id="videoProgress" value="0" max="100"></progress><p id="videoStatus" class="hint" role="status">L’export se fait sur ton appareil, en temps réel.</p><div class="voice-actions"><button type="button" id="videoStart" class="primary">Créer la vidéo</button><button type="button" id="videoCancel" class="music-edit-btn hidden">Annuler</button></div><a id="videoDownload" class="primary hidden" download>Télécharger la vidéo</a></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="musicAudio" preload="none" loop></audio>
-<script src="music.js?v=studio-20261222"></script>
-<script src="share-codec.js?v=studio-20261222"></script>
+<script src="music.js?v=transco-20261222"></script>
+<script src="share-codec.js?v=transco-20261222"></script>
 <script src="backend-config.js?v=2"></script>
 <script src="backend.js?v=studio-20261222"></script>
 <script src="voice.js?v=studio-20261222"></script>
 <script src="history.js?v=studio-20261222"></script>
 <script src="video.js?v=studio-20261222"></script>
 <script src="festive-3d.js?v=cinema-20261222"></script>
-<script src="app.js?v=cinema-20261222"></script>
+<script src="app.js?v=transco-20261222"></script>
 <script src="controls.js?v=studio-20261222"></script>
 </body>
 </html>

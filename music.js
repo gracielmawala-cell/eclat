@@ -1,6 +1,6 @@
 'use strict';
 /* Public-domain melodies in newly synthesized arrangements + published official players.
-   External video is never loaded before the listener explicitly requests it. */
+   External audio players load only when the listener opens the card or requests preview playback. */
 (() => {
 const catalog={
  'none':{title:'Sans musique',kind:'none'},
@@ -14,10 +14,12 @@ const catalog={
  'silent-night':{title:'Douce nuit (Silent Night)',desc:'Piano doux · arrangement instrumental',kind:'local'},
  'first-noel':{title:'The First Noel',desc:'Piano · arrangement instrumental',kind:'local'},
  'fete-kinshasa':{title:'Fête à Kinshasa',desc:'Instrumental original aux rythmes festifs',kind:'local'},
- 'lelo':{title:'Lelo',desc:'Transco Léopard × Tidiane Mario',kind:'official',video:'Q_JazNlhiU8'},
- 'mulunge':{title:'Mulunge',desc:'Rebo × Transco Léopard',kind:'official',video:'UJIxKxZNEyo'},
- 'auditorat':{title:'Auditorat Diabo',desc:'Transco Léopard',kind:'official',video:'dQOsS3x2n4Q'},
- 'grand-monde':{title:'Grand Monde',desc:'Transco Léopard',kind:'official',video:'zkbRWYiqDrI'},
+ 'lelo':{title:'Lelo',desc:'Transco Léopard × Tidiane Mario',kind:'official',provider:'apple',album:'lelo-feat-tidiane-mario-single/6836793854'},
+ 'mulunge':{title:'Mulunge',desc:'Rebo × Transco Léopard',kind:'official',provider:'audiomack',artist:'rebotchulo',slug:'mulunge'},
+ 'auditorat':{title:'Auditorat Diabo',desc:'Transco Léopard',kind:'official',provider:'audiomack',artist:'transco-leopard',slug:'auditorat-diabo'},
+ 'grand-monde':{title:'Grand Monde',desc:'Transco Léopard',kind:'official',provider:'audiomack',artist:'transco-leopard',slug:'grand-monde'},
+ 'bilolo':{title:'Bilolo',desc:'Transco Léopard',kind:'official',provider:'audiomack',artist:'transco-leopard',slug:'bilolo'},
+ 'likolo':{title:'Likolo',desc:'Transco Léopard',kind:'official',provider:'audiomack',artist:'transco-leopard',slug:'likolo'},
  'eloko':{title:'Eloko Oyo',desc:'Fally Ipupa',kind:'official',video:'T4KNVT2w0mU'},
  'yo-pe':{title:'Yo Pe',desc:'Innoss’B',kind:'official',video:'uJpjHW07mwE'},
  'loi':{title:'Loi',desc:'Koffi Olomidé',kind:'official',video:'ETzJwQlXTsE'},
@@ -54,7 +56,7 @@ function setCustomVisible(){el('customMusic').classList.toggle('hidden',el('musi
 function officialWrap(prefix){return el(prefix+'Official')}
 function openPicker(){const picker=el('musicPicker')||el('music');picker.scrollIntoView({block:'center',behavior:'instant'});picker.focus({preventScroll:true});if(picker.id==='musicPicker')picker.click();else if(typeof picker.showPicker==='function'){try{picker.showPicker()}catch{}}}
 function setChoice(key){const select=el('music');select.value=key;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));}
-function clearOfficial(prefix){const wrap=officialWrap(prefix);wrap.replaceChildren();wrap.classList.add('hidden')}
+function clearOfficial(prefix){const wrap=officialWrap(prefix);wrap.replaceChildren();delete wrap.dataset.provider;wrap.classList.add('hidden')}
 function stopAll(){clearTimer();playRequest++;audio.pause();if('mediaSession' in navigator){try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch{}}try{audio.currentTime=0}catch{};for(const p of ['preview','received']){clearOfficial(p);const b=el(p+'Play');b.setAttribute('aria-pressed','false');b.textContent='▶';b.setAttribute('aria-label','Écouter la musique');el(p+'MusicStatus').textContent=''}playing=false}
 function syncVolume(){for(const p of ['preview','received']){el(p+'Volume').value=Math.round(volume*100);el(p+'VolumeValue').textContent=Math.round(volume*100)+' %'}audio.volume=volume}
 function status(t){el(panel()+'MusicStatus').textContent=t}
@@ -63,17 +65,42 @@ function showTrack(key,context,custom=null,localPreview=false,range=null){
  stopAll();mode=context;current=cleanMusic(key);activeRange=catalog[current].kind==='local'?cleanTrim(context==='preview'?editorRange:range):null;trimDuration=0;trimInvalid=false;audio.loop=!activeRange;el('trimEditor').classList.toggle('hidden',context!=='preview'||catalog[current].kind!=='local');if(context==='preview')syncTrimControls();else updateReceivedTrim();const meta=catalog[current],p=panel(),container=el(context==='preview'?'previewMusic':'recipientMusic');container.classList.toggle('hidden',meta.kind==='none');el(p+'Play').disabled=false;customSource='';
  if(meta.kind==='none'){audio.removeAttribute('src');audio.load();return}
  if(current==='custom'){const info=custom||editorPreview();const safe=cleanCustom(info);customSource=safe?.url||(((context==='preview'||localPreview)&&customBlob)?customBlob:'');el(p+'TrackName').textContent=info.title||'Ma musique';el(p+'TrackDescription').textContent=customSource.startsWith('blob:')?'Fichier local · préécoute uniquement':safe?'Audio intégré · '+new URL(safe.url).hostname:'Ajoute un MP3 ou une adresse audio';el(p+'VolumeLine').classList.remove('hidden');if(context==='received'){el('receivedAudioSettings').classList.remove('hidden');el('receivedAudioSettings').open=false;}if(customSource){audio.preload=context==='preview'?'metadata':'none';audio.src=customSource}else{audio.removeAttribute('src');audio.load();el(p+'Play').disabled=true;el('trimEditor').classList.add('hidden');status('Choisis une piste audio.')}syncVolume();updateButton();return}
- el(p+'TrackName').textContent=meta.title;el(p+'TrackDescription').textContent=meta.desc+(meta.kind==='official'?' · lecteur officiel':'');el(p+'VolumeLine').classList.toggle('hidden',meta.kind!=='local');if(context==='received'){el('receivedAudioSettings').classList.toggle('hidden',meta.kind!=='local');el('receivedAudioSettings').open=false;}
- if(meta.kind==='local'){audio.preload=context==='preview'?'metadata':'none';audio.src='./music/'+current+'.mp3'}else{audio.removeAttribute('src');audio.load();status('Le lecteur officiel s’ouvre sur demande. Tu peux régler le son dans le lecteur.')}syncVolume();updateButton()
+ el(p+'TrackName').textContent=meta.title;el(p+'TrackDescription').textContent=meta.desc+(meta.provider==='audiomack'?' · Audiomack':meta.provider==='apple'?' · aperçu Apple Music':meta.kind==='official'?' · lecteur officiel':'');el(p+'VolumeLine').classList.toggle('hidden',meta.kind!=='local');if(context==='received'){el('receivedAudioSettings').classList.toggle('hidden',meta.kind!=='local');el('receivedAudioSettings').open=false;}
+ if(meta.kind==='local'){audio.preload=context==='preview'?'metadata':'none';audio.src='./music/'+current+'.mp3'}else{audio.removeAttribute('src');audio.load();status(meta.provider?'Écoute ce titre directement dans la carte.':'Le lecteur officiel s’ouvre sur demande. Tu peux régler le son dans le lecteur.')}syncVolume();updateButton()
 }
 async function startLocal(){if(catalog[current].kind!=='local'||trimInvalid||(current==='custom'&&!customSource))return;if(activeRange&&(audio.currentTime<activeRange.start-.08||audio.currentTime>=activeRange.end-.04))seekToStart();const request=++playRequest;try{audio.volume=volume;await audio.play();if(request!==playRequest)return;playing=true;status('');updateButton();scheduleTrim();if(mode==='received'&&'mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:el('receivedTrackName').textContent,artist:'Éclat'});navigator.mediaSession.playbackState='playing'}catch{}}}catch{if(request!==playRequest)return;playing=false;status('Appuie sur Écouter pour lancer la musique.');updateButton()}}
+function openOfficial(){
+ const meta=catalog[current];if(meta.kind!=='official')return;
+ const wrap=officialWrap(panel());if(!wrap.classList.contains('hidden'))return;
+ const frame=document.createElement('iframe');const a=document.createElement('a');a.className='official-link';a.target='_blank';a.rel='noopener noreferrer';
+ const provider=meta.provider||'youtube';wrap.dataset.provider=provider;
+ if(provider==='audiomack'){
+  frame.src='https://audiomack.com/embed/'+meta.artist+'/song/'+meta.slug;
+  frame.title=meta.desc+' — '+meta.title+' (lecteur Audiomack)';
+  frame.allow='autoplay; encrypted-media; fullscreen';frame.setAttribute('scrolling','no');
+  a.href='https://audiomack.com/'+meta.artist+'/song/'+meta.slug;a.textContent='Ouvrir sur Audiomack';
+ }else if(provider==='apple'){
+  frame.src='https://embed.music.apple.com/us/album/'+meta.album;
+  frame.title=meta.desc+' — '+meta.title+' (aperçu Apple Music)';
+  frame.allow='autoplay; encrypted-media';
+  a.href='https://music.apple.com/us/album/'+meta.album;a.textContent='Ouvrir sur Apple Music';
+ }else{
+  frame.src='https://www.youtube-nocookie.com/embed/'+meta.video+'?autoplay=1&playsinline=1&rel=0';
+  frame.title=meta.desc+' — '+meta.title+' (lecteur officiel YouTube)';
+  frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+  a.href='https://www.youtube.com/watch?v='+meta.video;a.textContent='Ouvrir le clip sur YouTube';
+ }
+ frame.allowFullscreen=true;frame.referrerPolicy=provider==='youtube'?'strict-origin-when-cross-origin':'no-referrer';
+ wrap.replaceChildren(frame,a);wrap.classList.remove('hidden');
+ status(provider==='apple'?'Appuie sur Lecture dans le lecteur pour écouter l’aperçu.':provider==='audiomack'?'Appuie sur Lecture dans le lecteur : tu restes dans Éclat.':'Le clip se lit ici. Si nécessaire, utilise le lien du lecteur officiel.');
+ updateButton();
+}
+function openReceivedAudio(){if(mode==='received'&&catalog[current].provider)openOfficial()}
 function toggle(){
  const meta=catalog[current];if(meta.kind==='none')return;
  if(meta.kind==='local'){if(!audio.paused){playRequest++;audio.pause();playing=false;updateButton()}else startLocal();return}
  const wrap=officialWrap(panel());if(!wrap.classList.contains('hidden')){clearOfficial(panel());updateButton();status('Lecteur fermé.');return}
- const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+meta.video+'?autoplay=1&playsinline=1&rel=0';frame.title=meta.desc+' — '+meta.title+' (lecteur officiel YouTube)';frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
- const a=document.createElement('a');a.className='official-link';a.href='https://www.youtube.com/watch?v='+meta.video;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Écouter sur YouTube (clip officiel)';
- wrap.replaceChildren(frame,a);wrap.classList.remove('hidden');status('Si la lecture intégrée est indisponible, utilise le lien du clip officiel.');updateButton();
+ openOfficial();
 }
 for(const p of ['preview','received']){el(p+'Play').addEventListener('click',toggle);el(p+'Volume').addEventListener('input',e=>{volume=Number(e.target.value)/100;syncVolume()})}
 audio.addEventListener('loadedmetadata',readDuration);audio.addEventListener('durationchange',()=>{if(Number.isFinite(audio.duration))readDuration()});audio.addEventListener('timeupdate',enforceTrim);audio.addEventListener('seeked',enforceTrim);audio.addEventListener('ratechange',scheduleTrim);audio.addEventListener('ended',()=>{if(activeRange&&!trimInvalid&&audio.ended){seekToStart();startLocal()}});audio.addEventListener('playing',()=>{playing=true;updateButton();scheduleTrim()});audio.addEventListener('pause',()=>{clearTimer();playing=false;updateButton();if('mediaSession' in navigator){try{navigator.mediaSession.playbackState='paused'}catch{}}});audio.addEventListener('error',()=>{if(catalog[current].kind==='local'){if(mode==='preview')el('trimStatus').textContent='Durée indisponible. Vérifie le fichier ou l’adresse audio.';clearTimer();status(current==='custom'?'Lecture impossible. Vérifie le format ou l’adresse du fichier.':'Piste momentanément indisponible. Réessaie.');playing=false;updateButton()}});
@@ -95,5 +122,5 @@ el('changeMusic').addEventListener('click',openPicker);
 el('removeMusic').addEventListener('click',()=>{setChoice('none');(el('musicPicker')||el('music')).focus({preventScroll:true})});
 if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>{if(mode==='received')startLocal()});navigator.mediaSession.setActionHandler('pause',()=>{playRequest++;audio.pause();playing=false;updateButton()})}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='preview'&&catalog[current].kind==='local'){playRequest++;audio.pause();playing=false;updateButton()}});
-window.EclatMusic={cleanMusic,cleanCustom,cleanTrim,editorTrim,formatTime,sourceFor:(d)=>{const k=cleanMusic(d.music);return k==='custom'?(cleanCustom(d.customMusic)?.url||customBlob):catalog[k].kind==='local'?'./music/'+k+'.mp3':null},editorCustom,editorPreview,canShare,showTrack,stopAll,startLocal,openPicker,kind:k=>catalog[cleanMusic(k)].kind};setCustomVisible();showTrack(el('music').value,'preview');
+window.EclatMusic={cleanMusic,cleanCustom,cleanTrim,editorTrim,formatTime,sourceFor:(d)=>{const k=cleanMusic(d.music);return k==='custom'?(cleanCustom(d.customMusic)?.url||customBlob):catalog[k].kind==='local'?'./music/'+k+'.mp3':null},editorCustom,editorPreview,canShare,showTrack,stopAll,startLocal,openReceivedAudio,openPicker,kind:k=>catalog[cleanMusic(k)].kind};setCustomVisible();showTrack(el('music').value,'preview');
 })();
