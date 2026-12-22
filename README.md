@@ -1,6 +1,6 @@
 # Éclat — Cartes de vœux
 
-Application web statique conçue par Graciel Mawala.
+Application web de cartes personnalisées · GRACIEL.dev.
 
 ## Lancer le projet
 
