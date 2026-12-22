@@ -88,7 +88,7 @@ async function unlocked(token,pass){
 }
 // La création produit une seule fenêtre de partage. Les anciens liens restent lisibles.
 let shareState={items:[],selected:0,variant:'full',protected:false,remoteFailed:false};
-function shareLink(token){const u=new URL('./',location.href);u.hash=token;u.search='';return u.href}
+function shareLink(token){const u=new URL('./',location.href);u.hash=token;u.search=token.startsWith('s')?'?v=3':'';return u.href}
 function activeShare(){const item=shareState.items[shareState.selected];return item?{item,link:shareState.variant==='light'&&item.lightLink?item.lightLink:item.link}:null}
 function refreshShare(){
  const active=activeShare();if(!active)return;const {item,link}=active;

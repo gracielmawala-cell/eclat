@@ -1,4 +1,2 @@
-/* Point de connexion Supabase Éclat.
-   À remplir uniquement avec l'URL du projet et sa clé publique sb_publishable_.
-   Ne jamais publier une clé secrète ou service_role. */
-window.EclatBackendConfig = { url: '', publishableKey: '' };
+/* Éclat — projet Supabase. Clé publique à privilèges limités ; aucun secret côté navigateur. */
+window.EclatBackendConfig = {"url":"https://qrbpcpukgyfdhfoqepch.supabase.co","publishableKey":"sb_publishable_3eDNmqJ-OCUjlSbsVdpnTQ_3gSZ3IDE"};
