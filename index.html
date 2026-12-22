@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
 <title>Éclat — Cartes de vœux</title>
-<link rel="stylesheet" href="style.css?v=gracieldev-20261222">
+<link rel="stylesheet" href="style.css?v=extraits-20261222">
 </head>
 <body>
 <header class="header"><div class="shell head-inner">
@@ -16,8 +16,12 @@
 <section class="intro"><div><div class="eyebrow"><span class="spark">✦</span> ATELIER DE CARTES DE VŒUX</div><h1>Un mot qui<br><em>fait toute la différence.</em></h1><p>Personnalise une carte, ajoute ton message et offre un moment de joie.</p></div><div class="season"><span class="season-icon">✧</span><div><strong id="seasonCount">Les fêtes approchent</strong><span>Une pensée, un sourire.</span></div></div></section>
 <div class="workspace">
 <section class="editor panel" aria-label="Personnalisation">
-<div class="panel-head editor-head"><div><h2>Créer ma carte</h2><span class="muted">Personnalise chaque détail.</span></div><button type="button" class="preview-jump" id="jumpPreview">Voir l’aperçu</button></div>
-<form id="cardForm">
+<div class="panel-head editor-head"><div><h2 id="stepTitle" tabindex="-1">Style de la carte</h2><span class="muted" id="stepDescription">Choisis une occasion et tes couleurs.</span></div><button type="button" class="preview-jump" id="jumpPreview">Voir l’aperçu</button></div>
+<nav class="wizard-progress" aria-label="Étapes de création">
+<button type="button" data-step="1" aria-current="step"><i>1</i><span>Style</span></button><button type="button" data-step="2" disabled><i>2</i><span>Message</span></button><button type="button" data-step="3" disabled><i>3</i><span>Ambiance</span></button><button type="button" data-step="4" disabled><i>4</i><span>Vérifier</span></button>
+</nav>
+<form id="cardForm" novalidate>
+<section class="wizard-step" id="step1" aria-label="Occasion et couleurs">
 <div class="form-section-title"><span>Apparence</span></div>
 <div class="field"><label for="occasion">Occasion</label><select id="occasion"><option value="christmas">Noël</option><option value="newyear">Nouvel An</option><option value="birthday">Anniversaire</option><option value="thanks">Remerciements</option><option value="celebrate">Félicitations</option></select></div>
 <div class="field"><label>Style de la carte</label><div class="theme-picker" id="themes" role="group" aria-label="Style de la carte">
@@ -28,17 +32,19 @@
 <button type="button" class="theme" data-theme="cream" aria-pressed="false"><span class="swatch cream"><b>✺</b></span><span>Or & ivoire</span></button>
 <button type="button" class="theme" data-theme="frost" aria-pressed="false"><span class="swatch frost"><b>❄</b></span><span>Givre</span></button>
 </div></div>
-<div class="form-section-title"><span>Destinataires et message</span></div>
-<div class="two"><div class="field"><label for="sender">Ton prénom</label><input id="sender" maxlength="45" required placeholder="Ex. GRACIEL.dev"></div><div class="field"><label for="recipient">Destinataire(s)</label><input id="recipient" maxlength="400" placeholder="Ex. Marie, Paul" required></div></div>
+</section>
+<section class="wizard-step hidden" id="step2" aria-label="Message et photo"><div class="form-section-title"><span>Destinataires et message</span></div>
+<div class="two"><div class="field"><label for="sender">Ton prénom</label><input id="sender" maxlength="45" required placeholder="Ex. Graciel MAWALA"></div><div class="field"><label for="recipient">Destinataire(s)</label><input id="recipient" maxlength="400" placeholder="Ex. Graciel MAWALA, Marie" required></div></div>
 <p class="hint recipients-hint">Jusqu'à 10 prénoms, séparés par des virgules.</p>
-<div class="field"><div class="label-line"><label for="message">Ton message</label><button class="text-btn" id="suggest" type="button">✦ Idée de message</button></div><textarea id="message" maxlength="400" rows="4" required placeholder="Écris ici les mots qui comptent…"></textarea><div class="char"><span id="count">0</span> / 400</div></div>
+<div class="field"><div class="label-line"><label for="message">Ton message</label><button class="text-btn" id="suggest" type="button">✦ Idée de message</button></div><textarea id="message" maxlength="400" rows="4" required placeholder="Ex. Graciel MAWALA vous souhaite de belles fêtes !"></textarea><div class="char"><span id="count">0</span> / 400</div></div>
 <div class="field"><label for="photo">Photo de la carte (facultatif)</label>
 <div class="photo-drop" id="photoDrop"><input id="photo" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.heic,.heif" aria-describedby="photoStatus">
 <label for="photo" class="upload-label"><span class="upload-icon" aria-hidden="true">＋</span><span><strong>Choisir une photo</strong><small>Depuis ton téléphone ou ton ordinateur</small></span></label>
 <img id="photoThumb" class="photo-thumb hidden" alt="Photo importée"><button id="removePhoto" type="button" class="remove-photo hidden" aria-label="Retirer la photo">×</button></div>
 <p class="hint photo-status" id="photoStatus" role="status">JPG, PNG, WebP · jusqu’à 25 Mo</p>
 <label id="photoShareLabel" class="checkline hidden"><input type="checkbox" id="photoShare" checked> Inclure une miniature de la photo dans le lien</label></div>
-<div class="form-section-title"><span>Ambiance</span></div>
+</section>
+<section class="wizard-step hidden" id="step3" aria-label="Animation et musique"><div class="form-section-title"><span>Ambiance</span></div>
 <div class="field"><label for="effect">Animation de la carte</label><select id="effect"><option value="all">Magie de Noël : neige, cristaux et étincelles</option><option value="snow">Neige en profondeur</option><option value="crystal">Cristaux glacés</option><option value="sparkle">Étoiles et lumières dorées</option><option value="none">Sans animation</option></select></div>
 <div class="field music-field"><label for="music">Musique de la carte</label>
 <select id="music">
@@ -54,7 +60,7 @@
 <option value="lelo">Transco Léopard × Tidiane Mario — Lelo</option><option value="mulunge">Rebo × Transco Léopard — Mulunge</option><option value="auditorat">Transco Léopard — Auditorat Diabo</option><option value="grand-monde">Transco Léopard — Grand Monde</option><option value="eloko">Fally Ipupa — Eloko Oyo</option><option value="yo-pe">Innoss’B — Yo Pe</option><option value="loi">Koffi Olomidé — Loi</option><option value="yolele">Papa Wemba — Yolele</option>
 </optgroup></select>
 <div class="custom-music hidden" id="customMusic">
-<label for="customTitle">Titre et artiste</label><input id="customTitle" maxlength="100" placeholder="Ex. 5ive — Me and My Brother">
+<label for="customTitle">Titre et artiste</label><input id="customTitle" maxlength="100" placeholder="Ex. Ma sélection — Graciel MAWALA">
 <div class="audio-upload"><input id="customFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac"><label for="customFile" class="audio-upload-label"><span class="upload-icon" aria-hidden="true">♫</span><span><strong id="customFileLabel">Choisir un fichier audio</strong><small>Depuis ton appareil · 25 Mo max.</small></span><span class="upload-plus" aria-hidden="true">+</span></label></div>
 <div class="music-edit-actions hidden" id="customFileActions"><button type="button" id="clearCustomFile" class="music-edit-btn">Retirer le fichier</button></div>
 <small id="customFileStatus" class="hint" role="status">Écoute et teste ton fichier localement, sans l’envoyer sur un serveur.</small>
@@ -65,14 +71,29 @@
 <div class="track-main"><span class="music-emblem" aria-hidden="true">♫</span><div class="track-text"><strong id="previewTrackName"></strong><small id="previewTrackDescription"></small></div><button class="music-play" type="button" id="previewPlay" aria-label="Écouter la musique">▶</button></div>
 <div class="volume-line" id="previewVolumeLine"><label for="previewVolume">Volume</label><input type="range" id="previewVolume" min="0" max="100" value="45"><output id="previewVolumeValue">45 %</output></div>
 <div id="previewOfficial" class="official-player hidden"></div>
-<p class="music-status" id="previewMusicStatus" role="status"></p><div class="music-edit-actions"><button type="button" id="changeMusic" class="music-edit-btn">Changer la musique</button><button type="button" id="removeMusic" class="music-edit-btn music-remove-btn">Retirer</button></div></div>
+<div class="trim-editor hidden" id="trimEditor"><button type="button" id="openTrim" class="music-edit-btn trim-trigger">✂ Choisir un extrait <span id="trimBadge">Piste entière</span></button><dialog id="trimDialog" class="trim-dialog" aria-labelledby="trimTitle"><div class="trim-dialog-head"><h2 id="trimTitle" tabindex="-1">Découper la musique</h2><button class="share-close" type="button" id="cancelTrim" aria-label="Fermer sans enregistrer">×</button></div>
+<p class="hint">Sélectionne le début et la fin du passage à jouer en boucle.</p>
+<p class="trim-status" id="trimStatus" role="status">Chargement de la durée…</p>
+<div class="trim-timeline" aria-hidden="true"><span id="trimSelection"></span></div>
+<div class="trim-time-labels"><span>0:00</span><span id="trimDuration">—</span></div>
+<div class="trim-control"><label for="trimStart">Début <output id="trimStartTime">0:00</output></label><input type="range" id="trimStart" min="0" max="1" step=".1" value="0" disabled></div>
+<div class="trim-control"><label for="trimEnd">Fin <output id="trimEndTime">—</output></label><input type="range" id="trimEnd" min="0" max="1" step=".1" value="1" disabled></div>
+<div class="trim-numbers"><label for="trimStartSec">Début (sec.)<input type="number" id="trimStartSec" min="0" max="1" step=".1" value="0" disabled></label><label for="trimEndSec">Fin (sec.)<input type="number" id="trimEndSec" min="0" max="1" step=".1" value="1" disabled></label></div>
+<div class="trim-actions"><button type="button" id="listenTrim" class="music-edit-btn" disabled>▶ Écouter l’extrait</button><button type="button" id="resetTrim" class="music-edit-btn" disabled>Piste entière</button></div>
+<button id="confirmTrim" type="button" class="primary trim-confirm" disabled>Valider l’extrait</button></dialog></div><p class="music-status" id="previewMusicStatus" role="status"></p><div class="music-edit-actions"><button type="button" id="changeMusic" class="music-edit-btn">Changer la musique</button><button type="button" id="removeMusic" class="music-edit-btn music-remove-btn">Retirer</button></div></div>
 <p class="hint" id="musicHint">Les pistes audio intégrées jouent en arrière-plan dès l’ouverture. Les titres officiels se lancent dans leur lecteur.</p></div>
+</section>
+<section class="wizard-step hidden" id="step4" aria-label="Vérification et partage">
+<div class="review-summary" aria-label="Récapitulatif de la carte">
+<div><span>Expéditeur</span><strong id="reviewSender"></strong></div><div><span>Destinataires</span><strong id="reviewTo"></strong></div><div><span>Musique</span><strong id="reviewMusic"></strong></div><p id="reviewAudioHint" class="hint hidden">Pour partager un fichier personnel, ajoute un lien audio direct autorisé à l’étape Ambiance.</p>
+</div>
 <details id="options"><summary>Date d’ouverture et confidentialité <span>+</span></summary>
 <div class="field"><label for="date">Date d'ouverture (facultatif)</label><input id="date" type="datetime-local"><p class="hint">Décompte indicatif selon l’horloge de l’appareil ; ce n’est pas un verrou sécurisé.</p></div>
 <div class="field"><label for="password">Mot de passe du lien (facultatif)</label><input id="password" type="password" minlength="8" maxlength="100" autocomplete="new-password" placeholder="Au moins 8 caractères"><p class="hint">Chiffre le contenu de la carte. Communique le mot de passe séparément.</p></div>
 </details>
 <p class="hint hidden" id="remoteNotice">Un lien court enregistre une copie sur le serveur et expire au bout de 90 jours. Les cartes protégées sont chiffrées avant leur envoi.</p>
-<button class="primary" id="generate" type="submit">Générer ma carte <span aria-hidden="true">✦</span></button>
+</section>
+<div class="wizard-actions"><button type="button" class="secondary hidden" id="wizardBack">‹ Retour</button><button type="button" class="primary" id="wizardNext">Suivant <span aria-hidden="true">›</span></button><button class="primary hidden" id="generate" type="submit">Générer ma carte <span aria-hidden="true">✦</span></button></div>
 <p class="form-status" id="formStatus" role="status"></p>
 </form>
 </section>
@@ -83,7 +104,7 @@
 </section>
 </div>
 
-<footer><strong>Éclat · GRACIEL.dev</strong><span>Les cartes sont créées dans ton navigateur.</span></footer>
+<footer><strong>Concepteur : Graciel MAWALA</strong><span>Les cartes sont créées dans ton navigateur.</span></footer>
 </main>
 <main class="recipient-screen hidden" id="viewer" data-theme="rubis">
 <div id="viewerFx" class="viewer-fx fx-layer" aria-hidden="true"></div>
@@ -93,12 +114,12 @@
 <div id="waitCard" class="unlock panel hidden"><h2>Une surprise t’attend !</h2><p>Tu pourras ouvrir cette carte dans :</p><div class="timer" id="timer"></div><p id="openDate"></p></div>
 <div id="envelopeWrap" class="hidden envelope-wrap"><div class="eyebrow">UNE PETITE ATTENTION POUR</div><h1 id="viewerName"></h1><button id="envelope" class="envelope" aria-label="Ouvrir l’enveloppe"><span class="env-paper">✦</span><span class="env-front"></span><span class="env-flap"></span><span class="env-seal">✦</span></button><button class="primary open-button" id="openEnv">Ouvrir ma carte</button></div>
 <div class="reveal hidden" id="reveal"><div class="received-card" id="receivedTilt"><canvas id="receivedArt" width="840" height="1040"></canvas><div class="card-gloss" aria-hidden="true"></div></div><div class="recipient-music music-box hidden" id="recipientMusic">
-<div class="track-main"><span class="music-emblem" aria-hidden="true">♫</span><div class="track-text"><strong id="receivedTrackName"></strong><small id="receivedTrackDescription"></small></div><button type="button" class="music-play" id="receivedPlay" aria-label="Écouter la musique">▶</button></div>
+<div class="track-main"><span class="music-emblem" aria-hidden="true">♫</span><div class="track-text"><strong id="receivedTrackName"></strong><small id="receivedTrackDescription"></small><small class="received-trim hidden" id="receivedTrim"></small></div><button type="button" class="music-play" id="receivedPlay" aria-label="Écouter la musique">▶</button></div>
 <details class="received-audio-settings" id="receivedAudioSettings"><summary>Régler le volume</summary><div class="volume-line" id="receivedVolumeLine"><label for="receivedVolume">Volume</label><input type="range" id="receivedVolume" min="0" max="100" value="45"><output id="receivedVolumeValue">45 %</output></div></details>
 <div id="receivedOfficial" class="official-player hidden"></div><p id="receivedMusicStatus" class="music-status" role="status"></p>
 </div><div class="reveal-actions"><button class="secondary" id="receivedDownload">Télécharger l'image</button><button class="secondary" id="again">Revoir l'animation</button></div></div>
 <p id="viewerError" role="alert"></p>
-<p class="viewer-credit">Éclat · <strong>GRACIEL.dev</strong></p></div></main>
+<p class="viewer-credit">Concepteur : <strong>Graciel MAWALA</strong></p></div></main>
 <dialog id="shareDialog" class="share-dialog" aria-labelledby="shareTitle">
   <div class="share-modal-head">
     <div class="share-mark" aria-hidden="true">✦</div>
@@ -129,18 +150,18 @@
       <button id="shareNative" class="share-action hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg><span>Partager</span></button>
       <a id="shareView" class="share-action" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Voir la carte</span></a>
     </div>
-    <button type="button" class="music-edit-btn share-edit-music" id="editSharedMusic">Modifier la musique et régénérer</button><p id="sharePrivacy" class="share-privacy"></p>
+    <button type="button" class="music-edit-btn share-edit-music" id="editSharedMusic">Modifier la musique et régénérer</button><button type="button" class="music-edit-btn share-edit-music" id="returnReview">Retour à la vérification</button><p id="sharePrivacy" class="share-privacy"></p>
     <p id="shareStatus" class="share-status" role="status" aria-live="polite"></p>
   </div>
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="musicAudio" preload="none" loop></audio>
-<script src="music.js?v=gracieldev-20261222"></script>
-<script src="share-codec.js?v=1"></script>
+<script src="music.js?v=extraits-20261222"></script>
+<script src="share-codec.js?v=extraits-20261222"></script>
 <script src="backend-config.js?v=2"></script>
 <script src="backend.js?v=1"></script>
-<script src="app.js?v=gracieldev-20261222"></script>
+<script src="app.js?v=extraits-20261222"></script>
 <script src="controls.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Éclat — Cartes de vœux
 
-Application web de cartes personnalisées · GRACIEL.dev.
+Application web de cartes personnalisées. Concepteur : Graciel MAWALA.
 
 ## Lancer le projet
 
@@ -10,8 +10,8 @@ Dans le dossier du projet : `python3 -m http.server 8000`, puis ouvrir `http://l
 
 - `index.html` : interface de création et de réception.
 - `style.css` : design responsive et animations.
-- `app.js` : cartes, photos, partage et animations.
-- `music.js` : catalogue, lecture et import audio.
+- `app.js` : parcours guidé, cartes, photos, partage et animations.
+- `music.js` : catalogue, lecture, import audio et sélection d’extraits.
 - `controls.js` : sélecteurs et recherche musicale.
 - `music/` : arrangements instrumentaux d’œuvres du domaine public et instrumental original.
 - `tools/generate_music.py` : génération des arrangements (Python, NumPy et FFmpeg).
