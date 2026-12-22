@@ -26,7 +26,7 @@ const catalog={
 const el=id=>document.getElementById(id);
 const audio=el('musicAudio');let current='none',mode='preview',volume=.45,playing=false,playRequest=0,customBlob='',customFileName='',customSource='';
 const panel=()=>mode==='preview'?'preview':'received';
-function cleanMusic(key){return typeof key==='string'&&Object.hasOwn(catalog,key)?key:'none'}
+function cleanMusic(key){return typeof key==='string'&&Object.prototype.hasOwnProperty.call(catalog,key)?key:'none'}
 function cleanCustom(value){
  if(!value||typeof value!=='object')return null;
  const title=typeof value.title==='string'?value.title.trim().slice(0,100):'';

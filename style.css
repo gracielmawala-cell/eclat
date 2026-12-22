@@ -110,3 +110,6 @@ summary{min-height:52px;color:#2c4639;font-weight:650;font-size:15px;gap:12px}
 /* Guide utilisateur */
 a.guide-link{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:400px){.header .guide-link{font-size:12px;padding:9px 10px}}
+
+/* Liens de partage compacts */
+.result-item .link-identity{flex:1;min-width:115px}.result-item .link-size{display:block;margin:4px 0 0}.result-item .light-share{flex:1 0 100%;margin-top:10px;padding:12px;border:1px solid #ddd9cf;border-radius:10px}.result-item .light-share summary{font-size:14px;font-weight:700;cursor:pointer}.result-item .light-share .hint{margin:10px 0}.result-item .light-share .link-row{justify-content:flex-start}
