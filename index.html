@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
+<title>Éclat — Cartes de vœux</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header"><div class="shell head-inner">
+<a class="brand" href="./"><span class="brand-icon" aria-hidden="true">✦</span><span>éclat<span class="brand-dot">.</span></span></a>
+<span class="header-copy">Création de cartes personnalisées</span>
+<button id="howBtn" class="quiet" type="button">Comment ça marche ?</button>
+</div></header>
+<main id="studio" class="shell">
+<section class="intro"><div><div class="eyebrow"><span class="spark">✦</span> ATELIER DE CARTES DE VŒUX</div><h1>Un mot qui<br><em>fait toute la différence.</em></h1><p>Personnalise une carte, ajoute ton message et offre un moment de joie.</p></div><div class="season"><span class="season-icon">✧</span><div><strong id="seasonCount">Les fêtes approchent</strong><span>Une pensée, un sourire.</span></div></div></section>
+<div class="workspace">
+<section class="editor panel" aria-label="Personnalisation">
+<div class="panel-head editor-head"><div><h2>Créer ma carte</h2><span class="muted">Personnalise chaque détail.</span></div><button type="button" class="preview-jump" id="jumpPreview">Voir l’aperçu</button></div>
+<form id="cardForm">
+<div class="form-section-title"><span>Apparence</span></div>
+<div class="field"><label for="occasion">Occasion</label><select id="occasion"><option value="christmas">Noël</option><option value="newyear">Nouvel An</option><option value="birthday">Anniversaire</option><option value="thanks">Remerciements</option><option value="celebrate">Félicitations</option></select></div>
+<div class="field"><label>Style de la carte</label><div class="theme-picker" id="themes" role="group" aria-label="Style de la carte">
+<button type="button" class="theme active" data-theme="rubis" aria-pressed="true"><span class="swatch rubis"><b>✦</b></span><span>Rubis Noël</span></button>
+<button type="button" class="theme" data-theme="forest" aria-pressed="false"><span class="swatch forest"><b>✧</b></span><span>Émeraude</span></button>
+<button type="button" class="theme" data-theme="night" aria-pressed="false"><span class="swatch night"><b>✦</b></span><span>Minuit</span></button>
+<button type="button" class="theme" data-theme="rose" aria-pressed="false"><span class="swatch rose"><b>❋</b></span><span>Rosé</span></button>
+<button type="button" class="theme" data-theme="cream" aria-pressed="false"><span class="swatch cream"><b>✺</b></span><span>Or & ivoire</span></button>
+<button type="button" class="theme" data-theme="frost" aria-pressed="false"><span class="swatch frost"><b>❄</b></span><span>Givre</span></button>
+</div></div>
+<div class="form-section-title"><span>Destinataires et message</span></div>
+<div class="two"><div class="field"><label for="sender">Ton prénom</label><input id="sender" maxlength="45" required placeholder="Ex. Graciel Mawala"></div><div class="field"><label for="recipient">Destinataire(s)</label><input id="recipient" maxlength="400" placeholder="Ex. Marie, Paul" required></div></div>
+<p class="hint recipients-hint">Jusqu'à 10 prénoms, séparés par des virgules.</p>
+<div class="field"><div class="label-line"><label for="message">Ton message</label><button class="text-btn" id="suggest" type="button">✦ Idée de message</button></div><textarea id="message" maxlength="400" rows="4" required placeholder="Écris ici les mots qui comptent…"></textarea><div class="char"><span id="count">0</span> / 400</div></div>
+<div class="field"><label for="photo">Photo de la carte (facultatif)</label>
+<div class="photo-drop" id="photoDrop"><input id="photo" type="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.heic,.heif" aria-describedby="photoStatus">
+<label for="photo" class="upload-label"><span class="upload-icon" aria-hidden="true">＋</span><span><strong>Choisir une photo</strong><small>Depuis ton téléphone ou ton ordinateur</small></span></label>
+<img id="photoThumb" class="photo-thumb hidden" alt="Photo importée"><button id="removePhoto" type="button" class="remove-photo hidden" aria-label="Retirer la photo">×</button></div>
+<p class="hint photo-status" id="photoStatus" role="status">JPG, PNG, WebP · jusqu’à 25 Mo</p>
+<label id="photoShareLabel" class="checkline hidden"><input type="checkbox" id="photoShare" checked> Inclure une miniature de la photo dans le lien</label></div>
+<div class="form-section-title"><span>Ambiance</span></div>
+<div class="field"><label for="effect">Animation de la carte</label><select id="effect"><option value="all">Magie de Noël : neige, cristaux et étincelles</option><option value="snow">Neige en profondeur</option><option value="crystal">Cristaux glacés</option><option value="sparkle">Étoiles et lumières dorées</option><option value="none">Sans animation</option></select></div>
+<div class="field music-field"><label for="music">Musique de la carte</label>
+<select id="music">
+<option value="none">Sans musique</option>
+<option value="custom">Mon fichier MP3 / piste autorisée</option>
+<optgroup label="Noël traditionnel">
+<option selected value="jingle-bells">Jingle Bells · clochettes</option><option value="we-wish">We Wish You a Merry Christmas</option><option value="deck-halls">Deck the Halls</option><option value="o-tannenbaum">Mon beau sapin</option><option value="joy-to-world">Joy to the World</option>
+</optgroup><optgroup label="Féérie et piano doux">
+<option value="sugar-plum">Dance of the Sugar Plum Fairy</option><option value="silent-night">Douce nuit (Silent Night)</option><option value="first-noel">The First Noel</option>
+</optgroup><optgroup label="Ambiance congolaise — instrumental original">
+<option value="fete-kinshasa">Fête à Kinshasa · instrumental Éclat</option>
+</optgroup><optgroup label="Ambiance congolaise — lecteurs officiels">
+<option value="lelo">Transco Léopard × Tidiane Mario — Lelo</option><option value="mulunge">Rebo × Transco Léopard — Mulunge</option><option value="auditorat">Transco Léopard — Auditorat Diabo</option><option value="grand-monde">Transco Léopard — Grand Monde</option><option value="eloko">Fally Ipupa — Eloko Oyo</option><option value="yo-pe">Innoss’B — Yo Pe</option><option value="loi">Koffi Olomidé — Loi</option><option value="yolele">Papa Wemba — Yolele</option>
+</optgroup></select>
+<div class="custom-music hidden" id="customMusic">
+<label for="customTitle">Titre et artiste</label><input id="customTitle" maxlength="100" placeholder="Ex. 5ive — Me and My Brother">
+<div class="audio-upload"><input id="customFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac"><label for="customFile" class="audio-upload-label"><span class="upload-icon" aria-hidden="true">♫</span><span><strong>Choisir un fichier audio</strong><small>Depuis ton appareil · 25 Mo max.</small></span><span class="upload-plus" aria-hidden="true">+</span></label></div>
+<small id="customFileStatus" class="hint" role="status">Écoute et teste ton fichier localement, sans l’envoyer sur un serveur.</small>
+<label for="customUrl">Lien audio HTTPS autorisé (pour partager)</label><input id="customUrl" type="text" inputmode="url" placeholder="https://…/musique.mp3" maxlength="1000" autocomplete="off" spellcheck="false">
+<p class="hint">Pour partager cette musique, ajoute une URL audio directe autorisée. Le fichier importé reste sur ton appareil.</p>
+</div>
+<div class="music-box" id="previewMusic" aria-label="Préécoute musicale">
+<div class="track-main"><span class="music-emblem" aria-hidden="true">♫</span><div class="track-text"><strong id="previewTrackName"></strong><small id="previewTrackDescription"></small></div><button class="music-play" type="button" id="previewPlay" aria-label="Écouter la musique">▶</button></div>
+<div class="volume-line" id="previewVolumeLine"><label for="previewVolume">Volume</label><input type="range" id="previewVolume" min="0" max="100" value="45"><output id="previewVolumeValue">45 %</output></div>
+<div id="previewOfficial" class="official-player hidden"></div>
+<p class="music-status" id="previewMusicStatus" role="status"></p></div>
+<p class="hint" id="musicHint">La musique débute à l’ouverture de la carte. Les titres officiels se lancent dans leur lecteur.</p></div>
+<details id="options"><summary>Date d’ouverture et confidentialité <span>+</span></summary>
+<div class="field"><label for="date">Date d'ouverture (facultatif)</label><input id="date" type="datetime-local"><p class="hint">Décompte indicatif selon l’horloge de l’appareil ; ce n’est pas un verrou sécurisé.</p></div>
+<div class="field"><label for="password">Mot de passe du lien (facultatif)</label><input id="password" type="password" minlength="8" maxlength="100" autocomplete="new-password" placeholder="Au moins 8 caractères"><p class="hint">Chiffre le contenu de la carte. Communique le mot de passe séparément.</p></div>
+</details>
+<button class="primary" id="generate" type="submit">Générer ma carte <span aria-hidden="true">✦</span></button>
+<p class="form-status" id="formStatus" role="status"></p>
+</form>
+</section>
+<section class="preview panel" id="apercu" aria-label="Aperçu en direct">
+<div class="preview-head"><div><h2>Aperçu</h2><p>La carte telle qu'elle apparaîtra.</p></div><span class="live"><i></i> En direct</span></div>
+<div class="stage holiday-stage" id="stage" data-theme="rubis"><div class="stage-halo" aria-hidden="true"></div><div class="fx-layer" id="previewFx" aria-hidden="true"></div><div class="art-wrap" id="tiltCard"><canvas id="art" width="840" height="1040" aria-label="Aperçu de la carte personnalisée"></canvas><div class="card-gloss" aria-hidden="true"></div></div><div class="stage-floor" aria-hidden="true"></div></div>
+<div class="preview-foot"><button id="testOpen" class="secondary" type="button"><span aria-hidden="true">✉</span> Tester l'ouverture</button><button id="download" class="secondary" type="button"><span aria-hidden="true">▧</span> Image PNG</button></div>
+</section>
+</div>
+<section class="results panel hidden" id="results" aria-live="polite"><div class="panel-head"><h2 id="resultsTitle">Ta carte est prête !</h2><p class="muted">Copie un lien ou partage-le à son destinataire.</p></div><p class="hint" id="shareHint"></p><div id="links"></div></section>
+<footer><strong>Éclat · Conçu par Graciel Mawala</strong><span>Les cartes sont créées dans ton navigateur.</span></footer>
+</main>
+<main class="recipient-screen hidden" id="viewer" data-theme="rubis">
+<div id="viewerFx" class="viewer-fx fx-layer" aria-hidden="true"></div>
+<div class="viewer-top"><a class="brand" href="./"><span class="brand-icon">✦</span> éclat<span class="brand-dot">.</span></a><div class="viewer-nav"><button class="quiet" id="toggleMotion" type="button" aria-pressed="false">Suspendre les effets</button><button class="quiet" id="backStudio" type="button">Créer une carte</button></div></div>
+<div class="viewer-center">
+<div id="unlock" class="unlock panel hidden"><h2>Carte protégée</h2><p>Entre le mot de passe que l'expéditeur t'a communiqué.</p><form id="unlockForm"><label for="unlockPass">Mot de passe</label><input id="unlockPass" autocomplete="off" type="password" required><button class="primary">Déverrouiller</button><p role="status" id="unlockStatus"></p></form></div>
+<div id="waitCard" class="unlock panel hidden"><h2>Une surprise t’attend !</h2><p>Tu pourras ouvrir cette carte dans :</p><div class="timer" id="timer"></div><p id="openDate"></p></div>
+<div id="envelopeWrap" class="hidden envelope-wrap"><div class="eyebrow">UNE PETITE ATTENTION POUR</div><h1 id="viewerName"></h1><button id="envelope" class="envelope" aria-label="Ouvrir l’enveloppe"><span class="env-paper">✦</span><span class="env-front"></span><span class="env-flap"></span><span class="env-seal">✦</span></button><button class="primary open-button" id="openEnv">Ouvrir ma carte</button></div>
+<div class="reveal hidden" id="reveal"><div class="received-card" id="receivedTilt"><canvas id="receivedArt" width="840" height="1040"></canvas><div class="card-gloss" aria-hidden="true"></div></div><div class="recipient-music music-box hidden" id="recipientMusic">
+<div class="track-main"><span class="music-emblem" aria-hidden="true">♫</span><div class="track-text"><strong id="receivedTrackName"></strong><small id="receivedTrackDescription"></small></div><button type="button" class="music-play" id="receivedPlay" aria-label="Écouter la musique">▶</button></div>
+<div class="volume-line" id="receivedVolumeLine"><label for="receivedVolume">Volume</label><input type="range" id="receivedVolume" min="0" max="100" value="45"><output id="receivedVolumeValue">45 %</output></div>
+<div id="receivedOfficial" class="official-player hidden"></div><p id="receivedMusicStatus" class="music-status" role="status"></p>
+</div><div class="reveal-actions"><button class="secondary" id="receivedDownload">Télécharger l'image</button><button class="secondary" id="again">Revoir l'animation</button></div></div>
+<p id="viewerError" role="alert"></p>
+<p class="viewer-credit">Conçu par <strong>Graciel Mawala</strong> · Éclat</p></div></main>
+<dialog id="howDialog"><div class="dialog-head"><h2>Comment ça marche ?</h2><button class="close" id="closeHow" aria-label="Fermer">×</button></div><ol><li>Choisis une occasion et un style.</li><li>Écris ton prénom, les destinataires et ton message.</li><li>Génère les liens ou télécharge ta carte en image.</li></ol><p>Les liens contiennent la carte dans leur fragment. Un mot de passe facultatif peut chiffrer le message. L’ouverture programmée est indicative et les liens avec photo incluent une miniature compressée. Les arrangements instrumentaux s’écoutent directement, tandis que les chansons congolaises publiées par leurs artistes utilisent leur lecteur officiel. Pour conserver la qualité de ta photo, télécharge la carte en image.</p></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<audio id="musicAudio" preload="none" loop></audio>
+<script src="music.js"></script>
+<script src="app.js"></script>
+<script src="controls.js"></script>
+</body>
+</html>
