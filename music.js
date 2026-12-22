@@ -95,5 +95,5 @@ el('changeMusic').addEventListener('click',openPicker);
 el('removeMusic').addEventListener('click',()=>{setChoice('none');(el('musicPicker')||el('music')).focus({preventScroll:true})});
 if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>{if(mode==='received')startLocal()});navigator.mediaSession.setActionHandler('pause',()=>{playRequest++;audio.pause();playing=false;updateButton()})}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='preview'&&catalog[current].kind==='local'){playRequest++;audio.pause();playing=false;updateButton()}});
-window.EclatMusic={cleanMusic,cleanCustom,cleanTrim,editorTrim,formatTime,editorCustom,editorPreview,canShare,showTrack,stopAll,startLocal,openPicker,kind:k=>catalog[cleanMusic(k)].kind};setCustomVisible();showTrack(el('music').value,'preview');
+window.EclatMusic={cleanMusic,cleanCustom,cleanTrim,editorTrim,formatTime,sourceFor:(d)=>{const k=cleanMusic(d.music);return k==='custom'?(cleanCustom(d.customMusic)?.url||customBlob):catalog[k].kind==='local'?'./music/'+k+'.mp3':null},editorCustom,editorPreview,canShare,showTrack,stopAll,startLocal,openPicker,kind:k=>catalog[cleanMusic(k)].kind};setCustomVisible();showTrack(el('music').value,'preview');
 })();

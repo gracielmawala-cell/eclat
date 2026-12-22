@@ -31,6 +31,7 @@
     if (card.open) opts.d=Date.parse(card.open);
     if (card.customMusic) opts.a=[card.customMusic.title,card.customMusic.url];
     if (card.musicTrim) opts.r=[card.musicTrim.start,card.musicTrim.end];
+    if (card.hasVoice) opts.v=1;
     const meta=encoder.encode(JSON.stringify(Object.keys(opts).length?[card.sender,card.recipient,card.message,opts]:[card.sender,card.recipient,card.message]));
     const photo=card.photo?decode64(card.photo.replace(/^data:image\/jpeg;base64,/,'').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')):new Uint8Array(0);
     if(meta.length>6144 || photo.length>3375) throw Error('Carte trop volumineuse');
@@ -54,7 +55,7 @@
     const musicTrim=Array.isArray(opts.r)&&opts.r.length===2?{start:opts.r[0],end:opts.r[1]}:null;
     const photo64=photo.length?encode64(photo):'';
     const photoData=photo64?'data:image/jpeg;base64,'+photo64.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-photo64.length%4)%4):null;
-    return {sender,recipient,message,occasion:selected(occasions,opts.o),theme:selected(themes,opts.t),effect:selected(effects,opts.e),music:selected(music,opts.m),open:date,customMusic,photo:photoData,...(musicTrim?{musicTrim}:{})};
+    return {sender,recipient,message,occasion:selected(occasions,opts.o),theme:selected(themes,opts.t),effect:selected(effects,opts.e),music:selected(music,opts.m),open:date,customMusic,photo:photoData,...(musicTrim?{musicTrim}:{}),...(opts.v===1?{hasVoice:true}:{})};
   }
   window.EclatShare={pack,unpack,encode64,decode64};
 })();

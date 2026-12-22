@@ -28,5 +28,7 @@
     if(!validToken(token))throw Error('Carte invalide');
     return token;
   }
-  window.EclatRemote={configured,create,read,validCode};
+  async function createVoice(token,voice){if(!validToken(token)||typeof voice!=='string'||voice.length>600000||! /^[12]:audio\/(webm|mp4|ogg|wav|mpeg):[A-Za-z0-9_-]+$/.test(voice))throw Error('Message vocal invalide');const code=await rpc('eclat_create_with_voice',{p_payload:token,p_voice:voice});if(!validCode(code))throw Error('Identifiant invalide');return code}
+  async function readVoice(code){if(!validCode(code))throw Error('Lien invalide');const result=await rpc('eclat_read_voice',{p_code:code});if(typeof result!=='string'||result.length>600000||! /^[12]:audio\/(webm|mp4|ogg|wav|mpeg):[A-Za-z0-9_-]+$/.test(result))throw Error('Message vocal indisponible');return result}
+  window.EclatRemote={configured,create,read,validCode,createVoice,readVoice};
 })();

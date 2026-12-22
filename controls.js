@@ -5,7 +5,7 @@
   if (!window.HTMLDialogElement || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
   const configs = {
     occasion: { title: 'Choisir une occasion', icons: {christmas:'❄',newyear:'✦',birthday:'✺',thanks:'♡',celebrate:'✧'} },
-    effect: { title: 'Choisir une animation', icons: {all:'✦',snow:'❄',crystal:'◇',sparkle:'✧',none:'—'}, desc: {all:'Neige, cristaux et étincelles',snow:'Flocons animés en profondeur',crystal:'Cristaux et reflets glacés',sparkle:'Lumières dorées',none:'Carte fixe, sans particules'}, names:{all:'Magie de Noël',snow:'Neige en profondeur',crystal:'Cristaux glacés',sparkle:'Étoiles et lumières dorées',none:'Sans animation'} },
+    effect: { title: 'Choisir une animation', icons: {all:'✦',snow:'❄',crystal:'◇',sparkle:'✧',none:'—'}, desc: {all:'Neige, ballons, confettis ou lumières selon l’occasion',snow:'Flocons animés en profondeur',crystal:'Cristaux et reflets glacés',sparkle:'Lumières dorées',none:'Carte fixe, sans particules'}, names:{all:'Effets 3D automatiques',snow:'Neige en profondeur',crystal:'Cristaux glacés',sparkle:'Étoiles et lumières dorées',none:'Sans animation'} },
     music: {title:'Choisir une musique',search:true,icons:{none:'—',custom:'＋'},names:{custom:'Importer ma musique'},desc:{none:'Aucun son à l’ouverture',custom:'Choisis un fichier depuis ton appareil'}}
   };
   const node = (tag, cls, content) => {
