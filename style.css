@@ -106,3 +106,7 @@ summary{min-height:52px;color:#2c4639;font-weight:650;font-size:15px;gap:12px}
 @media(prefers-reduced-motion:reduce){.picker-dialog[open]{animation:none!important}}
 
 .preview-jump{background:#fff;min-height:44px}.preview-jump:hover{background:#fbf0f2}
+
+/* Guide utilisateur */
+a.guide-link{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:400px){.header .guide-link{font-size:12px;padding:9px 10px}}
