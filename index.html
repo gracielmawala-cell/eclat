@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
 <title>Éclat — Cartes de vœux</title>
-<link rel="stylesheet" href="style.css?v=liens-20261222">
+<link rel="stylesheet" href="style.css?v=partage-20261222">
 </head>
 <body>
 <header class="header"><div class="shell head-inner">
@@ -70,6 +70,7 @@
 <div class="field"><label for="date">Date d'ouverture (facultatif)</label><input id="date" type="datetime-local"><p class="hint">Décompte indicatif selon l’horloge de l’appareil ; ce n’est pas un verrou sécurisé.</p></div>
 <div class="field"><label for="password">Mot de passe du lien (facultatif)</label><input id="password" type="password" minlength="8" maxlength="100" autocomplete="new-password" placeholder="Au moins 8 caractères"><p class="hint">Chiffre le contenu de la carte. Communique le mot de passe séparément.</p></div>
 </details>
+<p class="hint hidden" id="remoteNotice">Un lien court enregistre une copie sur le serveur et expire au bout de 90 jours. Les cartes protégées sont chiffrées avant leur envoi.</p>
 <button class="primary" id="generate" type="submit">Générer ma carte <span aria-hidden="true">✦</span></button>
 <p class="form-status" id="formStatus" role="status"></p>
 </form>
@@ -80,7 +81,7 @@
 <div class="preview-foot"><button id="testOpen" class="secondary" type="button"><span aria-hidden="true">✉</span> Tester l'ouverture</button><button id="download" class="secondary" type="button"><span aria-hidden="true">▧</span> Image PNG</button></div>
 </section>
 </div>
-<section class="results panel hidden" id="results" aria-live="polite"><div class="panel-head"><h2 id="resultsTitle">Ta carte est prête !</h2><p class="muted">Copie un lien ou partage-le à son destinataire.</p></div><p class="hint" id="shareHint"></p><div id="links"></div></section>
+
 <footer><strong>Éclat · Conçu par Graciel Mawala</strong><span>Les cartes sont créées dans ton navigateur.</span></footer>
 </main>
 <main class="recipient-screen hidden" id="viewer" data-theme="rubis">
@@ -97,11 +98,48 @@
 </div><div class="reveal-actions"><button class="secondary" id="receivedDownload">Télécharger l'image</button><button class="secondary" id="again">Revoir l'animation</button></div></div>
 <p id="viewerError" role="alert"></p>
 <p class="viewer-credit">Conçu par <strong>Graciel Mawala</strong> · Éclat</p></div></main>
+<dialog id="shareDialog" class="share-dialog" aria-labelledby="shareTitle">
+  <div class="share-modal-head">
+    <div class="share-mark" aria-hidden="true">✦</div>
+    <button id="closeShare" class="share-close" type="button" aria-label="Fermer">×</button>
+  </div>
+  <h2 id="shareTitle">Ta carte est prête !</h2>
+  <p class="share-subtitle" id="shareSubtitle">Choisis comment envoyer ta carte.</p>
+  <div id="shareBusy" class="share-busy hidden" role="status"><i aria-hidden="true"></i> Création du lien…</div>
+  <div id="shareContent" class="hidden">
+    <div id="shareRecipients" class="share-recipients hidden" role="group" aria-label="Destinataires"></div>
+    <div class="share-preview">
+      <div class="share-envelope" aria-hidden="true">✉</div>
+      <div class="share-preview-copy"><small id="shareOccasion"></small><strong id="shareTo"></strong><span id="shareMessage"></span></div>
+    </div>
+    <div class="share-choice hidden" id="shareChoice">
+      <button type="button" data-link-choice="full" aria-pressed="true">Carte complète</button>
+      <button type="button" data-link-choice="light" aria-pressed="false">Sans photo</button>
+    </div>
+    <label class="share-label" for="shareUrl">Lien de la carte</label>
+    <div class="share-url-box"><input id="shareUrl" type="text" readonly aria-label="Lien à partager"><button id="shareCopy" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></svg><span>Copier</span>
+    </button></div>
+    <p id="shareLinkInfo" class="share-link-info"></p>
+    <div class="share-action-grid">
+      <a id="shareWhatsApp" class="share-action share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.6 7.6l-4.4 1.2 1.2-4.3A8.6 8.6 0 1 1 20.5 11.8Z"/><path d="M9.1 7.7c-.6 0-1.2.7-1.2 1.7 0 2.6 3.2 5.9 6.4 6.2 1.1.1 1.9-.7 2-1.5l-2.3-1.2-.9 1c-1.3-.4-2.9-1.9-3.2-3.3l.8-.8-1.1-2.1Z"/></svg><span>WhatsApp</span>
+      </a>
+      <button id="shareNative" class="share-action hidden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.5 6.6-4m-6.6 7 6.6 4"/></svg><span>Partager</span></button>
+      <a id="shareView" class="share-action" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Voir la carte</span></a>
+    </div>
+    <p id="sharePrivacy" class="share-privacy"></p>
+    <p id="shareStatus" class="share-status" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="musicAudio" preload="none" loop></audio>
 <script src="music.js?v=liens-20261222"></script>
 <script src="share-codec.js?v=1"></script>
-<script src="app.js?v=liens-20261222"></script>
+<script src="backend-config.js?v=1"></script>
+<script src="backend.js?v=1"></script>
+<script src="app.js?v=partage-20261222"></script>
 <script src="controls.js"></script>
 </body>
 </html>

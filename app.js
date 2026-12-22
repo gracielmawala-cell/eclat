@@ -48,7 +48,7 @@ function art(canvas,d,img=null){canvas.setAttribute('aria-label',(occasions[d.oc
  c.font=fs+'px Georgia';let start=upper+Math.max(0,(lower-upper-lines.length*lh)/2)+lh/2;lines.forEach((ln,i)=>center(c,ln,w/2,start+i*lh,p.ink));
  c.strokeStyle=p.gold;c.lineWidth=1;c.beginPath();c.moveTo(w/2-55,889);c.lineTo(w/2+55,889);c.stroke();c.font='italic 23px Georgia';center(c,'Avec mes meilleurs vœux,',w/2,919,p.muted);fitText(c,d.sender||'Ton prénom',w-210,36,20);center(c,d.sender||'Ton prénom',w/2,958,p.ink);star(c,w/2,990,8,p.gold);c.font='600 11px Arial';center(c,'ÉCLAT · GRACIEL MAWALA',w/2,1017,p.gold);
 }
-function update(){ $('count').textContent=$('message').value.length;art($('art'),current(null,true),photoImage);$('stage').dataset.theme=theme;show('results',false);$('formStatus').textContent=''}
+function update(){ $('count').textContent=$('message').value.length;art($('art'),current(null,true),photoImage);$('stage').dataset.theme=theme;$('formStatus').textContent=''}
 function setTheme(t){theme=t;document.querySelectorAll('.theme').forEach(b=>{let active=b.dataset.theme===t;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});update()}
 document.querySelectorAll('.theme').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.theme)));
 ['occasion','sender','recipient','message','date','password','photoShare','music','customTitle','customUrl'].forEach(id=>$(id).addEventListener('input',update));
@@ -86,30 +86,77 @@ async function unlocked(token,pass){
  const [tag,salt,iv,cipher]=token.split('.');if(tag!=='p'||!salt||!iv||!cipher)throw Error('Carte invalide');
  const key=await keyFor(pass,from64(salt));return clean(JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:from64(iv)},key,from64(cipher)))));
 }
+// La création produit une seule fenêtre de partage. Les anciens liens restent lisibles.
+let shareState={items:[],selected:0,variant:'full',protected:false,remoteFailed:false};
 function shareLink(token){const u=new URL('./',location.href);u.hash=token;u.search='';return u.href}
-async function copy(link){try{await navigator.clipboard.writeText(link);toast('Lien copié !')}catch{const t=document.createElement('textarea');t.value=link;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();toast(ok?'Lien copié !':'La copie est indisponible. Ouvre le lien puis copie l’adresse.')}}
-function shareActions(link){
- const actions=document.createElement('div');actions.className='link-row';
- const copyBtn=document.createElement('button');copyBtn.type='button';copyBtn.className='secondary';copyBtn.textContent='Copier';copyBtn.onclick=()=>copy(link);
- const view=document.createElement('a');view.href=link;view.target='_blank';view.rel='noopener';view.className='secondary';view.textContent='Voir';
- const wa=document.createElement('a');wa.href='https://wa.me/?text='+encodeURIComponent('Une carte de vœux pour toi :\n'+link);wa.target='_blank';wa.rel='noopener';wa.className='secondary whatsapp';wa.textContent='WhatsApp';
- actions.append(copyBtn,view,wa);return actions;
+function activeShare(){const item=shareState.items[shareState.selected];return item?{item,link:shareState.variant==='light'&&item.lightLink?item.lightLink:item.link}:null}
+function refreshShare(){
+ const active=activeShare();if(!active)return;const {item,link}=active;
+ $('shareTo').textContent='Pour '+item.name;
+ $('shareOccasion').textContent=occasions[item.occasion]?.title||'Carte de vœux';
+ $('shareMessage').textContent=item.message;
+ show('shareChoice',!!item.lightLink);
+ document.querySelectorAll('[data-link-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.linkChoice===shareState.variant)));
+ $('shareUrl').value=link;$('shareView').href=link;
+ $('shareWhatsApp').href='https://wa.me/?text='+encodeURIComponent('Une carte de vœux pour toi :\n'+link);
+ show('shareNative',typeof navigator.share==='function');
+ $('shareLinkInfo').textContent=item.remote?'Lien court · valable 90 jours':(shareState.remoteFailed?'Lien direct de secours · ':'Lien direct · ')+link.length+' caractères'+(shareState.variant==='light'?' · photo retirée':'');
+ $('sharePrivacy').textContent=(item.remote?'La carte est enregistrée sur le serveur ; son lien expire après 90 jours. ':'La carte est contenue dans le lien. ')+(shareState.protected?'Le contenu est chiffré : communique le mot de passe séparément.':'Toute personne possédant le lien peut l’ouvrir.');
+ $('shareStatus').textContent='';
+ document.querySelectorAll('#shareRecipients button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===shareState.selected)));
 }
-function resultRow(name,link,lightLink){
- const row=document.createElement('div');row.className='result-item';const label=document.createElement('strong');label.textContent=name;
- const size=document.createElement('small');size.className='hint link-size';size.textContent=link.length+' caractères'+(lightLink?' · avec photo':'');
- const identity=document.createElement('div');identity.className='link-identity';identity.append(label,size);row.append(identity,shareActions(link));
- if(lightLink){
-  const details=document.createElement('details');details.className='light-share';
-  const summary=document.createElement('summary');summary.textContent='Lien léger sans photo ('+lightLink.length+' caractères)';
-  const note=document.createElement('p');note.className='hint';note.textContent='Le message, le style, les animations et la musique sont conservés.';
-  details.append(summary,note,shareActions(lightLink));row.append(details);
- }
- $('links').append(row);
+function beginShare(){
+ $('shareTitle').textContent='Ta carte est presque prête';
+ $('shareSubtitle').textContent='Nous préparons le lien de partage.';
+ show('shareBusy');show('shareContent',false);
+ if(!$('shareDialog').open)$('shareDialog').showModal();
 }
-$('cardForm').addEventListener('submit',async e=>{e.preventDefault();const names=recipients();const pass=$('password').value;if(!EclatMusic.canShare()){$('formStatus').textContent='Pour partager cette piste, indique un lien audio HTTPS direct et autorisé (MP3, WAV, M4A, OGG, AAC ou FLAC). Pour tester ton fichier local, utilise Tester l’ouverture.';return}if(!names.length||names.length>10||names.some(n=>n.length>45)){ $('formStatus').textContent='Entre 1 à 10 prénoms de 45 caractères maximum.';return}if(!$('sender').value.trim()||!$('message').value.trim()){$('formStatus').textContent='Renseigne ton prénom et ton message.';return}if(pass&&pass.length<8){$('formStatus').textContent='Le mot de passe doit faire au moins 8 caractères.';return}const data=names.map(name=>current(name));$('generate').disabled=true;$('formStatus').textContent='Création des liens…';try{const links=await Promise.all(data.map(async d=>({name:d.recipient,link:shareLink(await tokenFor(d,pass)),lightLink:d.photo?shareLink(await tokenFor({...d,photo:null},pass)):null})));$('links').replaceChildren();links.forEach(x=>resultRow(x.name,x.link,x.lightLink));$('resultsTitle').textContent=links.length===1?'Ta carte est prête !':links.length+' cartes sont prêtes !';$('shareHint').textContent=(pass?'Les cartes sont chiffrées. Transmets le mot de passe séparément.':'Le contenu est encodé dans le lien, mais n’est pas chiffré. Toute personne qui dispose du lien peut le lire.')+(photoImage?(photoMini&&$('photoShare').checked?' Une miniature de ta photo est incluse. Utilise le lien léger sans photo si ton application de messagerie limite la longueur des liens.':' Ta photo est disponible dans l’image PNG, pas dans le lien.'):'');show('results');$('formStatus').textContent='';$('results').scrollIntoView({behavior:'smooth',block:'start'}); }catch(err){$('formStatus').textContent='Impossible de générer le lien. Vérifie que le navigateur prend en charge le chiffrement.'}finally{$('generate').disabled=false}});
+function finishShare(items,protectedLink,remoteFailed){
+ shareState={items,selected:0,variant:'full',protected:protectedLink,remoteFailed};
+ $('shareTitle').textContent=items.length===1?'Ta carte est prête !':'Tes cartes sont prêtes !';
+ $('shareSubtitle').textContent=remoteFailed?'Le service de liens courts est indisponible. Tu peux partager un lien direct.':'Choisis comment envoyer ta surprise.';
+ const select=$('shareRecipients');select.replaceChildren();
+ items.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.textContent=item.name;b.setAttribute('aria-pressed',String(i===0));b.onclick=()=>{shareState.selected=i;shareState.variant='full';refreshShare()};select.append(b)});
+ show('shareRecipients',items.length>1);show('shareBusy',false);show('shareContent');refreshShare();
+}
+$('closeShare').onclick=()=>$('shareDialog').close();
+$('shareDialog').addEventListener('click',e=>{if(e.target===$('shareDialog')){const r=$('shareDialog').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('shareDialog').close()}});
+document.querySelectorAll('[data-link-choice]').forEach(b=>b.addEventListener('click',()=>{shareState.variant=b.dataset.linkChoice;refreshShare()}));
+$('shareUrl').addEventListener('click',()=>$('shareUrl').select());
+$('shareCopy').addEventListener('click',async()=>{
+ const active=activeShare();if(!active)return;
+ let ok=false;
+ try{await navigator.clipboard.writeText(active.link);ok=true}catch{try{$('shareUrl').focus();$('shareUrl').select();ok=document.execCommand('copy')}catch{}}
+ $('shareStatus').textContent=ok?'Lien copié. Tu peux maintenant l’envoyer.':'Sélectionne et copie le lien manuellement.';
+});
+$('shareNative').addEventListener('click',async()=>{
+ const active=activeShare();if(!active||!navigator.share)return;
+ try{await navigator.share({title:'Carte de vœux Éclat',text:'Une carte de vœux pour toi !',url:active.link});$('shareStatus').textContent='Partage terminé.'}catch(err){if(err.name!=='AbortError')$('shareStatus').textContent='Copie le lien ou utilise WhatsApp.'}
+});
+show('remoteNotice',EclatRemote.configured);
+$('cardForm').addEventListener('submit',async e=>{
+ e.preventDefault();const names=recipients(),pass=$('password').value;
+ if(!EclatMusic.canShare()){$('formStatus').textContent='Pour partager cette piste, indique un lien audio HTTPS direct et autorisé (MP3, WAV, M4A, OGG, AAC ou FLAC). Pour tester ton fichier local, utilise Tester l’ouverture.';return}
+ if(!names.length||names.length>10||names.some(n=>n.length>45)){$('formStatus').textContent='Entre 1 à 10 prénoms de 45 caractères maximum.';return}
+ if(!$('sender').value.trim()||!$('message').value.trim()){$('formStatus').textContent='Renseigne ton prénom et ton message.';return}
+ if(pass&&pass.length<8){$('formStatus').textContent='Le mot de passe doit faire au moins 8 caractères.';return}
+ const data=names.map(name=>current(name));$('generate').disabled=true;$('formStatus').textContent='';beginShare();
+ try{
+  const links=await Promise.all(data.map(async d=>{
+   const token=await tokenFor(d,pass);
+   const base={name:d.recipient,occasion:d.occasion,message:d.message,link:shareLink(token),remote:false,lightLink:null};
+   if(EclatRemote.configured){try{const id=await EclatRemote.create(token);return {...base,link:shareLink('s'+id),remote:true}}catch{}}
+   if(d.photo)base.lightLink=shareLink(await tokenFor({...d,photo:null},pass));
+   return base;
+  }));
+  finishShare(links,!!pass,EclatRemote.configured&&links.some(x=>!x.remote));
+ }catch{
+  if($('shareDialog').open)$('shareDialog').close();
+  $('formStatus').textContent='Impossible de générer le lien. Vérifie ton navigateur ou réessaie.';
+ }finally{$('generate').disabled=false}
+});
 function screenViewer(){EclatMusic.stopAll();show('studio',false);document.querySelector('header').classList.add('hidden');show('viewer');['unlock','waitCard','envelopeWrap','reveal'].forEach(id=>show(id,false));$('viewerError').textContent='';window.scrollTo(0,0)}
-function resetStudio(){EclatMusic.showTrack($('music').value,'preview');$('viewerFx').replaceChildren();clearInterval(unlockTimer);clearTimeout(animTimer);show('viewer',false);show('studio');document.querySelector('header').classList.remove('hidden');history.replaceState(null,'',location.pathname+location.search);previewMode=false;$('backStudio').textContent='Créer une carte';window.scrollTo(0,0)}
+function resetStudio(){routeVersion++;EclatMusic.showTrack($('music').value,'preview');$('viewerFx').replaceChildren();clearInterval(unlockTimer);clearTimeout(animTimer);show('viewer',false);show('studio');document.querySelector('header').classList.remove('hidden');history.replaceState(null,'',location.pathname+location.search);previewMode=false;$('backStudio').textContent='Créer une carte';window.scrollTo(0,0)}
 function beginView(data,preview=false){viewData=data;previewMode=preview;viewImage=null;screenViewer();EclatMusic.showTrack(data.music,'received',data.customMusic,preview);$('viewer').dataset.theme=data.theme;motionPaused=false;$('envelope').style.animationPlayState='running';$('toggleMotion').setAttribute('aria-pressed','false');$('toggleMotion').textContent='Suspendre les effets';buildEffects($('viewerFx'),data.effect||'all',true);if(data.photo&&!preview)loadImage(data.photo).then(img=>{if(viewData===data){viewImage=img;if(!$('reveal').classList.contains('hidden'))art($('receivedArt'),data,img)}}).catch(()=>{});$('backStudio').textContent=preview?'Retour à l’atelier':'Créer une carte';clearInterval(unlockTimer);if(!preview&&data.open&&Date.parse(data.open)>Date.now()){show('waitCard');$('openDate').textContent=new Date(data.open).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});const tick=()=>{let s=Math.ceil((Date.parse(data.open)-Date.now())/1000);if(s<=0){clearInterval(unlockTimer);show('waitCard',false);ready();return}let days=Math.floor(s/86400);let h=Math.floor(s%86400/3600);let m=Math.floor(s%3600/60);let sec=s%60;$('timer').textContent=days+'j '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s'};tick();unlockTimer=setInterval(tick,1000);return}ready()}
 function ready(){show('envelopeWrap');show('reveal',false);$('viewerName').textContent=viewData.recipient;$('envelope').classList.remove('open');$('openEnv').disabled=false;$('envelope').disabled=false}
 function reveal(){if(!viewData||$('openEnv').disabled)return;EclatMusic.startLocal();$('openEnv').disabled=true;$('envelope').disabled=true;$('envelope').classList.add('open');animTimer=setTimeout(()=>{art($('receivedArt'),viewData,previewMode?photoImage:viewImage);show('envelopeWrap',false);show('reveal')},window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:950)}
@@ -119,16 +166,29 @@ $('jumpPreview').onclick=()=>$('apercu').scrollIntoView({behavior:window.matchMe
 if ($('howBtn') && $('howDialog') && $('closeHow')) { $('howBtn').onclick=()=>$('howDialog').showModal(); $('closeHow').onclick=()=>$('howDialog').close(); }
 let protectedToken='';
 $('unlockForm').addEventListener('submit',async e=>{e.preventDefault();$('unlockStatus').textContent='Déverrouillage…';const btn=$('unlockForm').querySelector('button');btn.disabled=true;try{const data=await unlocked(protectedToken,$('unlockPass').value);$('unlockPass').value='';beginView(data)}catch{$('unlockStatus').textContent='Mot de passe incorrect ou carte endommagée.'}finally{btn.disabled=false}});
-function route(){
- let token=location.hash.slice(1);if(!token)return;
- try {
-  if(token.length>20000)throw Error('Lien trop long');
-  token=decodeURIComponent(token).trim();
+let routeVersion=0;
+async function route(){
+ const version=++routeVersion;let token=location.hash.slice(1);if(!token)return;
+ try{
+  if(token.length>20000)throw Error('Lien trop long');token=decodeURIComponent(token).trim();
+  if(token.startsWith('s')){
+   const code=token.slice(1);
+   if(!EclatRemote.validCode(code))throw Error('Code invalide');
+   screenViewer();$('viewerError').textContent='Chargement de ta carte…';
+   let remote;
+   try{remote=await EclatRemote.read(code)}catch{
+    if(version===routeVersion)$('viewerError').textContent='Le service de cartes est momentanément indisponible. Réessaie un peu plus tard.';
+    return;
+   }
+   if(version!==routeVersion||location.hash.slice(1)!=='s'+code)return;
+   if(!remote){$('viewerError').textContent='Cette carte n’est plus disponible ou son lien a expiré.';return}
+   token=remote;
+  }
   if(token.startsWith('2')){beginView(clean(EclatShare.unpack(EclatShare.decode64(token.slice(1)))));return}
   if(token.startsWith('c.')){beginView(clean(JSON.parse(dec.decode(from64(token.slice(2))))));return}
   if(token.startsWith('3')||token.startsWith('p.')){protectedToken=token;screenViewer();show('unlock');return}
   throw Error('Code inconnu');
- }catch{screenViewer();$('viewerError').textContent='Ce lien de carte est incomplet ou invalide. Demande à l’expéditeur de copier à nouveau le lien entier ou de partager le lien léger.'}
+ }catch{if(version===routeVersion){screenViewer();$('viewerError').textContent='Ce lien de carte est incomplet ou invalide. Demande à l’expéditeur de copier à nouveau le lien entier.'}}
 }
 window.addEventListener('hashchange',()=>{if(location.hash)route();else resetStudio()});
 function buildEffects(container,effect,full){container.replaceChildren();container.classList.remove('paused');if(effect==='none')return;const compact=window.matchMedia('(max-width:700px)').matches;const xs=full?(compact?48:72):(compact?28:40);const kinds=effect==='all'?['snow','snow','crystal','sparkle']:effect==='snow'?['snow']:effect==='crystal'?['crystal']:['sparkle'];for(let i=0;i<xs;i++){const kind=kinds[i%kinds.length],el=document.createElement('span'),r=Math.random(),size=kind==='crystal'?10+r*20:kind==='snow'?8+r*26:7+r*17;el.className='fx '+kind+(r>.72?' near':'');el.textContent=kind==='snow'?(i%3===0?'❄':i%3===1?'❅':'•'):kind==='sparkle'?'✦':'';el.style.setProperty('--x',Math.random()*100+'%');el.style.setProperty('--size',size.toFixed(1)+'px');el.style.setProperty('--time',(8+Math.random()*11).toFixed(2)+'s');el.style.setProperty('--delay',(-Math.random()*19).toFixed(2)+'s');el.style.setProperty('--depth',(-210+r*300).toFixed(1)+'px');el.style.setProperty('--drift',((Math.random()-.5)*190).toFixed(1)+'px');el.style.setProperty('--alpha',(0.45+r*.49).toFixed(2));el.style.setProperty('--scale',(0.55+r*.55).toFixed(2));container.append(el)}}
