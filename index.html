@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Éclat — Une carte pour toi"><meta property="og:description" content="Ouvre ta carte personnalisée, animée et musicale."><meta property="og:image" content="https://gracielmawala-cell.github.io/eclat/partage/christmas.png"><meta property="og:type" content="website"><meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
 <title>Éclat — Cartes de vœux</title>
-<link rel="stylesheet" href="style.css?v=scenes-2312c">
+<link rel="stylesheet" href="style.css?v=creation-2312d">
 </head>
 <body>
 <header class="header"><div class="shell head-inner">
@@ -121,7 +121,7 @@
 <div id="unlock" class="unlock panel hidden"><h2>Carte protégée</h2><p>Entre le mot de passe que l'expéditeur t'a communiqué.</p><form id="unlockForm"><label for="unlockPass">Mot de passe</label><input id="unlockPass" autocomplete="off" type="password" required><button class="primary">Déverrouiller</button><p role="status" id="unlockStatus"></p></form></div>
 <div id="waitCard" class="unlock panel hidden"><h2>Une surprise t’attend !</h2><p>Tu pourras ouvrir cette carte dans :</p><div class="timer" id="timer"></div><p id="openDate"></p></div>
 <div id="envelopeWrap" class="hidden envelope-wrap"><div class="eyebrow">UNE PETITE ATTENTION POUR</div><h1 id="viewerName"></h1><button id="envelope" class="envelope" aria-label="Ouvrir l’enveloppe"><span class="env-paper">✦</span><span class="env-front"></span><span class="env-flap"></span><span class="env-seal">✦</span></button><button class="primary open-button" id="openEnv">Ouvrir ma carte</button></div>
-<div class="reveal hidden" id="reveal"><div class="received-card" id="receivedTilt"><canvas id="receivedArt" width="840" height="1040"></canvas><div class="card-gloss" aria-hidden="true"></div></div><div class="recipient-music music-box hidden" id="recipientMusic">
+<div class="reveal hidden" id="reveal"><div class="received-card" id="receivedTilt"><canvas id="receivedArt" width="840" height="1040"></canvas><div class="card-gloss" aria-hidden="true"></div></div><a class="create-own hidden" id="createOwn" href="./"><span aria-hidden="true">✦</span> Créer ma carte <span aria-hidden="true">→</span></a><div class="recipient-music music-box hidden" id="recipientMusic">
 <div class="track-main"><span class="music-emblem" aria-hidden="true">♫</span><div class="track-text"><strong id="receivedTrackName"></strong><small id="receivedTrackDescription"></small><small class="received-trim hidden" id="receivedTrim"></small></div><button type="button" class="music-play" id="receivedPlay" aria-label="Écouter la musique">▶</button></div>
 <details class="received-audio-settings" id="receivedAudioSettings"><summary>Régler le volume</summary><div class="volume-line" id="receivedVolumeLine"><label for="receivedVolume">Volume</label><input type="range" id="receivedVolume" min="0" max="100" value="45"><output id="receivedVolumeValue">45 %</output></div></details>
 <div id="receivedOfficial" class="official-player hidden"></div><p id="receivedMusicStatus" class="music-status" role="status"></p>
@@ -176,7 +176,7 @@
 <script src="history.js?v=studio-20261222"></script>
 <script src="video.js?v=scenes-2312c"></script>
 <script src="festive-3d.js?v=scenes-2312c"></script>
-<script src="app.js?v=scenes-2312c"></script>
+<script src="app.js?v=creation-2312d"></script>
 <script src="controls.js?v=scenes-2312c"></script>
 </body>
 </html>
