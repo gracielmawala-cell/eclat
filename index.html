@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Éclat — Une carte pour toi"><meta property="og:description" content="Ouvre ta carte personnalisée, animée et musicale."><meta property="og:image" content="https://gracielmawala-cell.github.io/eclat/partage/christmas.png"><meta property="og:type" content="website"><meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
 <title>Éclat — Cartes de vœux</title>
-<link rel="stylesheet" href="style.css?v=analytics-20261223">
+<link rel="stylesheet" href="style.css?v=background-20261223">
 </head>
 <body>
 <header class="header"><div class="shell head-inner">
@@ -73,7 +73,7 @@
 <div class="volume-line" id="previewVolumeLine"><label for="previewVolume">Volume</label><input type="range" id="previewVolume" min="0" max="100" value="45"><output id="previewVolumeValue">45 %</output></div>
 <div id="previewOfficial" class="official-player hidden"></div>
 <div class="trim-editor hidden" id="trimEditor"><button type="button" id="openTrim" class="music-edit-btn trim-trigger">✂ Choisir un extrait <span id="trimBadge">Piste entière</span></button><dialog id="trimDialog" class="trim-dialog" aria-labelledby="trimTitle"><div class="trim-dialog-head"><h2 id="trimTitle" tabindex="-1">Découper la musique</h2><button class="share-close" type="button" id="cancelTrim" aria-label="Fermer sans enregistrer">×</button></div>
-<p class="hint">Sélectionne le début et la fin du passage à jouer en boucle.</p>
+<p class="hint">Sélectionne le passage de 60 secondes maximum à jouer en boucle.</p>
 <p class="trim-status" id="trimStatus" role="status">Chargement de la durée…</p>
 <div class="trim-timeline" aria-hidden="true"><span id="trimSelection"></span></div>
 <div class="trim-time-labels"><span>0:00</span><span id="trimDuration">—</span></div>
@@ -164,16 +164,16 @@
 <dialog class="feature-dialog" id="videoDialog" aria-labelledby="videoTitle"><div class="feature-head"><h2 id="videoTitle">Exporter en vidéo</h2><button class="share-close" type="button" id="videoClose" aria-label="Fermer">×</button></div><label for="videoDuration">Durée minimale</label><select id="videoDuration"><option value="10">10 secondes</option><option value="15" selected>15 secondes</option><option value="25">25 secondes</option></select><label class="checkline"><input id="videoSound" type="checkbox" checked> Inclure la musique et le message vocal</label><p class="hint" id="videoHint">La voix est conservée en entier. Le format MP4 ou WebM dépend du navigateur.</p><progress id="videoProgress" value="0" max="100"></progress><p id="videoStatus" class="hint" role="status">L’export se fait sur ton appareil, en temps réel.</p><div class="voice-actions"><button type="button" id="videoStart" class="primary">Créer la vidéo</button><button type="button" id="videoCancel" class="music-edit-btn hidden">Annuler</button></div><a id="videoDownload" class="primary hidden" download>Télécharger la vidéo</a></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="musicAudio" preload="none" loop></audio>
-<script src="music.js?v=transco-20261222"></script>
+<script src="music.js?v=background-20261223"></script>
 <script src="share-codec.js?v=transco-20261222"></script>
 <script src="backend-config.js?v=2"></script>
 <script src="backend.js?v=studio-20261222"></script>
 <script src="analytics.js?v=20261223"></script>
 <script src="voice.js?v=studio-20261222"></script>
 <script src="history.js?v=studio-20261222"></script>
-<script src="video.js?v=studio-20261222"></script>
+<script src="video.js?v=background-20261223"></script>
 <script src="festive-3d.js?v=cinema-20261222"></script>
-<script src="app.js?v=analytics-20261223"></script>
+<script src="app.js?v=background-20261223"></script>
 <script src="controls.js?v=studio-20261222"></script>
 </body>
 </html>

@@ -187,6 +187,7 @@ function openSurprise(){
  if(!viewData||$('openEnv').disabled||introCancel)return;
  if(!isFestive()||!window.EclatFestive){reveal();return}
  const data=viewData;let completed=false;
+ EclatMusic.startLocal(true); // Keep the user gesture for the local audio; restore normal volume after the intro.
  try{
   const cancel=EclatFestive.start(data,()=>{completed=true;introCancel=null;if(viewData===data&&!$('viewer').classList.contains('hidden'))reveal()});
   if(!completed)introCancel=cancel;

@@ -220,3 +220,11 @@ a.guide-link{display:inline-flex;align-items:center;text-decoration:none}
 .official-player[data-provider="apple"] iframe{aspect-ratio:auto;height:270px;min-height:270px;background:#fff}
 
 .analytics-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;font-size:12px}.analytics-links a,.analytics-links button{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}.analytics-links button{border:0;background:transparent;cursor:pointer;padding:4px 0}.analytics-links button:disabled{cursor:default;opacity:.7}.viewer-privacy{color:inherit;margin:12px 0 18px}
+
+/* Compact, accessible recipient control for direct background audio only. */
+#recipientMusic[data-playback="background"]{width:min(100%,440px);flex-direction:row-reverse;justify-content:flex-start;align-items:center;gap:10px;margin:10px auto 0;padding:0;background:transparent;border:0;box-shadow:none;overflow:visible}
+#recipientMusic[data-playback="background"] .track-main{flex:0 0 auto}
+#recipientMusic[data-playback="background"] .music-emblem,#recipientMusic[data-playback="background"] .track-text,#recipientMusic[data-playback="background"] #receivedAudioSettings{display:none}
+#recipientMusic[data-playback="background"] .music-play{width:44px;height:44px;flex-basis:44px;border-radius:50%;background:#fff3df;color:#6c2137;border:1px solid #e4cc9f;font-size:19px;box-shadow:0 3px 14px #0002}
+#recipientMusic[data-playback="background"] .music-status{color:inherit;font-size:12px;margin:0;text-align:right;line-height:1.4}
+#recipientMusic[data-playback="background"] .music-status:empty{display:none}
