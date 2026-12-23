@@ -228,3 +228,27 @@ a.guide-link{display:inline-flex;align-items:center;text-decoration:none}
 #recipientMusic[data-playback="background"] .music-play{width:44px;height:44px;flex-basis:44px;border-radius:50%;background:#fff3df;color:#6c2137;border:1px solid #e4cc9f;font-size:19px;box-shadow:0 3px 14px #0002}
 #recipientMusic[data-playback="background"] .music-status{color:inherit;font-size:12px;margin:0;text-align:right;line-height:1.4}
 #recipientMusic[data-playback="background"] .music-status:empty{display:none}
+
+/* Primary choices in the card studio */
+#quickChoices:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.quick-choice{display:flex;align-items:center;gap:10px;background:#eaf4ed;border:1px solid #619276;color:#174d38;border-radius:14px;min-height:82px;text-align:left;padding:13px 12px;cursor:pointer;min-width:0;line-height:1.3}
+#quick-music{background:#84213f;color:white;border-color:#84213f;box-shadow:0 4px 10px #7218331c}
+.quick-symbol{font-size:24px;flex:none}
+.quick-copy{min-width:0;display:grid;gap:4px}
+.quick-copy strong{font-size:15px;overflow-wrap:anywhere}
+.quick-summary{font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;opacity:.94}
+.quick-choice:hover{filter:brightness(.94)}
+.editor .select-trigger{border:1.5px solid #528567;background:#f6fbf7;cursor:pointer;gap:9px}
+.editor #musicPicker{border-color:#992e4e;background:#fff6f8}
+.editor .select-icon{color:white;background:#24583e}
+.editor #musicPicker .select-icon{background:#84213f}
+.choice-action{font-weight:700;font-size:13px;color:#215338}
+#musicPicker .choice-action{color:#84213f}
+.editor .select-chevron{border-color:currentColor;margin-left:0}
+.editor .theme{border:1px solid #acbeb2;cursor:pointer}
+.editor .theme.active{border-color:#24583e;box-shadow:0 0 0 2px #24583e}
+.editor .wizard-progress button:enabled{cursor:pointer;border-color:#91ad9b;color:#214934}
+.editor .wizard-progress button:enabled:hover{background:#e6f0e7}
+.editor :is(.quick-choice,.select-trigger,.theme,.wizard-progress button):focus-visible{outline:3px solid #1769ab;outline-offset:3px}
+@media(max-width:540px){.quick-choice{flex-direction:column;align-items:flex-start;gap:4px;padding:10px}.quick-copy{width:100%}.quick-symbol{line-height:1}.quick-copy strong{font-size:14px}.editor .select-trigger{padding:9px;gap:7px}.editor .select-value{font-size:14px}}
+@media(max-width:370px){#quickChoices:not([hidden]){grid-template-columns:1fr}.quick-choice{flex-direction:row;gap:10px;min-height:64px}.quick-copy{width:auto;flex:1}}

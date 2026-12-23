@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Éclat — Une carte pour toi"><meta property="og:description" content="Ouvre ta carte personnalisée, animée et musicale."><meta property="og:image" content="https://gracielmawala-cell.github.io/eclat/partage/christmas.png"><meta property="og:type" content="website"><meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
 <title>Éclat — Cartes de vœux</title>
-<link rel="stylesheet" href="style.css?v=background-20261223">
+<link rel="stylesheet" href="style.css?v=choix-2312a">
 </head>
 <body>
 <header class="header"><div class="shell head-inner">
@@ -18,11 +18,11 @@
 <section class="editor panel" aria-label="Personnalisation">
 <div class="panel-head editor-head"><div><h2 id="stepTitle" tabindex="-1">Style de la carte</h2><span class="muted" id="stepDescription">Choisis une occasion et tes couleurs.</span></div><button type="button" class="preview-jump" id="jumpPreview">Voir l’aperçu</button></div>
 <nav class="wizard-progress" aria-label="Étapes de création">
-<button type="button" data-step="1" aria-current="step"><i>1</i><span>Style</span></button><button type="button" data-step="2" disabled><i>2</i><span>Message</span></button><button type="button" data-step="3" disabled><i>3</i><span>Ambiance</span></button><button type="button" data-step="4" disabled><i>4</i><span>Vérifier</span></button>
+<button type="button" data-step="1" aria-current="step"><i>1</i><span>Style</span></button><button type="button" data-step="2"><i>2</i><span>Message</span></button><button type="button" data-step="3"><i>3</i><span>Musique</span></button><button type="button" data-step="4" disabled><i>4</i><span>Vérifier</span></button>
 </nav>
 <form id="cardForm" novalidate>
 <section class="wizard-step" id="step1" aria-label="Occasion et couleurs">
-<div class="form-section-title"><span>Apparence</span></div>
+<div id="quickChoices" hidden></div>
 <div class="field"><label for="occasion">Occasion</label><select id="occasion"><option value="christmas">Noël</option><option value="newyear">Nouvel An</option><option value="birthday">Anniversaire</option><option value="thanks">Remerciements</option><option value="celebrate">Félicitations</option></select></div>
 <div class="field"><label>Style de la carte</label><div class="theme-picker" id="themes" role="group" aria-label="Style de la carte">
 <button type="button" class="theme active" data-theme="rubis" aria-pressed="true"><span class="swatch rubis"><b>✦</b></span><span>Rubis Noël</span></button>
@@ -44,20 +44,20 @@
 <p class="hint photo-status" id="photoStatus" role="status">JPG, PNG, WebP · jusqu’à 25 Mo</p>
 <label id="photoShareLabel" class="checkline hidden"><input type="checkbox" id="photoShare" checked> Inclure une miniature de la photo dans le lien</label></div>
 </section>
-<section class="wizard-step hidden" id="step3" aria-label="Animation et musique"><div class="form-section-title"><span>Ambiance</span></div>
+<section class="wizard-step hidden" id="step3" aria-label="Animation et musique"><div class="form-section-title"><span>Musique et animation</span></div>
 <div class="field"><label for="effect">Animation de la carte</label><select id="effect"><option value="all">Effets 3D adaptés à l’occasion</option><option value="snow">Neige en profondeur</option><option value="crystal">Cristaux glacés</option><option value="sparkle">Étoiles et lumières dorées</option><option value="none">Sans animation</option></select></div>
 <div class="field music-field"><label for="music">Musique de la carte</label>
 <select id="music">
 <option value="none">Sans musique</option>
 <option value="custom">Mon fichier MP3 / piste autorisée</option>
-<optgroup label="Noël traditionnel">
+<optgroup label="Transco Léopard — musique de fond">
+<option value="lelo">Transco Léopard × Tidiane Mario — Lelo</option><option value="mulunge">Rebo × Transco Léopard — Mulunge</option><option value="nde-na-tingamo">Transco Léopard — Nde Na Tingamo</option><option value="grand-monde">Transco Léopard — Grand Monde</option><option value="bilolo">Transco Léopard — Bilolo</option><option value="likolo">Transco Léopard — Likolo</option>
+</optgroup><optgroup label="Noël traditionnel">
 <option selected value="jingle-bells">Jingle Bells · clochettes</option><option value="we-wish">We Wish You a Merry Christmas</option><option value="deck-halls">Deck the Halls</option><option value="o-tannenbaum">Mon beau sapin</option><option value="joy-to-world">Joy to the World</option>
 </optgroup><optgroup label="Féérie et piano doux">
 <option value="sugar-plum">Dance of the Sugar Plum Fairy</option><option value="silent-night">Douce nuit (Silent Night)</option><option value="first-noel">The First Noel</option>
 </optgroup><optgroup label="Ambiance congolaise — instrumental original">
 <option value="fete-kinshasa">Fête à Kinshasa · instrumental Éclat</option>
-</optgroup><optgroup label="Transco Léopard — musique de fond">
-<option value="lelo">Transco Léopard × Tidiane Mario — Lelo</option><option value="mulunge">Rebo × Transco Léopard — Mulunge</option><option value="nde-na-tingamo">Transco Léopard — Nde Na Tingamo</option><option value="grand-monde">Transco Léopard — Grand Monde</option><option value="bilolo">Transco Léopard — Bilolo</option><option value="likolo">Transco Léopard — Likolo</option>
 </optgroup><optgroup label="Artistes congolais — lecteurs officiels"><option value="auditorat">Transco Léopard — Auditorat Diabo</option><option value="eloko">Fally Ipupa — Eloko Oyo</option><option value="yo-pe">Innoss’B — Yo Pe</option><option value="loi">Koffi Olomidé — Loi</option><option value="yolele">Papa Wemba — Yolele</option>
 </optgroup></select>
 <div class="custom-music hidden" id="customMusic">
@@ -173,7 +173,7 @@
 <script src="history.js?v=studio-20261222"></script>
 <script src="video.js?v=background-20261223"></script>
 <script src="festive-3d.js?v=cinema-20261222"></script>
-<script src="app.js?v=background-20261223"></script>
-<script src="controls.js?v=studio-20261222"></script>
+<script src="app.js?v=choix-2312a"></script>
+<script src="controls.js?v=choix-2312a"></script>
 </body>
 </html>

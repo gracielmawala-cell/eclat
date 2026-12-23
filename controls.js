@@ -86,6 +86,9 @@
         select.dispatchEvent(new Event('input',{bubbles:true}));
         select.dispatchEvent(new Event('change',{bubbles:true}));
         dialog.close();
+        if(trigger.id==='quick-music'&&opt.value==='custom'){
+          dialog.addEventListener('close',()=>{document.querySelector('.wizard-progress [data-step="3"]').click();document.getElementById('customFile')?.focus();},{once:true});
+        }
       });
       container.append(button);
       entries.push(item);
@@ -150,12 +153,33 @@
     const chevron=node('span','select-chevron');
     chevron.setAttribute('aria-hidden','true');
     trigger.setAttribute('aria-labelledby',label.id+' '+value.id);
-    trigger.append(icon,value,chevron);
+    const action=node('span','choice-action','Choisir');
+    action.setAttribute('aria-hidden','true');
+    trigger.append(icon,value,action,chevron);
+    const quick=document.getElementById('quickChoices');
+    let shortcut,summary;
+    if(quick && id!=='occasion'){
+      shortcut=node('button','quick-choice');
+      shortcut.type='button';
+      shortcut.id='quick-'+id;
+      shortcut.setAttribute('aria-haspopup','dialog');
+      shortcut.setAttribute('aria-expanded','false');
+      shortcut.setAttribute('aria-controls','choiceDialog');
+      const symbol=node('span','quick-symbol',id==='music'?'♫':'✦');
+      symbol.setAttribute('aria-hidden','true');
+      const copy=node('span','quick-copy');
+      summary=node('span','quick-summary');
+      copy.append(node('strong','',id==='music'?'Choisir une musique':'Choisir une animation'),summary);
+      shortcut.append(symbol,copy);
+      shortcut.addEventListener('click',()=>openPicker(select,config,shortcut));
+      if(id==='music')quick.prepend(shortcut);else quick.append(shortcut);
+      quick.hidden=false;
+    }
     function sync(){
       const opt=select.selectedOptions[0];
       if(!opt)return;
       icon.textContent=config.icons?.[opt.value]||'♫';
-      value.textContent=display(opt,config);
+      value.textContent=display(opt,config);if(summary)summary.textContent=id==='music'?value.textContent.split(' — ').pop():value.textContent;
     }
     select.after(trigger);
     select.hidden=true;
