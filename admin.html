@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://qrbpcpukgyfdhfoqepch.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Administration — Éclat</title><link rel="stylesheet" href="admin.css?v=20261223"></head>
+<body>
+<header class="top"><a href="./" class="brand"><span aria-hidden="true">✧</span> éclat<em>.</em></a><a href="./" class="back">Retour à Éclat</a></header>
+<main>
+<section id="login" class="login panel" aria-labelledby="login-title">
+<div class="lock" aria-hidden="true">✧</div><h1 id="login-title">Administration privée</h1><p class="sub">Connecte-toi pour consulter l'activité d'Éclat.</p>
+<form id="login-form"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required placeholder="ton adresse e-mail"><label for="password">Mot de passe</label><input id="password" type="password" required autocomplete="current-password"><button id="login-submit" class="primary" type="submit">Se connecter</button><p class="status" id="login-status" role="status" aria-live="polite"></p></form>
+<p class="hint">L'accès est réservé au compte administrateur. Les statistiques ne contiennent aucune identité de visiteur.</p>
+</section>
+<section id="dashboard" hidden aria-labelledby="dash-title">
+<div class="intro"><div><p class="eyebrow">Administration</p><h1 id="dash-title">Activité d'Éclat</h1><p class="sub" id="date-range">Statistiques anonymes · heure de Kinshasa</p></div><div class="actions"><label for="period" class="sr-only">Période</label><select id="period"><option value="7">7 derniers jours</option><option value="30">30 derniers jours</option></select><button id="refresh" type="button">Actualiser</button><button id="logout" type="button">Déconnexion</button></div></div>
+<p class="status" id="dash-status" role="status" aria-live="polite"></p>
+<div class="kpis">
+<div class="panel metric"><span>Visites aujourd'hui</span><strong id="visits-today">—</strong><small>Chargements de la page</small></div>
+<div class="panel metric"><span>Sessions estimées</span><strong id="sessions">—</strong><small>Onglets actifs par jour</small></div>
+<div class="panel metric"><span>Cartes créées</span><strong id="created">—</strong><small>Liens générés avec succès</small></div>
+<div class="panel metric"><span>Cartes ouvertes</span><strong id="opened">—</strong><small>Hors aperçus de création</small></div>
+</div>
+<div class="two">
+<section class="panel chart"><div class="section-head"><h2>Fréquentation</h2><span id="total-visits">— visites</span></div><div id="daily-chart" class="bars"></div></section>
+<section class="panel chart"><div class="section-head"><h2>Heures les plus actives</h2><span>Heure de Kinshasa</span></div><div id="hour-chart" class="bars"></div></section>
+</div>
+<div class="two">
+<section class="panel"><div class="section-head"><h2>Musique choisie</h2><span>Cartes créées</span></div><div id="music-list" class="bars"></div></section>
+<section class="panel"><div class="section-head"><h2>Occasions</h2><span>Cartes ouvertes</span></div><div id="occasion-list" class="bars"></div></section>
+</div>
+<div class="two">
+<section class="panel"><div class="section-head"><h2>Appareils</h2><span>Visites</span></div><div id="device-list" class="bars"></div></section>
+<section class="panel metric"><span>Actions de partage</span><strong id="shares">—</strong><small>Copies de liens, partages natifs et clics WhatsApp, pas les destinataires réels.</small></section>
+</div>
+<p class="hint">Les sessions ne représentent pas des personnes identifiées. Les compteurs peuvent être incomplets (blocage des statistiques, bots, connexion interrompue). Aucun historique antérieur à l'installation du suivi n'est disponible.</p>
+</section>
+</main><footer>Éclat · Concepteur : Graciel MAWALA</footer>
+<script src="backend-config.js?v=2"></script><script src="admin.js?v=20261223"></script>
+</body></html>

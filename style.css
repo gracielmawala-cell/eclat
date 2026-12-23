@@ -218,3 +218,5 @@ a.guide-link{display:inline-flex;align-items:center;text-decoration:none}
 /* Lecteurs audio Transco : ne pas imposer le format vidéo 16:9. */
 .official-player[data-provider="audiomack"] iframe{aspect-ratio:auto;height:252px;min-height:252px;background:#151515}
 .official-player[data-provider="apple"] iframe{aspect-ratio:auto;height:270px;min-height:270px;background:#fff}
+
+.analytics-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;font-size:12px}.analytics-links a,.analytics-links button{color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}.analytics-links button{border:0;background:transparent;cursor:pointer;padding:4px 0}.analytics-links button:disabled{cursor:default;opacity:.7}.viewer-privacy{color:inherit;margin:12px 0 18px}

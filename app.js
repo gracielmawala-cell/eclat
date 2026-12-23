@@ -113,6 +113,7 @@ function refreshShare(){
 }
 function updateWhatsApp(){const active=activeShare();if(!active)return;active.item.caption=$('shareCaption').value;const themed=new URL('partage/'+(shareState.protected?'carte':active.item.occasion)+'.html',location.href);themed.hash=new URL(active.link).hash;$('shareWhatsApp').href='https://wa.me/?text='+encodeURIComponent(($('shareCaption').value.trim()||'Une carte pour toi !')+'\n'+themed.href)}
 $('shareCaption').addEventListener('input',updateWhatsApp);
+$('shareWhatsApp').addEventListener('click',()=>{const active=activeShare();if(active)window.EclatAnalytics?.shared(active.item.occasion)});
 function beginShare(){
  $('shareTitle').textContent='Ta carte est presque prête';
  $('shareSubtitle').textContent='Nous préparons le lien de partage.';
@@ -135,11 +136,12 @@ $('shareCopy').addEventListener('click',async()=>{
  const active=activeShare();if(!active)return;
  let ok=false;
  try{await navigator.clipboard.writeText(active.link);ok=true}catch{try{$('shareUrl').focus();$('shareUrl').select();ok=document.execCommand('copy')}catch{}}
+ if(ok)window.EclatAnalytics?.shared(active.item.occasion);
  $('shareStatus').textContent=ok?'Lien copié. Tu peux maintenant l’envoyer.':'Sélectionne et copie le lien manuellement.';
 });
 $('shareNative').addEventListener('click',async()=>{
  const active=activeShare();if(!active||!navigator.share)return;
- try{await navigator.share({title:'Carte de vœux Éclat',text:$('shareCaption').value.trim()||'Une carte de vœux pour toi !',url:active.link});$('shareStatus').textContent='Partage terminé.'}catch(err){if(err.name!=='AbortError')$('shareStatus').textContent='Copie le lien ou utilise WhatsApp.'}
+ try{await navigator.share({title:'Carte de vœux Éclat',text:$('shareCaption').value.trim()||'Une carte de vœux pour toi !',url:active.link});window.EclatAnalytics?.shared(active.item.occasion);$('shareStatus').textContent='Partage terminé.'}catch(err){if(err.name!=='AbortError')$('shareStatus').textContent='Copie le lien ou utilise WhatsApp.'}
 });
 let wizardStep=1,furthestStep=1;
 const stepInfo=[null,['Style de la carte','Choisis une occasion et tes couleurs.'],['Message et photo','Écris tes vœux et ajoute une photo.'],['Ambiance musicale','Choisis les effets et le passage musical.'],['Vérification','Relis ta carte et prépare le partage.']];
@@ -168,7 +170,7 @@ $('cardForm').addEventListener('submit',async e=>{
    if(d.photo)base.lightLink=shareLink(await tokenFor({...d,photo:null},pass));
    return base;
   }));
-  EclatHistory.save(links,!!pass);finishShare(links,!!pass,EclatRemote.configured&&links.some(x=>!x.remote));
+  EclatHistory.save(links,!!pass);window.EclatAnalytics?.created(data);finishShare(links,!!pass,EclatRemote.configured&&links.some(x=>!x.remote));
  }catch(err){
   if($('shareDialog').open)$('shareDialog').close();
   $('formStatus').textContent=voiceBlob?err.message:'Impossible de générer le lien. Vérifie ton navigateur ou réessaie.';
@@ -191,7 +193,7 @@ function openSurprise(){
  }catch{introCancel=null;reveal()}
 }
 function ready(){show('envelopeWrap');show('reveal',false);$('viewerName').textContent=viewData.recipient;$('envelope').classList.remove('open');$('openEnv').disabled=false;$('envelope').disabled=false;if(isFestive())window.EclatFestive?.preload().catch(()=>{})}
-function reveal(){if(!viewData||$('openEnv').disabled)return;EclatMusic.startLocal();EclatVoice.playReceived();$('openEnv').disabled=true;$('envelope').disabled=true;$('envelope').classList.add('open');animTimer=setTimeout(()=>{art($('receivedArt'),viewData,previewMode?photoImage:viewImage);show('envelopeWrap',false);show('reveal');EclatMusic.openReceivedAudio()},window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:950)}
+function reveal(){if(!viewData||$('openEnv').disabled)return;EclatMusic.startLocal();EclatVoice.playReceived();$('openEnv').disabled=true;$('envelope').disabled=true;$('envelope').classList.add('open');animTimer=setTimeout(()=>{art($('receivedArt'),viewData,previewMode?photoImage:viewImage);show('envelopeWrap',false);show('reveal');if(!previewMode)window.EclatAnalytics?.opened(viewData);EclatMusic.openReceivedAudio()},window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:950)}
 $('envelope').onclick=openSurprise;$('openEnv').onclick=openSurprise;$('again').onclick=()=>{EclatVoice.setupReceived(previewMode?EclatVoice.blob():viewData?.voiceBlob);EclatMusic.showTrack(viewData?.music,'received',viewData?.customMusic,previewMode,viewData?.musicTrim);ready();if(isFestive())openSurprise()};$('receivedDownload').onclick=()=>exportPng($('receivedArt'),viewData?.recipient);
 $('jumpPreview').onclick=()=>{$('studio').classList.add('show-mobile-preview');$('apercu').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};$('testOpen').onclick=()=>{if(EclatVoice.recording()){toast('Arrête d’abord le message vocal.');return}beginView(current(null,true),true)};$('backStudio').onclick=resetStudio;
 // Compatibilité avec les pages d’accueil déjà mises en cache.
