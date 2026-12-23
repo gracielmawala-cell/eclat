@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta property="og:title" content="Éclat — Une carte pour toi"><meta property="og:description" content="Ouvre ta carte personnalisée, animée et musicale."><meta property="og:image" content="https://gracielmawala-cell.github.io/eclat/partage/christmas.png"><meta property="og:type" content="website"><meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
 <title>Éclat — Cartes de vœux</title>
-<link rel="stylesheet" href="style.css?v=creation-2312d">
+<link rel="stylesheet" href="style.css?v=mobile-24a">
 </head>
 <body>
 <header class="header"><div class="shell head-inner">
@@ -52,7 +52,7 @@
 <div class="field music-field"><label for="music">Musique de la carte</label>
 <select id="music"><option value="" selected disabled hidden>Choisir une musique</option>
 <option value="none">Sans musique</option>
-<option value="custom">Mon fichier MP3 / piste autorisée</option>
+<option value="custom">Ma musique personnelle</option>
 <optgroup label="Transco Léopard — musique de fond">
 <option value="lelo">Transco Léopard × Tidiane Mario — Lelo</option><option value="mulunge">Rebo × Transco Léopard — Mulunge</option><option value="nde-na-tingamo">Transco Léopard — Nde Na Tingamo</option><option value="grand-monde">Transco Léopard — Grand Monde</option><option value="bilolo">Transco Léopard — Bilolo</option><option value="likolo">Transco Léopard — Likolo</option>
 </optgroup><optgroup label="Noël traditionnel">
@@ -61,15 +61,14 @@
 <option value="sugar-plum">Dance of the Sugar Plum Fairy</option><option value="silent-night">Douce nuit (Silent Night)</option><option value="first-noel">The First Noel</option>
 </optgroup><optgroup label="Ambiance congolaise — instrumental original">
 <option value="fete-kinshasa">Fête à Kinshasa · instrumental Éclat</option>
-</optgroup><optgroup label="Artistes congolais — lecteurs officiels"><option value="auditorat">Transco Léopard — Auditorat Diabo</option><option value="eloko">Fally Ipupa — Eloko Oyo</option><option value="yo-pe">Innoss’B — Yo Pe</option><option value="loi">Koffi Olomidé — Loi</option><option value="yolele">Papa Wemba — Yolele</option>
 </optgroup></select>
 <div class="custom-music hidden" id="customMusic">
 <label for="customTitle">Titre et artiste</label><input id="customTitle" maxlength="100" placeholder="Ex. Ma sélection — Graciel MAWALA">
 <div class="audio-upload"><input id="customFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac"><label for="customFile" class="audio-upload-label"><span class="upload-icon" aria-hidden="true">♫</span><span><strong id="customFileLabel">Choisir un fichier audio</strong><small>Depuis ton appareil · 25 Mo max.</small></span><span class="upload-plus" aria-hidden="true">+</span></label></div>
 <div class="music-edit-actions hidden" id="customFileActions"><button type="button" id="clearCustomFile" class="music-edit-btn">Retirer le fichier</button></div>
 <small id="customFileStatus" class="hint" role="status">Écoute et teste ton fichier localement, sans l’envoyer sur un serveur.</small>
-<label for="customUrl">Lien audio HTTPS autorisé (pour partager)</label><input id="customUrl" type="text" inputmode="url" placeholder="https://…/musique.mp3" maxlength="1000" autocomplete="off" spellcheck="false">
-<p class="hint">Pour partager cette musique, ajoute une URL audio directe autorisée. Le fichier importé reste sur ton appareil.</p>
+<label for="customUrl">Lien direct vers ton audio (HTTPS)</label><input id="customUrl" type="text" inputmode="url" placeholder="https://…/musique.mp3" maxlength="1000" autocomplete="off" spellcheck="false">
+<p class="hint">Le fichier local sert à la préécoute. Pour le partager, indique son lien audio direct.</p>
 </div>
 <div class="music-box" id="previewMusic" aria-label="Préécoute musicale">
 <div class="track-main"><span class="music-emblem" aria-hidden="true">♫</span><div class="track-text"><strong id="previewTrackName"></strong><small id="previewTrackDescription"></small></div><button class="music-play" type="button" id="previewPlay" aria-label="Écouter la musique">▶</button></div>
@@ -85,7 +84,7 @@
 <div class="trim-numbers"><label for="trimStartSec">Début (sec.)<input type="number" id="trimStartSec" min="0" max="1" step=".1" value="0" disabled></label><label for="trimEndSec">Fin (sec.)<input type="number" id="trimEndSec" min="0" max="1" step=".1" value="1" disabled></label></div>
 <div class="trim-actions"><button type="button" id="listenTrim" class="music-edit-btn" disabled>▶ Écouter l’extrait</button><button type="button" id="resetTrim" class="music-edit-btn" disabled>Piste entière</button></div>
 <button id="confirmTrim" type="button" class="primary trim-confirm" disabled>Valider l’extrait</button></dialog></div><p class="music-status" id="previewMusicStatus" role="status"></p><div class="music-edit-actions"><button type="button" id="changeMusic" class="music-edit-btn">Changer la musique</button><button type="button" id="removeMusic" class="music-edit-btn music-remove-btn">Retirer</button></div></div>
-<p class="hint" id="musicHint">Les musiques de fond démarrent à l’ouverture. Choisis un passage de 60 secondes maximum. Les lecteurs officiels restent séparés.</p></div>
+<p class="hint" id="musicHint">Les musiques de fond démarrent à l’ouverture. Choisis un passage de 60 secondes maximum.</p></div>
 <section class="voice-panel" aria-label="Message vocal"><div class="voice-head"><span class="music-emblem" aria-hidden="true">♩</span><div><strong>Message vocal</strong><small>Facultatif · 1 minute maximum</small></div></div>
 <div class="voice-actions"><button type="button" class="music-edit-btn" id="voiceRecord">Enregistrer ma voix</button><button type="button" class="music-edit-btn music-remove-btn hidden" id="voiceStop">■ Arrêter</button><label for="voiceImport" class="music-edit-btn voice-file">Importer une voix<input type="file" id="voiceImport" accept="audio/*,.mp3,.m4a,.wav,.ogg,.webm"></label><button type="button" class="music-edit-btn music-remove-btn hidden" id="voiceRemove">Retirer</button></div>
 <p id="voiceStatus" class="hint" role="status">Aucun message vocal.</p><audio controls id="voicePreview" class="hidden" preload="metadata"></audio>
@@ -106,7 +105,7 @@
 </form>
 </section>
 <section class="preview panel" id="apercu" aria-label="Aperçu en direct">
-<div class="preview-head"><div><h2>Aperçu</h2><p>La carte telle qu'elle apparaîtra.</p></div><span class="live"><i></i> En direct</span></div>
+<button class="secondary mobile-back" id="mobileBack" type="button">‹ Retour aux choix</button><div class="preview-head"><div><h2>Aperçu</h2><p>La carte telle qu'elle apparaîtra.</p></div><span class="live"><i></i> En direct</span></div>
 <div class="stage holiday-stage" id="stage" data-empty="true"><div id="blankCard"><span aria-hidden="true">✉</span><strong id="emptyPrompt">Choisis une occasion et un modèle</strong></div><div class="stage-halo" aria-hidden="true"></div><div class="fx-layer" id="previewFx" aria-hidden="true"></div><div class="art-wrap" id="tiltCard"><canvas id="art" width="840" height="1040" aria-label="Aperçu de la carte personnalisée"></canvas><div class="card-gloss" aria-hidden="true"></div></div><div class="stage-floor" aria-hidden="true"></div></div>
 <div class="preview-foot"><button id="testOpen" class="secondary" type="button"><span aria-hidden="true">✉</span> Tester l'ouverture</button><button id="download" class="secondary" type="button"><span aria-hidden="true">▧</span> Image PNG</button><button id="openVideo" class="secondary" type="button">▶ Vidéo</button></div>
 </section>
@@ -136,7 +135,11 @@
   <h2 id="shareTitle">Ta carte est prête !</h2>
   <p class="share-subtitle" id="shareSubtitle">Choisis comment envoyer ta carte.</p>
   <div id="shareBusy" class="share-busy hidden" role="status"><i aria-hidden="true"></i> Création du lien…</div>
-  <div id="shareContent" class="hidden">
+  <div id="shortIssue" class="hidden" role="status">
+      <button type="button" id="retryShort" class="primary">Réessayer le lien court</button>
+      <button type="button" class="secondary" id="useLong">Utiliser un lien long</button>
+    </div>
+    <div id="shareContent"  class="hidden">
     <div id="shareRecipients" class="share-recipients hidden" role="group" aria-label="Destinataires"></div>
     <div class="share-preview">
       <div class="share-envelope" aria-hidden="true">✉</div>
@@ -151,7 +154,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></svg><span>Copier</span>
     </button></div>
     <p id="shareLinkInfo" class="share-link-info"></p>
-    <div class="share-caption-box"><label class="share-label" for="shareCaption">Message accompagnant le lien WhatsApp</label><textarea id="shareCaption" maxlength="240" rows="2" placeholder="Une surprise pour toi !"></textarea><p class="hint">L’image d’aperçu correspond à l’occasion. Le texte ci-dessus accompagne le lien, sans modifier les vœux de la carte.</p></div><div class="share-action-grid">
+    <div class="share-caption-box"><label class="share-label" for="shareCaption">Message accompagnant le lien WhatsApp</label><textarea id="shareCaption" maxlength="240" rows="2" placeholder="Une surprise pour toi !"></textarea><label class="checkline whatsapp-cover"><input type="checkbox" id="waCover"> Aperçu WhatsApp par occasion (lien plus long)</label></div><div class="share-action-grid">
       <a id="shareWhatsApp" class="share-action share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.6 7.6l-4.4 1.2 1.2-4.3A8.6 8.6 0 1 1 20.5 11.8Z"/><path d="M9.1 7.7c-.6 0-1.2.7-1.2 1.7 0 2.6 3.2 5.9 6.4 6.2 1.1.1 1.9-.7 2-1.5l-2.3-1.2-.9 1c-1.3-.4-2.9-1.9-3.2-3.3l.8-.8-1.1-2.1Z"/></svg><span>WhatsApp</span>
       </a>
@@ -167,17 +170,18 @@
 <dialog class="feature-dialog" id="videoDialog" aria-labelledby="videoTitle"><div class="feature-head"><h2 id="videoTitle">Exporter en vidéo</h2><button class="share-close" type="button" id="videoClose" aria-label="Fermer">×</button></div><label for="videoDuration">Durée minimale</label><select id="videoDuration"><option value="10">10 secondes</option><option value="15" selected>15 secondes</option><option value="25">25 secondes</option></select><label class="checkline"><input id="videoSound" type="checkbox" checked> Inclure la musique et le message vocal</label><p class="hint" id="videoHint">La voix est conservée en entier. Le format MP4 ou WebM dépend du navigateur.</p><progress id="videoProgress" value="0" max="100"></progress><p id="videoStatus" class="hint" role="status">L’export se fait sur ton appareil, en temps réel.</p><div class="voice-actions"><button type="button" id="videoStart" class="primary">Créer la vidéo</button><button type="button" id="videoCancel" class="music-edit-btn hidden">Annuler</button></div><a id="videoDownload" class="primary hidden" download>Télécharger la vidéo</a></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="musicAudio" preload="none" loop></audio>
-<script src="music.js?v=kin-20261223-2"></script>
+<script src="music.js?v=mobile-24a"></script>
 <script src="share-codec.js?v=scenes-2312c"></script>
 <script src="backend-config.js?v=2"></script>
-<script src="backend.js?v=studio-20261222"></script>
+<script src="backend.js?v=mobile-24a"></script>
 <script src="analytics.js?v=20261223"></script>
 <script src="voice.js?v=studio-20261222"></script>
 <script src="history.js?v=studio-20261222"></script>
 <script src="video.js?v=scenes-2312c"></script>
-<script src="festive-3d.js?v=scenes-2312c"></script>
-<script src="app.js?v=creation-2312d"></script>
+<script src="festive-3d.js?v=mobile-24a"></script>
+<script src="app.js?v=mobile-24a"></script>
 <script src="controls.js?v=scenes-2312c"></script>
 </body>
 </html>
+
 

@@ -141,7 +141,7 @@ let currentCode=null;
 async function attachVoice(data,pass=''){if(!data.hasVoice)return data;try{if(!currentCode)throw Error();data.voiceBlob=await decodeVoice(await EclatRemote.readVoice(currentCode),pass)}catch{data.voiceUnavailable=true}return data}
 // La création produit une seule fenêtre de partage. Les anciens liens restent lisibles.
 let shareState={items:[],selected:0,variant:'full',protected:false,remoteFailed:false};
-function shareLink(token){const u=new URL('./',location.href);u.hash=token;u.search=token.startsWith('s')?'?v=3':'';return u.href}
+function shareLink(token){const u=new URL('./',location.href);u.hash=token;u.search='';return u.href}
 function activeShare(){const item=shareState.items[shareState.selected];return item?{item,link:shareState.variant==='light'&&item.lightLink?item.lightLink:item.link}:null}
 function refreshShare(){
  const active=activeShare();if(!active)return;const {item,link}=active;
@@ -160,19 +160,20 @@ function refreshShare(){
  $('shareStatus').textContent='';
  document.querySelectorAll('#shareRecipients button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===shareState.selected)));
 }
-function updateWhatsApp(){const active=activeShare();if(!active)return;active.item.caption=$('shareCaption').value;const themed=new URL('partage/'+(shareState.protected?'carte':active.item.occasion)+'.html',location.href);themed.hash=new URL(active.link).hash;$('shareWhatsApp').href='https://wa.me/?text='+encodeURIComponent(($('shareCaption').value.trim()||'Une carte pour toi !')+'\n'+themed.href)}
-$('shareCaption').addEventListener('input',updateWhatsApp);
+function updateWhatsApp(){const active=activeShare();if(!active)return;active.item.caption=$('shareCaption').value;const themed=new URL('partage/'+(shareState.protected?'carte':active.item.occasion)+'.html',location.href);themed.hash=new URL(active.link).hash;$('shareWhatsApp').href='https://wa.me/?text='+encodeURIComponent(($('shareCaption').value.trim()||'Une carte pour toi !')+'\n'+($('waCover').checked?themed.href:active.link))}
+$('waCover').addEventListener('change',updateWhatsApp);$('shareCaption').addEventListener('input',updateWhatsApp);
 $('shareWhatsApp').addEventListener('click',()=>{const active=activeShare();if(active)window.EclatAnalytics?.shared(active.item.occasion)});
 function beginShare(){
  $('shareTitle').textContent='Ta carte est presque prête';
  $('shareSubtitle').textContent='Nous préparons le lien de partage.';
- show('shareBusy');show('shareContent',false);
+ show('shortIssue',false);show('shareBusy');show('shareContent',false);
  if(!$('shareDialog').open)$('shareDialog').showModal();
 }
 function finishShare(items,protectedLink,remoteFailed){
+ $('waCover').checked=false;
  shareState={items,selected:0,variant:'full',protected:protectedLink,remoteFailed};
  $('shareTitle').textContent=items.length===1?'Ta carte est prête !':'Tes cartes sont prêtes !';
- $('shareSubtitle').textContent=remoteFailed?'Le service de liens courts est indisponible. Tu peux partager un lien direct.':'Choisis comment envoyer ta surprise.';
+ $('shareSubtitle').textContent=remoteFailed?'Un lien long a été choisi pour les cartes sans lien court.':'Choisis comment envoyer ta surprise.';
  const select=$('shareRecipients');select.replaceChildren();
  items.forEach((item,i)=>{const b=document.createElement('button');b.type='button';b.textContent=item.name;b.setAttribute('aria-pressed',String(i===0));b.onclick=()=>{shareState.selected=i;shareState.variant='full';refreshShare()};select.append(b)});
  show('shareRecipients',items.length>1);show('shareBusy',false);show('shareContent');refreshShare();
@@ -221,20 +222,47 @@ goStep(1,false);
 show('remoteNotice',EclatRemote.configured);
 $('cardForm').addEventListener('submit',async e=>{
  e.preventDefault();if(wizardStep!==4){nextStep();return}if(!checkStyle()||!checkSound()||!validateMessage())return;const names=recipients(),pass=$('password').value;
- if(!EclatMusic.canShare()){goStep(3);$('formStatus').textContent='Pour partager cette piste, indique un lien audio HTTPS direct et autorisé (MP3, WAV, M4A, OGG, AAC ou FLAC). Pour tester ton fichier local, utilise Tester l’ouverture.';return}
+ if(!EclatMusic.canShare()){goStep(3);$('formStatus').textContent='Pour partager ta piste, indique son lien audio HTTPS direct (MP3, WAV, M4A, OGG, AAC ou FLAC). Pour tester ton fichier local, utilise Tester l’ouverture.';return}
  if(!names.length||names.length>10||names.some(n=>n.length>45)){$('formStatus').textContent='Entre 1 à 10 prénoms de 45 caractères maximum.';return}
  if(!$('sender').value.trim()||!$('message').value.trim()){$('formStatus').textContent='Renseigne ton prénom et ton message.';return}
  if(pass&&pass.length<8){$('options').open=true;$('password').focus();$('formStatus').textContent='Le mot de passe doit faire au moins 8 caractères.';return}
  if(EclatVoice.recording()){goStep(3);$('formStatus').textContent='Arrête l’enregistrement avant de générer.';return}if(!EclatVoice.consented()){goStep(3);$('formStatus').textContent='Confirme que tu veux inclure le message vocal, ou retire-le.';return}const voiceBlob=EclatVoice.blob();const data=names.map(name=>current(name));$('generate').disabled=true;$('formStatus').textContent='';beginShare();
  try{
-  const voice=voiceBlob?await encodeVoice(voiceBlob,pass):null;const links=await Promise.all(data.map(async d=>{
-   const token=await tokenFor(d,pass);
-   const base={name:d.recipient,occasion:d.occasion,message:d.message,link:shareLink(token),remote:false,lightLink:null};
-   if(EclatRemote.configured){try{const id=voice?await EclatRemote.createVoice(token,voice):await EclatRemote.create(token);return {...base,link:shareLink('s'+id),remote:true}}catch(err){if(voice)throw Error('Le stockage vocal est indisponible. Réessaie ou retire le message vocal.')}}if(voice)throw Error('Un lien court est nécessaire pour partager le message vocal.');
-   if(d.photo)base.lightLink=shareLink(await tokenFor({...d,photo:null},pass));
-   return base;
-  }));
-  EclatHistory.save(links,!!pass);window.EclatAnalytics?.created(data);finishShare(links,!!pass,EclatRemote.configured&&links.some(x=>!x.remote));
+  const voice=voiceBlob?await encodeVoice(voiceBlob,pass):null;
+  const jobs=await Promise.all(data.map(async d=>({card:d,token:await tokenFor(d,pass),code:null})));
+  while(true){
+    await Promise.all(jobs.filter(j=>!j.code).map(async j=>{
+      try{j.code=voice?await EclatRemote.createVoice(j.token,voice):await EclatRemote.create(j.token)}catch{}
+    }));
+    if(!$('shareDialog').open)return;
+    const failed=jobs.filter(j=>!j.code);
+    if(!failed.length)break;
+    show('shareBusy',false);show('shortIssue');show('useLong',!voice);
+    $('shareTitle').textContent='Lien court indisponible';
+    $('shareSubtitle').textContent=voice?'Réessaie pour inclure le message vocal.':"Réessaie ou choisis un lien long qui contient la carte.";
+    const choice=await new Promise(resolve=>{
+      const dialog=$('shareDialog');
+      const close=()=>finish('cancel');
+      function finish(value){
+        dialog.removeEventListener('close',close);
+        $('retryShort').onclick=$('useLong').onclick=null;
+        resolve(value);
+      }
+      dialog.addEventListener('close',close);
+      $('retryShort').onclick=()=>finish('retry');
+      $('useLong').onclick=()=>finish('long');
+      $('retryShort').focus();
+    });
+    show('shortIssue',false);
+    if(choice==='cancel')return;
+    if(choice==='long'&&!voice)break;
+    beginShare();
+  }
+  const links=await Promise.all(jobs.map(async ({card:d,code,token})=>({
+    name:d.recipient,occasion:d.occasion,message:d.message,link:shareLink(code?'s'+code:token),remote:!!code,
+    lightLink:!code&&d.photo?shareLink(await tokenFor({...d,photo:null},pass)):null
+  })));
+  EclatHistory.save(links,!!pass);window.EclatAnalytics?.created(data);finishShare(links,!!pass,links.some(x=>!x.remote));
  }catch(err){
   if($('shareDialog').open)$('shareDialog').close();
   $('formStatus').textContent=voiceBlob?err.message:'Impossible de générer le lien. Vérifie ton navigateur ou réessaie.';
@@ -260,6 +288,11 @@ function openSurprise(){
 function ready(){show('envelopeWrap');show('reveal',false);$('viewerName').textContent=viewData.recipient;$('envelope').classList.remove('open');$('openEnv').disabled=false;$('envelope').disabled=false;if(isFestive())window.EclatFestive?.preload().catch(()=>{})}
 function reveal(fromFilm=false){if(!viewData||$('openEnv').disabled)return;EclatMusic.startLocal();EclatVoice.playReceived();$('openEnv').disabled=true;$('envelope').disabled=true;$('envelope').classList.add('open');animTimer=setTimeout(()=>{art($('receivedArt'),viewData,previewMode?photoImage:viewImage);show('envelopeWrap',false);show('reveal');if(!previewMode)window.EclatAnalytics?.opened(viewData);EclatMusic.openReceivedAudio()},fromFilm||viewData.effect==='none'||motionPaused||window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:950)}
 $('envelope').onclick=openSurprise;$('openEnv').onclick=openSurprise;$('again').onclick=()=>{EclatVoice.setupReceived(previewMode?EclatVoice.blob():viewData?.voiceBlob);EclatMusic.showTrack(viewData?.music,'received',viewData?.customMusic,previewMode,viewData?.musicTrim);ready();openSurprise()};$('receivedDownload').onclick=()=>exportPng($('receivedArt'),viewData?.recipient);
+$('mobileBack').onclick=()=>{
+ $('studio').classList.remove('show-mobile-preview');
+ $('jumpPreview').focus({preventScroll:true});
+ document.querySelector('.editor').scrollIntoView({block:'start'});
+};
 $('jumpPreview').onclick=()=>{$('studio').classList.add('show-mobile-preview');$('apercu').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})};$('testOpen').onclick=()=>{if(EclatVoice.recording()){toast('Arrête d’abord le message vocal.');return}if(checkStyle()&&checkSound())beginView(current(null,true),true)};$('backStudio').onclick=resetStudio;
 // Compatibilité avec les pages d’accueil déjà mises en cache.
 if ($('howBtn') && $('howDialog') && $('closeHow')) { $('howBtn').onclick=()=>$('howDialog').showModal(); $('closeHow').onclick=()=>$('howDialog').close(); }
@@ -303,4 +336,5 @@ for(const canvas of document.querySelectorAll('.motif')){
  c.fillStyle=p.hi;c.fillRect(0,0,336,100);c.scale(.4,.48);illustration(c,k,p,840,1040);
 }
 update();route();
+
 

@@ -34,8 +34,8 @@ function audio(){
  return {cue,resume:()=>c.resume().catch(()=>{}),mute(v){muted=v;gain()},volume(v){volume=v;gain()},close(){try{g.gain.setTargetAtTime(0,c.currentTime,.02);setTimeout(()=>c.close().catch(()=>{}),100)}catch{}}};
 }
 function build(T,canvas,xmas,year,occasion,effect='all'){
- const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
- const mobile=matchMedia('(max-width:700px)').matches;renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.35:1.75));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+ const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'default'});
+ const mobile=matchMedia('(max-width:760px), (pointer:coarse)').matches;renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.2:1.75));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
  const scene=new T.Scene();scene.background=new T.Color(xmas?0x071b31:0x080b24);scene.fog=new T.FogExp2(xmas?0x10283f:0x0b1028,.024);
  const cam=new T.PerspectiveCamera(48,1,.1,160);scene.add(new T.HemisphereLight(0xd4eaff,0x233348,2.1));
  for(const [col,int,x,y,z] of [[0xffddb0,3,-6,9,8],[0x82b6ff,2.5,6,5,-7]]){const l=new T.DirectionalLight(col,int);l.position.set(x,y,z);scene.add(l)}
@@ -253,14 +253,14 @@ function build(T,canvas,xmas,year,occasion,effect='all'){
  let last=0,w=0,h=0;
  function render(t){
   const W=Math.max(1,canvas.clientWidth),H=Math.max(1,canvas.clientHeight);if(W!==w||H!==h){w=W;h=H;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-  const portrait=Math.max(1,(xmas?.59:.81)/cam.aspect),dt=Math.min(.065,Math.max(0,t-last));last=t;
+  const portrait=Math.max(1,(xmas?.56:.81)/cam.aspect),dt=Math.min(.065,Math.max(0,t-last));last=t;
   for(let i=0;i<flakes.a.length;i+=3){flakes.a[i]+=Math.sin(t+i)*dt*.13;flakes.a[i+1]-=dt*(winter?.9:effect==='sparkle'?-.48:.26);if(flakes.a[i+1]<0)flakes.a[i+1]=18;else if(flakes.a[i+1]>18)flakes.a[i+1]=0}flakes.geo.attributes.position.needsUpdate=true;
   const k=ease(t/6);let cx=lerp(6.5,0,k),cy=lerp(5.8,3,k),cz=lerp(15,xmas?9.95:10.4,k)*portrait,lookY=xmas?2.7:2.5,lookZ=-2;
   for(const fn of animate)fn(t);
   if(special){
     years.visible=false;tree.visible=false;counters.visible=false;
     const angle=.8*(1-ease(t/4))+.16*Math.sin(t*.87);
-    const dist=(9.6+3.3*(1-ease(t/4))+.85*ease((t-6)/2))*Math.max(1,.72/cam.aspect);
+    const dist=(9.6+3.3*(1-ease(t/4))+.85*ease((t-6)/2))*Math.max(1,.68/cam.aspect);
     cx=Math.sin(angle)*dist;cz=Math.cos(angle)*dist-2;cy=4.4+2.3*(1-ease(t/4));lookY=2.05;
     lamp.intensity=24+18*ease((t-2)/3);lamp.position.x=2*Math.sin(t*.8);
     centerpiece.rotation.y=.12*Math.sin(t*.65);

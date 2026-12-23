@@ -8,7 +8,7 @@
   const validToken = value => typeof value==='string' && value.length>=10 && value.length<=15000 && /^[23][A-Za-z0-9_-]+$/.test(value);
   async function rpc(name, args) {
     if(!configured) throw Error('Service de liens courts non connecté');
-    const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),10000);
+    const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),16000);
     try {
       const response=await fetch(endpoint+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify(args),signal:controller.signal,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
       if(!response.ok)throw Error('Service de liens courts indisponible');
@@ -32,3 +32,4 @@
   async function readVoice(code){if(!validCode(code))throw Error('Lien invalide');const result=await rpc('eclat_read_voice',{p_code:code});if(typeof result!=='string'||result.length>600000||! /^[12]:audio\/(webm|mp4|ogg|wav|mpeg):[A-Za-z0-9_-]+$/.test(result))throw Error('Message vocal indisponible');return result}
   window.EclatRemote={configured,create,read,validCode,createVoice,readVoice};
 })();
+
