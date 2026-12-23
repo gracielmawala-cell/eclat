@@ -1,8 +1,18 @@
 'use strict';
-/* Public-domain melodies in newly synthesized arrangements + published official players.
+/* Local audio tracks + published official players.
    External audio players load only when the listener opens the card or requests preview playback. */
 (() => {
+const localFiles={
+  "lelo": "Lelo-2min",
+  "mulunge": "Mulunge-18s",
+  "grand-monde": "Grand-Monde-2min",
+  "bilolo": "Bilolo-2min",
+  "likolo": "Likolo-2min",
+  "nde-na-tingamo": "Nde-Na-Tingamo-2min"
+};
+const localSource=k=>'./music/'+(localFiles[k]||k)+'.mp3';
 const catalog={
+ 'nde-na-tingamo':{title:'Nde Na Tingamo',desc:'Transco Léopard',kind:'local'},
  'none':{title:'Sans musique',kind:'none'},
  'custom':{title:'Ma musique',desc:'Piste personnelle ou autorisée',kind:'local'},
  'jingle-bells':{title:'Jingle Bells',desc:'Clochettes · arrangement instrumental',kind:'local'},
@@ -14,12 +24,12 @@ const catalog={
  'silent-night':{title:'Douce nuit (Silent Night)',desc:'Piano doux · arrangement instrumental',kind:'local'},
  'first-noel':{title:'The First Noel',desc:'Piano · arrangement instrumental',kind:'local'},
  'fete-kinshasa':{title:'Fête à Kinshasa',desc:'Instrumental original aux rythmes festifs',kind:'local'},
- 'lelo':{title:'Lelo',desc:'Transco Léopard × Tidiane Mario',kind:'official',provider:'apple',album:'lelo-feat-tidiane-mario-single/6836793854'},
- 'mulunge':{title:'Mulunge',desc:'Rebo × Transco Léopard',kind:'official',provider:'audiomack',artist:'rebotchulo',slug:'mulunge'},
+ 'lelo':{title:'Lelo',desc:'Transco Léopard × Tidiane Mario',kind:'local'},
+ 'mulunge':{title:'Mulunge',desc:'Rebo × Transco Léopard',kind:'local'},
  'auditorat':{title:'Auditorat Diabo',desc:'Transco Léopard',kind:'official',provider:'audiomack',artist:'transco-leopard',slug:'auditorat-diabo'},
- 'grand-monde':{title:'Grand Monde',desc:'Transco Léopard',kind:'official',provider:'audiomack',artist:'transco-leopard',slug:'grand-monde'},
- 'bilolo':{title:'Bilolo',desc:'Transco Léopard',kind:'official',provider:'audiomack',artist:'transco-leopard',slug:'bilolo'},
- 'likolo':{title:'Likolo',desc:'Transco Léopard',kind:'official',provider:'audiomack',artist:'transco-leopard',slug:'likolo'},
+ 'grand-monde':{title:'Grand Monde',desc:'Transco Léopard',kind:'local'},
+ 'bilolo':{title:'Bilolo',desc:'Transco Léopard',kind:'local'},
+ 'likolo':{title:'Likolo',desc:'Transco Léopard',kind:'local'},
  'eloko':{title:'Eloko Oyo',desc:'Fally Ipupa',kind:'official',video:'T4KNVT2w0mU'},
  'yo-pe':{title:'Yo Pe',desc:'Innoss’B',kind:'official',video:'uJpjHW07mwE'},
  'loi':{title:'Loi',desc:'Koffi Olomidé',kind:'official',video:'ETzJwQlXTsE'},
@@ -66,7 +76,7 @@ function showTrack(key,context,custom=null,localPreview=false,range=null){
  if(meta.kind==='none'){audio.removeAttribute('src');audio.load();return}
  if(current==='custom'){const info=custom||editorPreview();const safe=cleanCustom(info);customSource=safe?.url||(((context==='preview'||localPreview)&&customBlob)?customBlob:'');el(p+'TrackName').textContent=info.title||'Ma musique';el(p+'TrackDescription').textContent=customSource.startsWith('blob:')?'Fichier local · préécoute uniquement':safe?'Audio intégré · '+new URL(safe.url).hostname:'Ajoute un MP3 ou une adresse audio';el(p+'VolumeLine').classList.remove('hidden');if(context==='received'){el('receivedAudioSettings').classList.remove('hidden');el('receivedAudioSettings').open=false;}if(customSource){audio.preload=context==='preview'?'metadata':'none';audio.src=customSource}else{audio.removeAttribute('src');audio.load();el(p+'Play').disabled=true;el('trimEditor').classList.add('hidden');status('Choisis une piste audio.')}syncVolume();updateButton();return}
  el(p+'TrackName').textContent=meta.title;el(p+'TrackDescription').textContent=meta.desc+(meta.provider==='audiomack'?' · Audiomack':meta.provider==='apple'?' · aperçu Apple Music':meta.kind==='official'?' · lecteur officiel':'');el(p+'VolumeLine').classList.toggle('hidden',meta.kind!=='local');if(context==='received'){el('receivedAudioSettings').classList.toggle('hidden',meta.kind!=='local');el('receivedAudioSettings').open=false;}
- if(meta.kind==='local'){audio.preload=context==='preview'?'metadata':'none';audio.src='./music/'+current+'.mp3'}else{audio.removeAttribute('src');audio.load();status(meta.provider?'Écoute ce titre directement dans la carte.':'Le lecteur officiel s’ouvre sur demande. Tu peux régler le son dans le lecteur.')}syncVolume();updateButton()
+ if(meta.kind==='local'){audio.preload=context==='preview'?'metadata':'none';audio.src=localSource(current)}else{audio.removeAttribute('src');audio.load();status(meta.provider?'Écoute ce titre directement dans la carte.':'Le lecteur officiel s’ouvre sur demande. Tu peux régler le son dans le lecteur.')}syncVolume();updateButton()
 }
 async function startLocal(quiet=false){if(catalog[current].kind!=='local'||trimInvalid||(current==='custom'&&!customSource))return;if(activeRange&&(audio.currentTime<activeRange.start-.08||audio.currentTime>=activeRange.end-.04))seekToStart();const request=++playRequest;try{audio.volume=quiet?volume*.18:volume;await audio.play();if(request!==playRequest)return;playing=true;status('');updateButton();scheduleTrim();if(mode==='received'&&'mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:el('receivedTrackName').textContent,artist:'Éclat'});navigator.mediaSession.playbackState='playing'}catch{}}}catch{if(request!==playRequest)return;playing=false;status(mode==='received'?'Appuie sur l’icône pour activer le son.':'Appuie sur Écouter pour lancer la musique.');updateButton()}}
 function openOfficial(){
@@ -122,5 +132,5 @@ el('changeMusic').addEventListener('click',openPicker);
 el('removeMusic').addEventListener('click',()=>{setChoice('none');(el('musicPicker')||el('music')).focus({preventScroll:true})});
 if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>{if(mode==='received')startLocal()});navigator.mediaSession.setActionHandler('pause',()=>{playRequest++;audio.pause();playing=false;updateButton()})}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='preview'&&catalog[current].kind==='local'){playRequest++;audio.pause();playing=false;updateButton()}});
-window.EclatMusic={cleanMusic,cleanCustom,cleanTrim,editorTrim,formatTime,sourceFor:(d)=>{const k=cleanMusic(d.music);return k==='custom'?(cleanCustom(d.customMusic)?.url||customBlob):catalog[k].kind==='local'?'./music/'+k+'.mp3':null},editorCustom,editorPreview,canShare,showTrack,stopAll,startLocal,openReceivedAudio,openPicker,kind:k=>catalog[cleanMusic(k)].kind};setCustomVisible();showTrack(el('music').value,'preview');
+window.EclatMusic={cleanMusic,cleanCustom,cleanTrim,editorTrim,formatTime,sourceFor:(d)=>{const k=cleanMusic(d.music);return k==='custom'?(cleanCustom(d.customMusic)?.url||customBlob):catalog[k].kind==='local'?localSource(k):null},editorCustom,editorPreview,canShare,showTrack,stopAll,startLocal,openReceivedAudio,openPicker,kind:k=>catalog[cleanMusic(k)].kind};setCustomVisible();showTrack(el('music').value,'preview');
 })();
