@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Éclat — Une carte pour toi"><meta property="og:description" content="Ouvre ta carte personnalisée, animée et musicale."><meta property="og:image" content="https://gracielmawala-cell.github.io/eclat/partage/christmas.png"><meta property="og:type" content="website"><meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
 <title>Éclat — Cartes de vœux</title>
-<link rel="stylesheet" href="style.css?v=choix-2312a">
+<link rel="stylesheet" href="style.css?v=choix-2312b">
 </head>
 <body>
 <header class="header"><div class="shell head-inner">
@@ -13,7 +13,7 @@
 <div class="header-actions"><button type="button" class="quiet" id="openHistory">Mes cartes</button><a class="quiet guide-link" href="guide.html">Guide</a></div>
 </div></header>
 <main id="studio" class="shell">
-<section class="intro"><div><div class="eyebrow"><span class="spark">✦</span> ATELIER DE CARTES DE VŒUX</div><h1>Un mot qui<br><em>fait toute la différence.</em></h1><p>Personnalise une carte, ajoute ton message et offre un moment de joie.</p></div><div class="season"><span class="season-icon">✧</span><div><strong id="seasonCount">Les fêtes approchent</strong><span>Une pensée, un sourire.</span></div></div></section>
+<section class="intro"><div><div class="eyebrow"><span class="spark">✦</span> ATELIER DE CARTES DE VŒUX</div><h1>Un mot qui<br><em>fait toute la différence.</em></h1><p>Personnalise une carte, ajoute ton message et offre un moment de joie.</p></div></section>
 <div class="workspace">
 <section class="editor panel" aria-label="Personnalisation">
 <div class="panel-head editor-head"><div><h2 id="stepTitle" tabindex="-1">Style de la carte</h2><span class="muted" id="stepDescription">Choisis une occasion et tes couleurs.</span></div><button type="button" class="preview-jump" id="jumpPreview">Voir l’aperçu</button></div>
@@ -22,10 +22,10 @@
 </nav>
 <form id="cardForm" novalidate>
 <section class="wizard-step" id="step1" aria-label="Occasion et couleurs">
-<div id="quickChoices" hidden></div>
-<div class="field"><label for="occasion">Occasion</label><select id="occasion"><option value="christmas">Noël</option><option value="newyear">Nouvel An</option><option value="birthday">Anniversaire</option><option value="thanks">Remerciements</option><option value="celebrate">Félicitations</option></select></div>
+
+<div class="field"><label for="occasion">Pour quelle occasion ?</label><select id="occasion"><option value="" hidden disabled selected>Choisir une occasion</option><option value="christmas">Noël</option><option value="newyear">Nouvel An</option><option value="birthday">Anniversaire</option><option value="thanks">Remerciements</option><option value="celebrate">Félicitations</option></select><div id="events" role="group" aria-label="Occasion" hidden></div></div><div id="quickChoices" hidden></div>
 <div class="field"><label>Style de la carte</label><div class="theme-picker" id="themes" role="group" aria-label="Style de la carte">
-<button type="button" class="theme active" data-theme="rubis" aria-pressed="true"><span class="swatch rubis"><b>✦</b></span><span>Rubis Noël</span></button>
+<button type="button" class="theme" data-theme="rubis" aria-pressed="false"><span class="swatch rubis"><b>✦</b></span><span>Rubis</span></button>
 <button type="button" class="theme" data-theme="forest" aria-pressed="false"><span class="swatch forest"><b>✧</b></span><span>Émeraude</span></button>
 <button type="button" class="theme" data-theme="night" aria-pressed="false"><span class="swatch night"><b>✦</b></span><span>Minuit</span></button>
 <button type="button" class="theme" data-theme="rose" aria-pressed="false"><span class="swatch rose"><b>❋</b></span><span>Rosé</span></button>
@@ -45,15 +45,15 @@
 <label id="photoShareLabel" class="checkline hidden"><input type="checkbox" id="photoShare" checked> Inclure une miniature de la photo dans le lien</label></div>
 </section>
 <section class="wizard-step hidden" id="step3" aria-label="Animation et musique"><div class="form-section-title"><span>Musique et animation</span></div>
-<div class="field"><label for="effect">Animation de la carte</label><select id="effect"><option value="all">Effets 3D adaptés à l’occasion</option><option value="snow">Neige en profondeur</option><option value="crystal">Cristaux glacés</option><option value="sparkle">Étoiles et lumières dorées</option><option value="none">Sans animation</option></select></div>
+<div class="field"><label for="effect">Animation de la carte</label><select id="effect"><option value="" selected disabled hidden>Choisir une animation</option><option value="all">Effets 3D adaptés à l’occasion</option><option value="snow">Neige en profondeur</option><option value="crystal">Cristaux glacés</option><option value="sparkle">Étoiles et lumières dorées</option><option value="none">Sans animation</option></select></div>
 <div class="field music-field"><label for="music">Musique de la carte</label>
-<select id="music">
+<select id="music"><option value="" selected disabled hidden>Choisir une musique</option>
 <option value="none">Sans musique</option>
 <option value="custom">Mon fichier MP3 / piste autorisée</option>
 <optgroup label="Transco Léopard — musique de fond">
 <option value="lelo">Transco Léopard × Tidiane Mario — Lelo</option><option value="mulunge">Rebo × Transco Léopard — Mulunge</option><option value="nde-na-tingamo">Transco Léopard — Nde Na Tingamo</option><option value="grand-monde">Transco Léopard — Grand Monde</option><option value="bilolo">Transco Léopard — Bilolo</option><option value="likolo">Transco Léopard — Likolo</option>
 </optgroup><optgroup label="Noël traditionnel">
-<option selected value="jingle-bells">Jingle Bells · clochettes</option><option value="we-wish">We Wish You a Merry Christmas</option><option value="deck-halls">Deck the Halls</option><option value="o-tannenbaum">Mon beau sapin</option><option value="joy-to-world">Joy to the World</option>
+<option value="jingle-bells">Jingle Bells · clochettes</option><option value="we-wish">We Wish You a Merry Christmas</option><option value="deck-halls">Deck the Halls</option><option value="o-tannenbaum">Mon beau sapin</option><option value="joy-to-world">Joy to the World</option>
 </optgroup><optgroup label="Féérie et piano doux">
 <option value="sugar-plum">Dance of the Sugar Plum Fairy</option><option value="silent-night">Douce nuit (Silent Night)</option><option value="first-noel">The First Noel</option>
 </optgroup><optgroup label="Ambiance congolaise — instrumental original">
@@ -104,7 +104,7 @@
 </section>
 <section class="preview panel" id="apercu" aria-label="Aperçu en direct">
 <div class="preview-head"><div><h2>Aperçu</h2><p>La carte telle qu'elle apparaîtra.</p></div><span class="live"><i></i> En direct</span></div>
-<div class="stage holiday-stage" id="stage" data-theme="rubis"><div class="stage-halo" aria-hidden="true"></div><div class="fx-layer" id="previewFx" aria-hidden="true"></div><div class="art-wrap" id="tiltCard"><canvas id="art" width="840" height="1040" aria-label="Aperçu de la carte personnalisée"></canvas><div class="card-gloss" aria-hidden="true"></div></div><div class="stage-floor" aria-hidden="true"></div></div>
+<div class="stage holiday-stage" id="stage" data-empty="true"><div id="blankCard"><span aria-hidden="true">✉</span><strong id="emptyPrompt">Choisis une occasion et une couleur</strong></div><div class="stage-halo" aria-hidden="true"></div><div class="fx-layer" id="previewFx" aria-hidden="true"></div><div class="art-wrap" id="tiltCard"><canvas id="art" width="840" height="1040" aria-label="Aperçu de la carte personnalisée"></canvas><div class="card-gloss" aria-hidden="true"></div></div><div class="stage-floor" aria-hidden="true"></div></div>
 <div class="preview-foot"><button id="testOpen" class="secondary" type="button"><span aria-hidden="true">✉</span> Tester l'ouverture</button><button id="download" class="secondary" type="button"><span aria-hidden="true">▧</span> Image PNG</button><button id="openVideo" class="secondary" type="button">▶ Vidéo</button></div>
 </section>
 </div>
@@ -173,7 +173,7 @@
 <script src="history.js?v=studio-20261222"></script>
 <script src="video.js?v=background-20261223"></script>
 <script src="festive-3d.js?v=cinema-20261222"></script>
-<script src="app.js?v=choix-2312a"></script>
-<script src="controls.js?v=choix-2312a"></script>
+<script src="app.js?v=choix-2312b"></script>
+<script src="controls.js?v=choix-2312b"></script>
 </body>
 </html>

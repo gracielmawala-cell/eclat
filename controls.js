@@ -102,7 +102,7 @@
         const items = [...child.children].map(opt=>addOption(opt,group,child.label));
         groups.push({el:group,items});
         list.append(group);
-      } else if(child.tagName==='OPTION') addOption(child,list);
+      } else if(child.tagName==='OPTION'&&child.value) addOption(child,list);
     }
     filter();
     trigger.setAttribute('aria-expanded','true');
@@ -138,6 +138,28 @@
     const select=document.getElementById(id);
     const label=document.querySelector('label[for="'+id+'"]');
     if(!select||!label)return;
+    if(id==='occasion'){
+      const group=document.getElementById('events');
+      for(const opt of select.options){
+        if(!opt.value)continue;
+        const b=node('button','event-choice');
+        b.type='button';
+        b.dataset.event=opt.value;
+        const icon=node('span','',config.icons[opt.value]);
+        icon.setAttribute('aria-hidden','true');
+        b.append(icon,document.createTextNode(opt.textContent));
+        b.setAttribute('aria-pressed','false');
+        b.onclick=()=>{
+          select.value=opt.value;
+          select.dispatchEvent(new Event('input',{bubbles:true}));
+          select.dispatchEvent(new Event('change',{bubbles:true}));
+        };
+        group.append(b);
+      }
+      select.onchange=()=>{for(const b of group.children)b.setAttribute('aria-pressed',String(b.dataset.event===select.value))};
+      select.onchange();select.hidden=true;group.hidden=false;label.htmlFor='';
+      return;
+    }
     const trigger=node('button','select-trigger');
     trigger.id=id+'Picker';
     trigger.type='button';
@@ -179,7 +201,7 @@
       const opt=select.selectedOptions[0];
       if(!opt)return;
       icon.textContent=config.icons?.[opt.value]||'♫';
-      value.textContent=display(opt,config);if(summary)summary.textContent=id==='music'?value.textContent.split(' — ').pop():value.textContent;
+      action.hidden=!opt.value; value.textContent=display(opt,config);if(summary&&!opt.value){summary.textContent=id==='music'?'Titres ou sans musique':'Effets ou sans animation';return;}if(summary)summary.textContent=id==='music'?value.textContent.split(' — ').pop():value.textContent;
     }
     select.after(trigger);
     select.hidden=true;
