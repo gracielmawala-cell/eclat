@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="Éclat — Une carte pour toi"><meta property="og:description" content="Ouvre ta carte personnalisée, animée et musicale."><meta property="og:image" content="https://gracielmawala-cell.github.io/eclat/partage/christmas.png"><meta property="og:type" content="website"><meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
 <title>Éclat — Cartes de vœux</title>
-<link rel="stylesheet" href="style.css?v=choix-2312b">
+<link rel="stylesheet" href="style.css?v=scenes-2312c">
 </head>
 <body>
 <header class="header"><div class="shell head-inner">
@@ -16,7 +16,7 @@
 <section class="intro"><div><div class="eyebrow"><span class="spark">✦</span> ATELIER DE CARTES DE VŒUX</div><h1>Un mot qui<br><em>fait toute la différence.</em></h1><p>Personnalise une carte, ajoute ton message et offre un moment de joie.</p></div></section>
 <div class="workspace">
 <section class="editor panel" aria-label="Personnalisation">
-<div class="panel-head editor-head"><div><h2 id="stepTitle" tabindex="-1">Style de la carte</h2><span class="muted" id="stepDescription">Choisis une occasion et tes couleurs.</span></div><button type="button" class="preview-jump" id="jumpPreview">Voir l’aperçu</button></div>
+<div class="panel-head editor-head"><div><h2 id="stepTitle" tabindex="-1">Style de la carte</h2><span class="muted" id="stepDescription">Choisis une occasion et ton modèle.</span></div><button type="button" class="preview-jump" id="jumpPreview">Voir l’aperçu</button></div>
 <nav class="wizard-progress" aria-label="Étapes de création">
 <button type="button" data-step="1" aria-current="step"><i>1</i><span>Style</span></button><button type="button" data-step="2"><i>2</i><span>Message</span></button><button type="button" data-step="3"><i>3</i><span>Musique</span></button><button type="button" data-step="4" disabled><i>4</i><span>Vérifier</span></button>
 </nav>
@@ -24,7 +24,10 @@
 <section class="wizard-step" id="step1" aria-label="Occasion et couleurs">
 
 <div class="field"><label for="occasion">Pour quelle occasion ?</label><select id="occasion"><option value="" hidden disabled selected>Choisir une occasion</option><option value="christmas">Noël</option><option value="newyear">Nouvel An</option><option value="birthday">Anniversaire</option><option value="thanks">Remerciements</option><option value="celebrate">Félicitations</option></select><div id="events" role="group" aria-label="Occasion" hidden></div></div><div id="quickChoices" hidden></div>
-<div class="field"><label>Style de la carte</label><div class="theme-picker" id="themes" role="group" aria-label="Style de la carte">
+<div class="field"><label>Modèle de la carte</label><div class="theme-picker" id="themes" role="group" aria-label="Style de la carte">
+<button type="button" class="theme" data-theme="kin" aria-pressed="false"><canvas class="swatch motif" width="336" height="100" aria-hidden="true"></canvas><span>Kin au soir</span></button>
+<button type="button" class="theme" data-theme="jardin" aria-pressed="false"><canvas class="swatch motif" width="336" height="100" aria-hidden="true"></canvas><span>Jardin</span></button>
+<button type="button" class="theme" data-theme="lune" aria-pressed="false"><canvas class="swatch motif" width="336" height="100" aria-hidden="true"></canvas><span>Clair de lune</span></button>
 <button type="button" class="theme" data-theme="rubis" aria-pressed="false"><span class="swatch rubis"><b>✦</b></span><span>Rubis</span></button>
 <button type="button" class="theme" data-theme="forest" aria-pressed="false"><span class="swatch forest"><b>✧</b></span><span>Émeraude</span></button>
 <button type="button" class="theme" data-theme="night" aria-pressed="false"><span class="swatch night"><b>✦</b></span><span>Minuit</span></button>
@@ -104,7 +107,7 @@
 </section>
 <section class="preview panel" id="apercu" aria-label="Aperçu en direct">
 <div class="preview-head"><div><h2>Aperçu</h2><p>La carte telle qu'elle apparaîtra.</p></div><span class="live"><i></i> En direct</span></div>
-<div class="stage holiday-stage" id="stage" data-empty="true"><div id="blankCard"><span aria-hidden="true">✉</span><strong id="emptyPrompt">Choisis une occasion et une couleur</strong></div><div class="stage-halo" aria-hidden="true"></div><div class="fx-layer" id="previewFx" aria-hidden="true"></div><div class="art-wrap" id="tiltCard"><canvas id="art" width="840" height="1040" aria-label="Aperçu de la carte personnalisée"></canvas><div class="card-gloss" aria-hidden="true"></div></div><div class="stage-floor" aria-hidden="true"></div></div>
+<div class="stage holiday-stage" id="stage" data-empty="true"><div id="blankCard"><span aria-hidden="true">✉</span><strong id="emptyPrompt">Choisis une occasion et un modèle</strong></div><div class="stage-halo" aria-hidden="true"></div><div class="fx-layer" id="previewFx" aria-hidden="true"></div><div class="art-wrap" id="tiltCard"><canvas id="art" width="840" height="1040" aria-label="Aperçu de la carte personnalisée"></canvas><div class="card-gloss" aria-hidden="true"></div></div><div class="stage-floor" aria-hidden="true"></div></div>
 <div class="preview-foot"><button id="testOpen" class="secondary" type="button"><span aria-hidden="true">✉</span> Tester l'ouverture</button><button id="download" class="secondary" type="button"><span aria-hidden="true">▧</span> Image PNG</button><button id="openVideo" class="secondary" type="button">▶ Vidéo</button></div>
 </section>
 </div>
@@ -165,15 +168,16 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="musicAudio" preload="none" loop></audio>
 <script src="music.js?v=kin-20261223-2"></script>
-<script src="share-codec.js?v=kin-20261223-2"></script>
+<script src="share-codec.js?v=scenes-2312c"></script>
 <script src="backend-config.js?v=2"></script>
 <script src="backend.js?v=studio-20261222"></script>
 <script src="analytics.js?v=20261223"></script>
 <script src="voice.js?v=studio-20261222"></script>
 <script src="history.js?v=studio-20261222"></script>
-<script src="video.js?v=background-20261223"></script>
-<script src="festive-3d.js?v=cinema-20261222"></script>
-<script src="app.js?v=choix-2312b"></script>
-<script src="controls.js?v=choix-2312b"></script>
+<script src="video.js?v=scenes-2312c"></script>
+<script src="festive-3d.js?v=scenes-2312c"></script>
+<script src="app.js?v=scenes-2312c"></script>
+<script src="controls.js?v=scenes-2312c"></script>
 </body>
 </html>
+
