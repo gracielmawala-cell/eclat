@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta property="og:title" content="Vortex — Une carte pour toi"><meta property="og:description" content="Ouvre ta carte personnalisée, animée et musicale."><meta property="og:image" content="https://gracielmawala-cell.github.io/eclat/partage/vortex-carte.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
 <title>Vortex — Cartes de vœux</title>
-<link rel="stylesheet" href="style.css?v=steps24">
+<link rel="stylesheet" href="style.css?v=preview24">
 </head>
 <body>
 <header class="header"><div class="shell head-inner">
@@ -17,7 +17,7 @@
 <div class="workspace">
 <section class="editor panel" aria-label="Personnalisation">
 <div class="journey"><div><strong id="counter"></strong><span id="phase"></span></div><progress id="progress" max="15" value="1"></progress></div>
-<div class="panel-head editor-head"><div><h2 id="stepTitle" tabindex="-1" aria-live="polite">L’occasion</h2><span class="muted" id="stepDescription"></span></div><button type="button" class="preview-jump hidden" id="jumpPreview">Aperçu</button></div>
+<div class="panel-head editor-head"><div><h2 id="stepTitle" tabindex="-1" aria-live="polite">L’occasion</h2><span class="muted" id="stepDescription"></span></div><button type="button" class="preview-jump hidden" id="jumpPreview" aria-label="Agrandir l’aperçu de la carte"><span class="mini-frame" aria-hidden="true"><canvas id="miniArt" width="336" height="416"></canvas><span id="miniFx" class="fx-layer"></span></span><span class="mini-label">Aperçu <span aria-hidden="true">⤢</span></span></button></div>
 <form id="cardForm" novalidate>
 <section class="wizard-step hidden" id="step1" aria-labelledby="stepTitle">
 <div class="field"><label for="occasion">Pour quelle occasion ?</label><select id="occasion"><option value="" hidden disabled selected>Choisir une occasion</option><option value="christmas">Noël</option><option value="newyear">Nouvel An</option><option value="birthday">Anniversaire</option><option value="thanks">Remerciements</option><option value="celebrate">Félicitations</option></select><div id="events" role="group" aria-label="Occasion" hidden></div></div>
@@ -45,7 +45,11 @@
 <div class="field"><label for="recipient">Destinataire(s)</label><input id="recipient" maxlength="400" placeholder="Ex. Graciel MAWALA, Marie" required></div><p class="hint recipients-hint">Jusqu'à 10 prénoms, séparés par des virgules.</p>
 </section>
 <section class="wizard-step hidden" id="step6" aria-labelledby="stepTitle">
-<div class="field"><div class="label-line"><label for="message">Ton message</label><button class="text-btn" id="suggest" type="button">✦ Idée de message</button></div><textarea id="message" maxlength="400" rows="4" required placeholder="Ex. Graciel MAWALA vous souhaite de belles fêtes !"></textarea><div class="char"><span id="count">0</span> / 400</div></div>
+<div class="field"><div class="inspiration">
+<div class="tone-row"><label for="tone">Ton du message</label><select id="tone"><option value="all">Tous les tons</option><option value="0">Court</option><option value="1">Touchant</option><option value="2">Drôle</option><option value="3">Romantique</option><option value="4">Spirituel</option></select></div>
+<button id="suggest" type="button"><span aria-hidden="true">✦</span> Générer une idée <span aria-hidden="true">↻</span></button>
+<span role="status" class="idea-status" id="ideaStatus"></span></div>
+<div class="label-line"><label for="message">Ton message</label><button type="button" class="text-btn hidden" id="undoIdea">↶ Texte précédent</button></div><textarea id="message" maxlength="400" rows="4" required placeholder="Ex. Graciel MAWALA vous souhaite de belles fêtes !"></textarea><div class="char"><span id="count">0</span> / 400</div></div>
 </section>
 <section class="wizard-step hidden" id="step7" aria-labelledby="stepTitle">
 <div class="field"><label for="photo">Photo de la carte (facultatif)</label>
@@ -192,7 +196,8 @@
 <script src="history.js?v=studio-20261222"></script>
 <script src="video.js?v=vortex1"></script>
 <script src="festive-3d.js?v=mobile-24a"></script>
-<script src="app.js?v=steps24"></script>
+<script src="app.js?v=preview24"></script>
+<script src="ideas.js?v=preview24"></script>
 <script src="controls.js?v=steps24"></script>
 </body>
 </html>
