@@ -240,8 +240,8 @@ const screens=[null,
  ['Les destinataires','Qui va recevoir ta carte ?'],
  ['Ton message','22 idées pour cette occasion. Tu peux aussi écrire ton texte.'],
  ['La photo','Ajoute une image si tu le souhaites.'],
- ['L’animation','Choisis le mouvement qui accompagne ta carte.'],
- ['La musique','Quel son accompagnera l’ouverture ?'],
+ ['L’animation','Auto adapte les effets à l’occasion. Choisis « Sans animation » pour une carte fixe.'],
+ ['La musique','Les musiques de Noël sont en tête de liste.'],
  ['Ton fichier audio','Importe ta chanson depuis ton appareil.'],
  ['L’extrait musical','Écoute et ajuste le passage à partager.'],
  ['Le message vocal','Ajoute ta voix si tu le souhaites.'],
@@ -288,7 +288,7 @@ function progress(){
  $('phase').textContent=wizardStep<=3?'Style':wizardStep<=7?'Personnalisation':wizardStep<=12?'Ambiance':wizardStep<=14?'Accès':'Vérification';
  const optional={7:!photoImage,12:!EclatVoice.blob()&&!EclatVoice.recording(),13:!$('date').value,14:!$('password').value};
  const editDone=editing&&!(wizardStep===9&&path.includes(11)||wizardStep===10);
- $('wizardNext').textContent=editDone?'Valider':optional[wizardStep]?'Passer cette étape':wizardStep===11?'Valider l’extrait':'Suivant  ›';
+ $('wizardNext').textContent=editDone?'Valider':wizardStep===8&&$('effect').value==='all'?'Continuer en auto':optional[wizardStep]?'Passer cette étape':wizardStep===11?'Valider l’extrait':'Suivant  ›';
 }
 function goStep(n,focus=true){
  if(!journey().includes(n))return;
@@ -321,7 +321,6 @@ function validateStep(i){
   5:(!names.length||names.length>10||names.some(n=>n.length>45))&&'Entre 1 à 10 prénoms de 45 caractères maximum.',
   6:!$('message').value.trim()&&'Écris un message ou choisis une idée.',
   7:$('photoStatus').textContent.startsWith('Chargement')&&'Ta photo est en cours de chargement.',
-  8:!$('effect').value&&'Choisis une animation ou « Sans animation ».',
   9:!$('music').value&&'Choisis une musique ou « Sans musique ».',
   10:!EclatMusic.canShare()&&'Choisis un fichier audio ou indique un lien audio direct.',
   12:EclatVoice.recording()?'Arrête ton enregistrement avant de continuer.':!EclatVoice.consented()&&'Coche la case pour inclure le message vocal ou retire-le.',
@@ -335,6 +334,12 @@ function validateStep(i){
 function validateAll(){return journey().every(validateStep)}
 function checkStyle(){return [1,2,3].every(validateStep)}
 function checkSound(){return journey().filter(i=>[8,9,10].includes(i)).every(validateStep)}
+document.querySelectorAll('#step9 [data-song]').forEach(button=>button.onclick=()=>{
+ const select=$('music');
+ select.value=button.dataset.song;
+ for(const event of ['input','change'])select.dispatchEvent(new Event(event,{bubbles:true}));
+ nextStep();
+});
 function nextStep(){
  if(!validateStep(wizardStep))return;
  const path=journey(),next=path[path.indexOf(wizardStep)+1];

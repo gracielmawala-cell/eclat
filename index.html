@@ -60,23 +60,24 @@
 <label id="photoShareLabel" class="checkline hidden"><input type="checkbox" id="photoShare" checked> Inclure une miniature de la photo dans le lien</label></div>
 </section>
 <section class="wizard-step hidden" id="step8" aria-labelledby="stepTitle">
-<div class="field"><label for="effect">Animation de la carte</label><select id="effect"><option value="" selected disabled hidden>Choisir une animation</option><option value="all">Effets 3D adaptés à l’occasion</option><option value="snow">Neige en profondeur</option><option value="crystal">Cristaux glacés</option><option value="sparkle">Étoiles et lumières dorées</option><option value="none">Sans animation</option></select></div>
+<div class="field"><label for="effect">Animation de la carte · facultatif</label><select id="effect"><option value="all" selected>Auto · selon l’occasion</option><option value="snow">Neige en profondeur</option><option value="crystal">Cristaux glacés</option><option value="sparkle">Étoiles et lumières dorées</option><option value="none">Sans animation</option></select></div>
 </section>
 <section class="wizard-step hidden" id="step9" aria-labelledby="stepTitle">
 <div class="field music-field"><label for="music">Musique de la carte</label>
 <select id="music"><option value="" selected disabled hidden>Choisir une musique</option>
+<optgroup label="Noël · les classiques">
+<option value="jingle-bells">Jingle Bells · clochettes</option><option value="we-wish">We Wish You a Merry Christmas</option><option value="deck-halls">Deck the Halls</option><option value="o-tannenbaum">Mon beau sapin</option><option value="joy-to-world">Joy to the World</option>
+</optgroup><optgroup label="Noël · piano et célesta">
+<option value="sugar-plum">Dance of the Sugar Plum Fairy</option><option value="silent-night">Douce nuit (Silent Night)</option><option value="first-noel">The First Noel</option>
+</optgroup>
 <option value="none">Sans musique</option>
 <option value="custom">Ma musique personnelle</option>
 <optgroup label="Créations originales"><option value="papa-sec">Yobokatshunga — Papa Sec (refrain)</option></optgroup>
 <optgroup label="Transco Léopard — musique de fond">
 <option value="lelo">Transco Léopard × Tidiane Mario — Lelo</option><option value="mulunge">Rebo × Transco Léopard — Mulunge</option><option value="nde-na-tingamo">Transco Léopard — Nde Na Tingamo</option><option value="grand-monde">Transco Léopard — Grand Monde</option><option value="bilolo">Transco Léopard — Bilolo</option><option value="likolo">Transco Léopard — Likolo</option>
-</optgroup><optgroup label="Noël traditionnel">
-<option value="jingle-bells">Jingle Bells · clochettes</option><option value="we-wish">We Wish You a Merry Christmas</option><option value="deck-halls">Deck the Halls</option><option value="o-tannenbaum">Mon beau sapin</option><option value="joy-to-world">Joy to the World</option>
-</optgroup><optgroup label="Féérie et piano doux">
-<option value="sugar-plum">Dance of the Sugar Plum Fairy</option><option value="silent-night">Douce nuit (Silent Night)</option><option value="first-noel">The First Noel</option>
 </optgroup><optgroup label="Ambiance congolaise — instrumental original">
 <option value="fete-kinshasa">Fête à Kinshasa · instrumental Vortex</option>
-</optgroup></select></div><p class="hint">Tu peux aussi choisir « Sans musique » ou « Importer ma musique ».</p>
+</optgroup></select></div><div class="music-edit-actions"><button type="button" class="music-edit-btn" data-song="custom">＋ Importer ma musique</button><button type="button" class="music-edit-btn" data-song="none">Sans musique</button></div>
 </section>
 <section class="wizard-step hidden" id="step10" aria-labelledby="stepTitle">
 <div class="custom-music hidden" id="customMusic">
@@ -196,9 +197,9 @@
 <script src="history.js?v=studio-20261222"></script>
 <script src="video.js?v=vortex1"></script>
 <script src="festive-3d.js?v=mobile-24a"></script>
-<script src="app.js?v=preview24"></script>
+<script src="app.js?v=auto-noel24"></script>
 <script src="ideas.js?v=preview24"></script>
-<script src="controls.js?v=steps24"></script>
+<script src="controls.js?v=auto-noel24"></script>
 </body>
 </html>
 
