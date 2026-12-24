@@ -10,9 +10,9 @@ const localFiles={
   "likolo": "Likolo-2min",
   "nde-na-tingamo": "Nde-Na-Tingamo-2min"
 };
-const localSource=k=>'./music/'+(localFiles[k]||k)+'.mp3';
+const localSource=k=>k==='papa-sec'?'./music/papa-sec.mp3?v=refrain':'./music/'+(localFiles[k]||k)+'.mp3';
 const catalog={
- 'papa-sec':{title:'Papa Sec',desc:'Yobokatshunga',kind:'local'},
+ 'papa-sec':{title:'Papa Sec',desc:'Yobokatshunga · refrain',kind:'local'},
  'nde-na-tingamo':{title:'Nde Na Tingamo',desc:'Transco Léopard',kind:'local'},
  'none':{title:'Sans musique',kind:'none'},
  'custom':{title:'Ma musique',desc:'Fichier ou lien personnel',kind:'local'},
