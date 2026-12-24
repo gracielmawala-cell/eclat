@@ -4,6 +4,8 @@
 (() => {
   if (!window.HTMLDialogElement || typeof HTMLDialogElement.prototype.showModal !== 'function') return;
   const configs = {
+    tone: {title:'Ton du message',icons:{all:'✦',0:'✎',1:'♡',2:'☻',3:'♥',4:'✧'}},
+
     occasion: { title: 'Choisir une occasion', icons: {christmas:'❄',newyear:'✦',birthday:'✺',thanks:'♡',celebrate:'✧'} },
     effect: { title: 'Choisir une animation', icons: {all:'✦',snow:'❄',crystal:'◇',sparkle:'✧',none:'—'}, desc: {all:'Scène en 3D et particules adaptées à l’occasion',snow:'Flocons animés en profondeur',crystal:'Cristaux et reflets glacés',sparkle:'Lumières dorées',none:'Carte fixe, sans particules'}, names:{all:'Auto · selon l’occasion',snow:'Neige en profondeur',crystal:'Cristaux glacés',sparkle:'Étoiles et lumières dorées',none:'Sans animation'} },
     music: {title:'Choisir une musique',search:true,icons:{none:'—',custom:'＋'},names:{custom:'Importer ma musique'},desc:{none:'Aucun son à l’ouverture',custom:'Choisis un fichier depuis ton appareil'}}

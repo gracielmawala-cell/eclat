@@ -6,7 +6,7 @@
  const dayFmt=new Intl.DateTimeFormat('fr-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Africa/Kinshasa'});
  const displayDay=new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',timeZone:'Africa/Kinshasa'});
  const hourFmt=new Intl.DateTimeFormat('fr-FR',{hour:'2-digit',hourCycle:'h23',timeZone:'Africa/Kinshasa'});
- const labels={mobile:'Téléphone',tablet:'Tablette',desktop:'Ordinateur',unknown:'Inconnu',christmas:'Noël',newyear:'Nouvel An',birthday:'Anniversaire',thanks:'Remerciements',celebrate:'Félicitations',none:'Sans musique',custom:'Musique personnelle',other:'Autre',lelo:'Lelo',mulunge:'Mulunge',auditorat:'Auditorat Diabo','grand-monde':'Grand Monde',bilolo:'Bilolo',likolo:'Likolo','eloko':'Eloko Oyo','yo-pe':'Yo Pe',loi:'Loi',yolele:'Yolele','fete-kinshasa':'Fête à Kinshasa','jingle-bells':'Jingle Bells','we-wish':'We Wish You a Merry Christmas','deck-halls':'Deck the Halls','o-tannenbaum':'Mon beau sapin','joy-to-world':'Joy to the World','sugar-plum':'Dance of the Sugar Plum Fairy','silent-night':'Douce nuit','first-noel':'The First Noel'};
+ const labels={android:'Téléphone Android',iphone:'iPhone',mobile:'Téléphone non précisé',tablet:'Tablette',desktop:'Ordinateur',unknown:'Inconnu',christmas:'Noël',newyear:'Nouvel An',birthday:'Anniversaire',thanks:'Remerciements',celebrate:'Félicitations',none:'Sans musique',custom:'Musique personnelle',other:'Autre',lelo:'Lelo',mulunge:'Mulunge',auditorat:'Auditorat Diabo','grand-monde':'Grand Monde',bilolo:'Bilolo',likolo:'Likolo','eloko':'Eloko Oyo','yo-pe':'Yo Pe',loi:'Loi',yolele:'Yolele','fete-kinshasa':'Fête à Kinshasa','jingle-bells':'Jingle Bells','we-wish':'We Wish You a Merry Christmas','deck-halls':'Deck the Halls','o-tannenbaum':'Mon beau sapin','joy-to-world':'Joy to the World','sugar-plum':'Dance of the Sugar Plum Fairy','silent-night':'Douce nuit','first-noel':'The First Noel'};
  let token='',activeRequest=0;
  function dayKey(date){const p=Object.fromEntries(dayFmt.formatToParts(date).filter(v=>v.type!=='literal').map(v=>[v.type,v.value]));return p.year+'-'+p.month+'-'+p.day}
  async function request(path,opts={}){
@@ -23,6 +23,12 @@
   try{const data=await request('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('email').value.trim(),password:$('password').value}});$('password').value='';if(typeof data?.access_token!=='string')throw Error('Connexion non confirmée.');token=data.access_token;
    const admin=await request('/rest/v1/eclat_analytics_admins?select=user_id&limit=1');
    if(!Array.isArray(admin)||!admin.length){await signOut('Ce compte n’a pas accès à l’administration.');return}
+   try {
+    localStorage.setItem('eclat_analytics_off','1');
+    $('device-info').textContent='Tes prochaines visites et actions sur ce navigateur sont exclues des statistiques, même après déconnexion. Sur chaque autre appareil, connecte-toi ici avant de créer tes cartes.';
+   } catch {
+    $('device-info').textContent='Le stockage local est bloqué. Impossible de mémoriser l’exclusion de ce navigateur.';
+   }
    $('login').hidden=true;$('dashboard').hidden=false;$('login-status').textContent='';await load();
   }catch(err){if(token)await signOut('Accès indisponible. Réessaie.');else $('login-status').textContent=err.status===400||err.status===401?'Identifiants incorrects ou compte non activé.':'Connexion indisponible. Réessaie.'}
   finally{$('login-submit').disabled=false}
