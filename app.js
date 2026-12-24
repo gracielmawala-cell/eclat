@@ -26,7 +26,7 @@ const from64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),3200)}
 function recipients(){return $('recipient').value.split(',').map(x=>x.trim()).filter(Boolean)}
 function current(name,placeholder=false){return {occasion:$('occasion').value,theme,sender:$('sender').value.trim()||(placeholder?'Graciel MAWALA':''),recipient:name||recipients()[0]||(placeholder?'Une personne spéciale':''),message:$('message').value.trim()||(placeholder?'Que chaque instant soit rempli de bonheur, de douceur et de beaux souvenirs.': ''),open:$('date').value?new Date($('date').value).toISOString():null,effect:$('effect').value,photo:photoImage&&$('photoShare').checked?photoMini:null,music:EclatMusic.cleanMusic($('music').value),customMusic:$('music').value==='custom'?(placeholder?EclatMusic.editorPreview():EclatMusic.editorCustom()):null,musicTrim:EclatMusic.editorTrim(),hasVoice:!!EclatVoice.blob()}}
-function clean(o){if(!o||typeof o!=='object'||!Object.prototype.hasOwnProperty.call(occasions,o.occasion)||!Object.prototype.hasOwnProperty.call(palettes,o.theme)||typeof o.sender!=='string'||typeof o.recipient!=='string'||typeof o.message!=='string'||o.sender.length>45||o.recipient.length>45||o.message.length>400)throw Error('Carte invalide');return {occasion:o.occasion,theme:o.theme,sender:o.sender,recipient:o.recipient,message:o.message,open:o.open&&Number.isFinite(Date.parse(o.open))?new Date(o.open).toISOString():null,effect:['all','snow','crystal','sparkle','none'].includes(o.effect)?o.effect:'all',photo:typeof o.photo==='string'&&o.photo.length<=4500&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(o.photo)?o.photo:null,music:EclatMusic.cleanMusic(o.music),customMusic:EclatMusic.cleanCustom(o.customMusic),musicTrim:EclatMusic.kind(o.music)==='local'?EclatMusic.cleanTrim(o.musicTrim):null,hasVoice:o.hasVoice===true}}
+function clean(o){if(!o||typeof o!=='object'||!Object.prototype.hasOwnProperty.call(occasions,o.occasion)||!Object.prototype.hasOwnProperty.call(palettes,o.theme)||typeof o.sender!=='string'||typeof o.recipient!=='string'||typeof o.message!=='string'||o.sender.length>45||o.recipient.length>45||o.message.length>400)throw Error('Carte invalide');return {occasion:o.occasion,theme:o.theme,sender:o.sender,recipient:o.recipient,message:o.message,open:o.open&&Number.isFinite(Date.parse(o.open))?new Date(o.open).toISOString():null,effect:['all','snow','crystal','sparkle','none'].includes(o.effect)?o.effect:'all',photo:typeof o.photo==='string'&&o.photo.length<=4500&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(o.photo)?o.photo:null,music:EclatMusic.cleanMusic(o.music),customMusic:EclatMusic.cleanCustom(o.customMusic),musicTrim:EclatMusic.kind(o.music)==='local'?EclatMusic.cleanTrim(o.musicTrim):null,hasVoice:o.hasVoice===true,hasClip:o.music==='custom'&&o.hasClip===true}}
 function rnd(seed){let x=seed>>>0;return()=>((x=(1664525*x+1013904223)>>>0)/4294967296)}
 function star(ctx,x,y,r,color){ctx.beginPath();for(let j=0;j<8;j++){const a=-Math.PI/2+j*Math.PI/4;const k=j%2===0?r:r*.22;ctx.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k)}ctx.closePath();ctx.fillStyle=color;ctx.fill()}
 function branch(c,x,y,angle,scale,p){c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale);c.strokeStyle=p.leaf;c.lineWidth=3;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(120,22,245,6);c.stroke();for(let i=15;i<235;i+=13){for(let sign of [-1,1]){c.globalAlpha=.9;c.lineWidth=2;c.beginPath();c.moveTo(i,4+Math.sin(i*.019)*8);c.quadraticCurveTo(i+15,sign*32,i+32,sign*(37+14*Math.sin(i*.024)));c.stroke();c.globalAlpha=.5;c.beginPath();c.moveTo(i,7);c.lineTo(i+10,sign*29);c.stroke()}}c.globalAlpha=1;c.restore()}
@@ -114,7 +114,7 @@ $('photoDrop').addEventListener('dragover',e=>{e.preventDefault();$('photoDrop')
 $('photoDrop').addEventListener('dragleave',()=>$('photoDrop').classList.remove('dragover'));
 $('photoDrop').addEventListener('drop',e=>{e.preventDefault();$('photoDrop').classList.remove('dragover');importPhoto(e.dataTransfer.files?.[0])});
 $('removePhoto').addEventListener('click',()=>{photoVersion++;photoImage=null;photoMini=null;$('photo').value='';$('photoThumb').removeAttribute('src');show('photoThumb',false);show('removePhoto',false);show('photoShareLabel',false);$('photoDrop').classList.remove('has-photo');photoStatus('JPG, PNG, WebP · jusqu’à 25 Mo');update()});
-function exportPng(canvas,name){canvas.toBlob(blob=>{if(!blob){toast('Impossible de créer le fichier.');return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Eclat-'+(name||'carte').replace(/[^\p{L}\p{N}-]+/gu,'-').slice(0,50)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)},'image/png')}
+function exportPng(canvas,name){canvas.toBlob(blob=>{if(!blob){toast('Impossible de créer le fichier.');return}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Vortex-'+(name||'carte').replace(/[^\p{L}\p{N}-]+/gu,'-').slice(0,50)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)},'image/png')}
 $('download').addEventListener('click',()=>checkStyle()&&exportPng($('art'),recipients()[0]));
 async function keyFor(pass,salt){const material=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:310000},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
 async function tokenFor(data,pass){
@@ -138,7 +138,35 @@ async function unlocked(token,pass){
 async function encodeVoice(blob,pass){if(!blob||blob.size>EclatVoice.MAX_BYTES||!EclatVoice.validType(blob.type))throw Error('Message vocal invalide');const bytes=new Uint8Array(await blob.arrayBuffer());if(!pass)return '1:'+blob.type+':'+b64(bytes);const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await keyFor(pass,salt),cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes)),pack=new Uint8Array(28+cipher.length);pack.set(salt);pack.set(iv,16);pack.set(cipher,28);return '2:'+blob.type+':'+b64(pack)}
 async function decodeVoice(value,pass){const [mode,mime,raw]=value.split(':');if(!EclatVoice.validType(mime)||!raw)throw Error('Message vocal invalide');let bytes=from64(raw);if(mode==='2'){if(!pass)throw Error('Mot de passe requis');const key=await keyFor(pass,bytes.slice(0,16));bytes=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},key,bytes.slice(28)))}else if(mode!=='1'||pass)throw Error('Message vocal invalide');if(bytes.length>EclatVoice.MAX_BYTES)throw Error('Message trop volumineux');return new Blob([bytes],{type:mime})}
 let currentCode=null;
-async function attachVoice(data,pass=''){if(!data.hasVoice)return data;try{if(!currentCode)throw Error();data.voiceBlob=await decodeVoice(await EclatRemote.readVoice(currentCode),pass)}catch{data.voiceUnavailable=true}return data}
+async function encodeClip(file,range,pass){
+ const bytes=await VortexClip.cut(file,range);
+ if(!pass)return '1:'+b64(bytes);
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const key=await keyFor(pass,salt);
+ const cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes));
+ const block=new Uint8Array(28+cipher.length);
+ block.set(salt);block.set(iv,16);block.set(cipher,28);
+ return '2:'+b64(block);
+}
+async function receiveClip(code,pass){
+ const raw=await EclatRemote.readClip(code);
+ if(raw[0] !== (pass?'2':'1'))throw Error('Extrait invalide');
+ let bytes=from64(raw.slice(2));
+ if(pass){
+   const key=await keyFor(pass,bytes.slice(0,16));
+   bytes=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},key,bytes.slice(28)));
+ }
+ return VortexClip.wav(bytes);
+}
+function releaseClip(){
+ if(viewData?.customMusic?.clipUrl)URL.revokeObjectURL(viewData.customMusic.clipUrl);
+}
+
+async function attachVoice(data,pass=''){if(data.hasClip){
+ data.musicTrim=null;data.customMusic=null;
+ try{data.clipBlob=await receiveClip(currentCode,pass)}catch{data.clipUnavailable=true}
+ }
+ if(!data.hasVoice)return data;try{if(!currentCode)throw Error();data.voiceBlob=await decodeVoice(await EclatRemote.readVoice(currentCode),pass)}catch{data.voiceUnavailable=true}return data}
 // La création produit une seule fenêtre de partage. Les anciens liens restent lisibles.
 let shareState={items:[],selected:0,variant:'full',protected:false,remoteFailed:false};
 function shareLink(token){const u=new URL('./',location.href);u.hash=token;u.search='';return u.href}
@@ -191,7 +219,7 @@ $('shareCopy').addEventListener('click',async()=>{
 });
 $('shareNative').addEventListener('click',async()=>{
  const active=activeShare();if(!active||!navigator.share)return;
- try{await navigator.share({title:'Carte de vœux Éclat',text:$('shareCaption').value.trim()||'Une carte de vœux pour toi !',url:active.link});window.EclatAnalytics?.shared(active.item.occasion);$('shareStatus').textContent='Partage terminé.'}catch(err){if(err.name!=='AbortError')$('shareStatus').textContent='Copie le lien ou utilise WhatsApp.'}
+ try{await navigator.share({title:'Carte de vœux Vortex',text:$('shareCaption').value.trim()||'Une carte de vœux pour toi !',url:active.link});window.EclatAnalytics?.shared(active.item.occasion);$('shareStatus').textContent='Partage terminé.'}catch(err){if(err.name!=='AbortError')$('shareStatus').textContent='Copie le lien ou utilise WhatsApp.'}
 });
 let wizardStep=1,furthestStep=1;
 const stepInfo=[null,['Style de la carte','Choisis une occasion et ton modèle.'],['Message et photo','Écris tes vœux et ajoute une photo.'],['Musique et animation','Choisis les effets et le passage musical.'],['Vérification','Relis ta carte et prépare le partage.']];
@@ -222,24 +250,32 @@ goStep(1,false);
 show('remoteNotice',EclatRemote.configured);
 $('cardForm').addEventListener('submit',async e=>{
  e.preventDefault();if(wizardStep!==4){nextStep();return}if(!checkStyle()||!checkSound()||!validateMessage())return;const names=recipients(),pass=$('password').value;
- if(!EclatMusic.canShare()){goStep(3);$('formStatus').textContent='Pour partager ta piste, indique son lien audio HTTPS direct (MP3, WAV, M4A, OGG, AAC ou FLAC). Pour tester ton fichier local, utilise Tester l’ouverture.';return}
+ if(!EclatMusic.canShare()){goStep(3);$('formStatus').textContent='Choisis un fichier audio ou indique un lien audio direct.';return}
  if(!names.length||names.length>10||names.some(n=>n.length>45)){$('formStatus').textContent='Entre 1 à 10 prénoms de 45 caractères maximum.';return}
  if(!$('sender').value.trim()||!$('message').value.trim()){$('formStatus').textContent='Renseigne ton prénom et ton message.';return}
  if(pass&&pass.length<8){$('options').open=true;$('password').focus();$('formStatus').textContent='Le mot de passe doit faire au moins 8 caractères.';return}
- if(EclatVoice.recording()){goStep(3);$('formStatus').textContent='Arrête l’enregistrement avant de générer.';return}if(!EclatVoice.consented()){goStep(3);$('formStatus').textContent='Confirme que tu veux inclure le message vocal, ou retire-le.';return}const voiceBlob=EclatVoice.blob();const data=names.map(name=>current(name));$('generate').disabled=true;$('formStatus').textContent='';beginShare();
+ if(EclatVoice.recording()){goStep(3);$('formStatus').textContent='Arrête l’enregistrement avant de générer.';return}if(!EclatVoice.consented()){goStep(3);$('formStatus').textContent='Confirme que tu veux inclure le message vocal, ou retire-le.';return}const file=EclatMusic.file();const voiceBlob=EclatVoice.blob();const data=names.map(name=>current(name));$('generate').disabled=true;$('formStatus').textContent='';beginShare();
  try{
+  let clip=null;
+  if(file){
+    $('shareSubtitle').textContent='Découpe de la musique sur ton appareil…';
+    clip=await encodeClip(file,data[0].musicTrim,pass);
+    if(!$('shareDialog').open)return;
+    for(const card of data){card.hasClip=true;card.musicTrim=null;card.customMusic=null}
+    $('shareSubtitle').textContent='Envoi de l’extrait et création du lien court…';
+  }
   const voice=voiceBlob?await encodeVoice(voiceBlob,pass):null;
   const jobs=await Promise.all(data.map(async d=>({card:d,token:await tokenFor(d,pass),code:null})));
   while(true){
     await Promise.all(jobs.filter(j=>!j.code).map(async j=>{
-      try{j.code=voice?await EclatRemote.createVoice(j.token,voice):await EclatRemote.create(j.token)}catch{}
+      try{j.code=clip?await EclatRemote.createClip(j.token,clip,voice):voice?await EclatRemote.createVoice(j.token,voice):await EclatRemote.create(j.token)}catch{}
     }));
     if(!$('shareDialog').open)return;
     const failed=jobs.filter(j=>!j.code);
     if(!failed.length)break;
-    show('shareBusy',false);show('shortIssue');show('useLong',!voice);
+    show('shareBusy',false);show('shortIssue');show('useLong',!voice&&!clip);
     $('shareTitle').textContent='Lien court indisponible';
-    $('shareSubtitle').textContent=voice?'Réessaie pour inclure le message vocal.':"Réessaie ou choisis un lien long qui contient la carte.";
+    $('shareSubtitle').textContent=clip?'Envoi de la musique impossible. Réessaie pour inclure ton extrait.':voice?'Réessaie pour inclure le message vocal.':"Réessaie ou choisis un lien long qui contient la carte.";
     const choice=await new Promise(resolve=>{
       const dialog=$('shareDialog');
       const close=()=>finish('cancel');
@@ -255,7 +291,7 @@ $('cardForm').addEventListener('submit',async e=>{
     });
     show('shortIssue',false);
     if(choice==='cancel')return;
-    if(choice==='long'&&!voice)break;
+    if(choice==='long'&&!voice&&!clip)break;
     beginShare();
   }
   const links=await Promise.all(jobs.map(async ({card:d,code,token})=>({
@@ -265,12 +301,15 @@ $('cardForm').addEventListener('submit',async e=>{
   EclatHistory.save(links,!!pass);window.EclatAnalytics?.created(data);finishShare(links,!!pass,links.some(x=>!x.remote));
  }catch(err){
   if($('shareDialog').open)$('shareDialog').close();
-  $('formStatus').textContent=voiceBlob?err.message:'Impossible de générer le lien. Vérifie ton navigateur ou réessaie.';
+  $('formStatus').textContent=file||voiceBlob?err.message:'Impossible de générer le lien. Vérifie ton navigateur ou réessaie.';
  }finally{$('generate').disabled=false}
 });
 function screenViewer(){cancelIntro();clearTimeout(animTimer);EclatVoice.stopPreview();EclatVoice.stop();EclatVoice.clearReceived();EclatMusic.stopAll();show('studio',false);document.querySelector('header').classList.add('hidden');show('viewer');['unlock','waitCard','envelopeWrap','reveal'].forEach(id=>show(id,false));$('viewerError').textContent='';window.scrollTo(0,0)}
-function resetStudio(){cancelIntro();routeVersion++;currentCode=null;EclatVoice.clearReceived();EclatMusic.showTrack($('music').value,'preview');$('viewerFx').replaceChildren();clearInterval(unlockTimer);clearTimeout(animTimer);show('viewer',false);show('studio');document.querySelector('header').classList.remove('hidden');history.replaceState(null,'',location.pathname+location.search);previewMode=false;$('backStudio').textContent='Créer une carte';goStep(wizardStep,false);window.scrollTo(0,0)}
-function beginView(data,preview=false){viewData=data;previewMode=preview;viewImage=null;screenViewer();show('createOwn',!preview);EclatVoice.setupReceived(preview?EclatVoice.blob():data.voiceBlob);if(data.voiceUnavailable){show('receivedVoice');$('receivedVoiceAudio').classList.add('hidden');$('receivedVoiceStatus').textContent='Message vocal indisponible.'}else $('receivedVoiceAudio').classList.remove('hidden');EclatMusic.showTrack(data.music,'received',data.customMusic,preview,data.musicTrim);$('viewer').dataset.theme=data.theme;motionPaused=false;$('viewer').dataset.motion=data.effect==='none'?'off':'on';$('envelope').style.animationPlayState=data.effect==='none'?'paused':'running';$('toggleMotion').setAttribute('aria-pressed','false');$('toggleMotion').textContent='Suspendre les effets';buildEffects($('viewerFx'),data.effect||'all',true,data.occasion);if(data.photo&&!preview)loadImage(data.photo).then(img=>{if(viewData===data){viewImage=img;if(!$('reveal').classList.contains('hidden'))art($('receivedArt'),data,img)}}).catch(()=>{});$('backStudio').textContent=preview?'Retour à l’atelier':'Créer une carte';clearInterval(unlockTimer);if(!preview&&data.open&&Date.parse(data.open)>Date.now()){show('waitCard');$('openDate').textContent=new Date(data.open).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});const tick=()=>{let s=Math.ceil((Date.parse(data.open)-Date.now())/1000);if(s<=0){clearInterval(unlockTimer);show('waitCard',false);ready();return}let days=Math.floor(s/86400);let h=Math.floor(s%86400/3600);let m=Math.floor(s%3600/60);let sec=s%60;$('timer').textContent=days+'j '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s'};tick();unlockTimer=setInterval(tick,1000);return}ready()}
+function resetStudio(){releaseClip();cancelIntro();routeVersion++;currentCode=null;EclatVoice.clearReceived();EclatMusic.showTrack($('music').value,'preview');$('viewerFx').replaceChildren();clearInterval(unlockTimer);clearTimeout(animTimer);show('viewer',false);show('studio');document.querySelector('header').classList.remove('hidden');history.replaceState(null,'',location.pathname+location.search);previewMode=false;$('backStudio').textContent='Créer une carte';goStep(wizardStep,false);window.scrollTo(0,0)}
+function beginView(data,preview=false){
+ releaseClip();
+ if(data.clipBlob)data.customMusic={title:'Musique de la carte',clipUrl:URL.createObjectURL(data.clipBlob)};
+ viewData=data;previewMode=preview;viewImage=null;screenViewer();show('createOwn',!preview);EclatVoice.setupReceived(preview?EclatVoice.blob():data.voiceBlob);if(data.voiceUnavailable){show('receivedVoice');$('receivedVoiceAudio').classList.add('hidden');$('receivedVoiceStatus').textContent='Message vocal indisponible.'}else $('receivedVoiceAudio').classList.remove('hidden');EclatMusic.showTrack(data.music,'received',data.customMusic,preview,data.musicTrim);$('viewer').dataset.theme=data.theme;motionPaused=false;$('viewer').dataset.motion=data.effect==='none'?'off':'on';$('envelope').style.animationPlayState=data.effect==='none'?'paused':'running';$('toggleMotion').setAttribute('aria-pressed','false');$('toggleMotion').textContent='Suspendre les effets';buildEffects($('viewerFx'),data.effect||'all',true,data.occasion);if(data.photo&&!preview)loadImage(data.photo).then(img=>{if(viewData===data){viewImage=img;if(!$('reveal').classList.contains('hidden'))art($('receivedArt'),data,img)}}).catch(()=>{});$('backStudio').textContent=preview?'Retour à l’atelier':'Créer une carte';clearInterval(unlockTimer);if(!preview&&data.open&&Date.parse(data.open)>Date.now()){show('waitCard');$('openDate').textContent=new Date(data.open).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'});const tick=()=>{let s=Math.ceil((Date.parse(data.open)-Date.now())/1000);if(s<=0){clearInterval(unlockTimer);show('waitCard',false);ready();return}let days=Math.floor(s/86400);let h=Math.floor(s%86400/3600);let m=Math.floor(s%3600/60);let sec=s%60;$('timer').textContent=days+'j '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s'};tick();unlockTimer=setInterval(tick,1000);return}ready()}
 
 let introCancel=null;
 const isFestive=()=>viewData?.effect!=='none'&&!!viewData?.occasion&&!motionPaused;
