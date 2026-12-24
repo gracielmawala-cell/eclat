@@ -190,7 +190,7 @@ a.guide-link{display:inline-flex;align-items:center;text-decoration:none}
 .trim-numbers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.trim-numbers label{font-size:12px!important;display:grid;gap:4px}.trim-numbers input{width:100%;min-width:0;font-variant-numeric:tabular-nums}
 .trim-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.trim-actions button{flex:1 1 125px}.received-trim{color:#367451!important;font-weight:700}
 #stepTitle:focus{outline:none}
-@media(max-width:760px){#studio:not([data-step="15"]):not(.show-mobile-preview) #apercu{display:none}#studio[data-step="15"] .workspace{display:flex;flex-direction:column}#studio[data-step="15"] #apercu{order:-1}.wizard-progress{gap:5px}.wizard-progress button{font-size:11px}.wizard-actions .secondary{padding:0 13px}}
+@media(max-width:760px){#studio:not([data-step="13"]):not(.show-mobile-preview) #apercu{display:none}#studio[data-step="13"] .workspace{display:flex;flex-direction:column}#studio[data-step="13"] #apercu{order:-1}.wizard-progress{gap:5px}.wizard-progress button{font-size:11px}.wizard-actions .secondary{padding:0 13px}}
 .trim-editor{padding:0!important;border:0!important;background:transparent!important}
 .trim-trigger{width:100%;justify-content:space-between;gap:10px}
 .trim-trigger span{font-size:11px;font-weight:600;color:#567560;text-align:right}
@@ -348,7 +348,7 @@ a.guide-link{display:inline-flex;align-items:center;text-decoration:none}
   .picker-dialog,.share-dialog,.feature-dialog{max-height:92dvh;padding-bottom:max(15px,env(safe-area-inset-bottom))}
   .picker-option,.select-trigger,.music-edit-btn,.preview-foot button,.reveal-actions .secondary,.music-play{min-height:44px}
   .picker-close,.share-close,.music-play{min-width:44px;min-height:44px}
-  #studio.show-mobile-preview:not([data-step="15"]) .mobile-back{display:block;margin:0 0 10px}
+  #studio.show-mobile-preview:not([data-step="13"]) .mobile-back{display:block;margin:0 0 10px}
   .preview-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   #testOpen{grid-column:1/-1}
   #viewer{padding:max(8px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom))}
@@ -431,7 +431,7 @@ a.guide-link{display:inline-flex;align-items:center;text-decoration:none}
  #studio .editor-head h2{font-size:25px}
  #studio .editor-head .muted{font-size:13px}
  #cardForm .wizard-actions .primary{padding-inline:8px}
- #step13 input{max-width:100%;min-width:0}
+
 }
 @media(max-width:370px){#colors{grid-template-columns:1fr}#studio .editor-head h2{font-size:22px}#cardForm .wizard-actions button{font-size:13px}}
 .mini-frame{display:none}

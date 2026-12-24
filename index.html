@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta property="og:title" content="Vortex — Une carte pour toi"><meta property="og:description" content="Ouvre ta carte personnalisée, animée et musicale."><meta property="og:image" content="https://gracielmawala-cell.github.io/eclat/partage/vortex-carte.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#75142b"><meta name="description" content="Créez votre carte de vœux personnalisée, ouvrez-la en animation et partagez-la.">
 <title>Vortex — Cartes de vœux</title>
-<link rel="stylesheet" href="style.css?v=listen24">
+<link rel="stylesheet" href="style.css?v=direct24">
 </head>
 <body>
 <header class="header"><div class="shell head-inner">
@@ -16,7 +16,7 @@
 <section class="intro"><div><div class="eyebrow"><span class="spark">✦</span> ATELIER DE CARTES DE VŒUX</div><h1>Un mot qui<br><em>fait toute la différence.</em></h1><p>Personnalise une carte, ajoute ton message et offre un moment de joie.</p></div></section>
 <div class="workspace">
 <section class="editor panel" aria-label="Personnalisation">
-<div class="journey"><div><strong id="counter"></strong><span id="phase"></span></div><progress id="progress" max="15" value="1"></progress></div>
+<div class="journey"><div><strong id="counter"></strong><span id="phase"></span></div><progress id="progress" max="13" value="1"></progress></div>
 <div class="panel-head editor-head"><div><h2 id="stepTitle" tabindex="-1" aria-live="polite">L’occasion</h2><span class="muted" id="stepDescription"></span></div><button type="button" class="preview-jump hidden" id="jumpPreview" aria-label="Agrandir l’aperçu de la carte"><span class="mini-frame" aria-hidden="true"><canvas id="miniArt" width="336" height="416"></canvas><span id="miniFx" class="fx-layer"></span></span><span class="mini-label">Aperçu <span aria-hidden="true">⤢</span></span></button></div>
 <form id="cardForm" novalidate>
 <section class="wizard-step hidden" id="step1" aria-labelledby="stepTitle">
@@ -117,13 +117,7 @@
 <label class="checkline hidden" id="voiceShareConsent"><input type="checkbox" id="voiceConsent"> Inclure ce message vocal dans le lien partagé (90 jours maximum).</label><p class="hint">La musique baisse pendant la voix et reprend ensuite. Le micro n'est activé qu’à ta demande. Ne partage pas d’informations privées dans un enregistrement.</p></section>
 </section>
 <section class="wizard-step hidden" id="step13" aria-labelledby="stepTitle">
-<div class="field"><label for="date">Date d'ouverture (facultatif)</label><input id="date" type="datetime-local"><p class="hint">Le décompte suit l’horloge du téléphone. Il ne protège pas le contenu.</p></div>
-</section>
-<section class="wizard-step hidden" id="step14" aria-labelledby="stepTitle">
-<div class="field"><label for="password">Mot de passe du lien (facultatif)</label><input id="password" type="password" minlength="8" maxlength="100" autocomplete="new-password" placeholder="Au moins 8 caractères"><p class="hint">Chiffre le contenu de la carte. Communique le mot de passe séparément.</p></div>
-</section>
-<section class="wizard-step hidden" id="step15" aria-labelledby="stepTitle">
-<div id="recap"></div><p class="hint hidden" id="remoteNotice">Un lien court enregistre une copie sur le serveur et expire au bout de 90 jours. Les cartes protégées sont chiffrées avant leur envoi.</p>
+<div id="recap"></div><p class="hint hidden" id="remoteNotice">Un lien court enregistre une copie sur le serveur et expire au bout de 90 jours. Toute personne ayant le lien peut ouvrir la carte immédiatement.</p>
 </section>
 <div class="wizard-actions"><button type="button" class="secondary hidden" id="wizardBack">‹ Retour</button><button type="button" class="primary" id="wizardNext">Suivant <span aria-hidden="true">›</span></button><button class="primary hidden" id="generate" type="submit">Générer ma carte <span aria-hidden="true">✦</span></button></div>
 <p class="form-status" id="formStatus" role="status"></p>
@@ -191,7 +185,7 @@
   </div>
 </dialog>
 
-<dialog class="feature-dialog" id="historyDialog" aria-labelledby="historyTitle"><div class="feature-head"><h2 id="historyTitle">Mes cartes</h2><button class="share-close" type="button" id="closeHistory" aria-label="Fermer">×</button></div><p><strong id="historyCount">0 carte</strong><span class="hint"> · sur cet appareil</span></p><label for="historySearch">Rechercher une carte</label><input id="historySearch" type="search" placeholder="Destinataire ou occasion"><div id="historyList"></div><p class="hint">Historique local, sans mot de passe enregistré. Retirer une carte de cet historique ne supprime pas son lien partagé.</p></dialog>
+<dialog class="feature-dialog" id="historyDialog" aria-labelledby="historyTitle"><div class="feature-head"><h2 id="historyTitle">Mes cartes</h2><button class="share-close" type="button" id="closeHistory" aria-label="Fermer">×</button></div><p><strong id="historyCount">0 carte</strong><span class="hint"> · sur cet appareil</span></p><label for="historySearch">Rechercher une carte</label><input id="historySearch" type="search" placeholder="Destinataire ou occasion"><div id="historyList"></div><p class="hint">Historique local. Retirer une carte de cet historique ne supprime pas son lien partagé.</p></dialog>
 <dialog class="feature-dialog" id="videoDialog" aria-labelledby="videoTitle"><div class="feature-head"><h2 id="videoTitle">Exporter en vidéo</h2><button class="share-close" type="button" id="videoClose" aria-label="Fermer">×</button></div><label for="videoDuration">Durée minimale</label><select id="videoDuration"><option value="10">10 secondes</option><option value="15" selected>15 secondes</option><option value="25">25 secondes</option></select><label class="checkline"><input id="videoSound" type="checkbox" checked> Inclure la musique et le message vocal</label><p class="hint" id="videoHint">La voix est conservée en entier. Le format MP4 ou WebM dépend du navigateur.</p><progress id="videoProgress" value="0" max="100"></progress><p id="videoStatus" class="hint" role="status">L’export se fait sur ton appareil, en temps réel.</p><div class="voice-actions"><button type="button" id="videoStart" class="primary">Créer la vidéo</button><button type="button" id="videoCancel" class="music-edit-btn hidden">Annuler</button></div><a id="videoDownload" class="primary hidden" download>Télécharger la vidéo</a></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="musicAudio" preload="none" loop></audio>
@@ -205,7 +199,7 @@
 <script src="history.js?v=studio-20261222"></script>
 <script src="video.js?v=vortex1"></script>
 <script src="festive-3d.js?v=mobile-24a"></script>
-<script src="app.js?v=auto-noel24"></script>
+<script src="app.js?v=direct24"></script>
 <script src="ideas.js?v=preview24"></script>
 <script src="controls.js?v=listen24"></script>
 </body>
