@@ -12,6 +12,7 @@ const localFiles={
 };
 const localSource=k=>'./music/'+(localFiles[k]||k)+'.mp3';
 const catalog={
+ 'papa-sec':{title:'Papa Sec',desc:'Yobokatshunga',kind:'local'},
  'nde-na-tingamo':{title:'Nde Na Tingamo',desc:'Transco Léopard',kind:'local'},
  'none':{title:'Sans musique',kind:'none'},
  'custom':{title:'Ma musique',desc:'Fichier ou lien personnel',kind:'local'},

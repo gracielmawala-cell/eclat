@@ -8,7 +8,7 @@
   const occasions = ['christmas','newyear','birthday','thanks','celebrate'];
   const themes = ['rubis','forest','night','rose','cream','frost','kin','lune','jardin'];
   const effects = ['all','snow','crystal','sparkle','none'];
-  const music = ['jingle-bells','none','custom','we-wish','deck-halls','o-tannenbaum','joy-to-world','sugar-plum','silent-night','first-noel','fete-kinshasa','lelo','mulunge','auditorat','grand-monde','eloko','yo-pe','loi','yolele','bilolo','likolo','nde-na-tingamo'];
+  const music = ['jingle-bells','none','custom','we-wish','deck-halls','o-tannenbaum','joy-to-world','sugar-plum','silent-night','first-noel','fete-kinshasa','lelo','mulunge','auditorat','grand-monde','eloko','yo-pe','loi','yolele','bilolo','likolo','nde-na-tingamo','papa-sec'];
   function encode64(bytes) {
     let s = '';
     for (let i=0; i<bytes.length; i+=8192) s += String.fromCharCode(...bytes.subarray(i,i+8192));
