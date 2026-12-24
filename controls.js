@@ -44,6 +44,99 @@
   let active = null;
   let entries = [];
   let groups = [];
+  // Keep the pending audition separate from the editor's audio and trim range.
+  const bar=node('div','audition');
+  const toggle=node('button','audition-toggle','▶');
+  const info=node('div','audition-info');
+  const track=node('strong','','Touche un titre pour l’écouter');
+  const state=node('small','','Écoute avant de valider');
+  const confirm=node('button','audition-save','Valider');
+  toggle.type=confirm.type='button';
+  track.setAttribute('aria-live','polite');
+  state.setAttribute('role','status');
+  info.append(track,state);
+  bar.append(toggle,info,confirm);
+  bar.hidden=true;
+  dialog.append(bar);
+  let pending=null;
+  function discard(){
+    const old=pending;
+    pending=null;
+    if(old){
+      old.icon.textContent='▶';
+      old.player.pause();
+      old.player.removeAttribute('src');
+      old.player.load();
+      old.player.remove();
+    }
+    toggle.disabled=confirm.disabled=true;
+    toggle.textContent='▶';
+    toggle.setAttribute('aria-label','Écouter');
+    track.textContent='Touche un titre pour l’écouter';
+    state.textContent='Écoute avant de valider';
+  }
+  function choose(value){
+    const select=active.select;
+    discard();
+    if(select.value!==value){
+      select.value=value;
+      select.dispatchEvent(new Event('input',{bubbles:true}));
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    dialog.close();
+  }
+  function renderPlayer(){
+    if(!pending)return;
+    const {player,icon,failed,started}=pending;
+    const playing=!player.paused&&!failed;
+    toggle.textContent=icon.textContent=playing?'Ⅱ':'▶';
+    toggle.setAttribute('aria-label',playing?'Pause':'Écouter');
+    confirm.disabled=failed||!started;
+    state.textContent=failed?'Lecture impossible. Réessaie.':!started?'Chargement…':player.ended?'Écoute terminée':playing?'En lecture':'En pause';
+  }
+  function play(){
+    const item=pending;
+    if(!item)return;
+    if(item.failed){item.failed=false;item.player.load()}
+    item.player.play().catch(err=>{
+      if(pending!==item||err.name==='AbortError')return;
+      item.failed=true;renderPlayer();
+    });
+    renderPlayer();
+  }
+  function togglePlaying(){
+    if(!pending)return;
+    if(pending.player.paused||pending.failed)play();
+    else pending.player.pause();
+  }
+  function listen(item,label,icon){
+    if(item===pending?.item){togglePlaying();return}
+    discard();
+    EclatMusic.stopAll();
+    const player=document.createElement('audio');
+    player.hidden=true;
+    player.volume=.65;
+    bar.append(player);
+    const draft={item,player,icon,started:false,failed:false};
+    pending=draft;
+    for(const row of entries)row.button.setAttribute('aria-pressed',String(item===row));
+    track.textContent=label;
+    toggle.disabled=false;
+    for(const event of ['playing','pause','ended','error']){
+      player.addEventListener(event,()=>{
+        if(pending!==draft)return;
+        if(event==='playing')draft.started=true;
+        if(event==='error')draft.failed=true;
+        renderPlayer();
+      });
+    }
+    player.src=EclatMusic.sourceFor({music:item.value});
+    play();
+  }
+  toggle.onclick=togglePlaying;
+  confirm.onclick=()=>{if(pending&&!confirm.disabled)choose(pending.item.value)};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pending?.player.pause()});
+  window.addEventListener('pagehide',()=>pending?.player.pause());
   const controls = {};
   const display = (opt,config) => config.names?.[opt.value] || opt.textContent.trim();
   const filter = () => {
@@ -59,6 +152,9 @@
   };
   function openPicker(select,config,trigger) {
     active = {select,config,trigger};
+    discard();
+    const isMusic=select.id==='music';
+    bar.hidden=!isMusic;
     title.textContent = config.title;
     searchWrap.hidden = !config.search;
     search.value = '';
@@ -81,11 +177,11 @@
       check.setAttribute('aria-hidden','true');
       button.append(icon,text,check);
       const item = {button,key:normal([label,opt.textContent,desc||'',group].join(' ')),value:opt.value};
-      button.addEventListener('click',() => {
-        select.value=opt.value;
-        select.dispatchEvent(new Event('input',{bubbles:true}));
-        select.dispatchEvent(new Event('change',{bubbles:true}));
-        dialog.close();
+      const song=isMusic&&opt.value!=='custom'&&opt.value!=='none';
+      if(song)icon.textContent='▶';
+      button.addEventListener('click',()=>{
+        if(song)listen(item,label,icon);
+        else choose(opt.value);
       });
       container.append(button);
       entries.push(item);
@@ -114,6 +210,7 @@
     if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) dialog.close();
   }});
   dialog.addEventListener('close',()=> {
+    discard();
     document.documentElement.classList.remove('picker-open');
     if(active) {
       const t=active.trigger;
