@@ -74,7 +74,7 @@ function officialWrap(prefix){return el(prefix+'Official')}
 function openPicker(){const picker=el('musicPicker')||el('music');picker.scrollIntoView({block:'center',behavior:'instant'});picker.focus({preventScroll:true});if(picker.id==='musicPicker')picker.click();else if(typeof picker.showPicker==='function'){try{picker.showPicker()}catch{}}}
 function setChoice(key){const select=el('music');select.value=key;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));}
 function clearOfficial(prefix){const wrap=officialWrap(prefix);wrap.replaceChildren();delete wrap.dataset.provider;wrap.classList.add('hidden')}
-function stopAll(){clearTimer();playRequest++;audio.pause();if('mediaSession' in navigator){try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch{}}try{audio.currentTime=0}catch{};for(const p of ['preview','received']){clearOfficial(p);const b=el(p+'Play');b.setAttribute('aria-pressed','false');b.textContent='▶';b.setAttribute('aria-label','Écouter la musique');el(p+'MusicStatus').textContent=''}playing=false}
+function stopAll(){introActive=false;clearTimer();playRequest++;audio.pause();if('mediaSession' in navigator){try{navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState='none'}catch{}}try{audio.currentTime=0}catch{};for(const p of ['preview','received']){clearOfficial(p);const b=el(p+'Play');b.setAttribute('aria-pressed','false');b.textContent='▶';b.setAttribute('aria-label','Écouter la musique');el(p+'MusicStatus').textContent=''}playing=false}
 function syncVolume(){for(const p of ['preview','received']){el(p+'Volume').value=Math.round(volume*100);el(p+'VolumeValue').textContent=Math.round(volume*100)+' %'}audio.volume=volume}
 function status(t){el(panel()+'MusicStatus').textContent=t}
 function updateButton(){const meta=catalog[current],btn=el(panel()+'Play');const open=meta.kind==='official'?!officialWrap(panel()).classList.contains('hidden'):playing;btn.textContent=open?(meta.kind==='official'?'×':'Ⅱ'):'▶';btn.setAttribute('aria-pressed',String(open));if(mode==='received'&&meta.kind==='local'){btn.textContent=open?'🔊':'🔇';btn.setAttribute('title',open?'Couper la musique':'Activer la musique');btn.setAttribute('aria-label',open?'Couper la musique':'Activer la musique');return}btn.removeAttribute('title');btn.setAttribute('aria-label',open?(meta.kind==='official'?'Fermer le lecteur officiel':'Mettre la musique en pause'):(meta.kind==='official'?'Ouvrir le lecteur officiel':'Écouter la musique'))}
@@ -85,7 +85,21 @@ function showTrack(key,context,custom=null,localPreview=false,range=null){
  el(p+'TrackName').textContent=meta.title;el(p+'TrackDescription').textContent=meta.desc+(meta.provider==='audiomack'?' · Audiomack':meta.provider==='apple'?' · aperçu Apple Music':meta.kind==='official'?' · lecteur officiel':'');el(p+'VolumeLine').classList.toggle('hidden',meta.kind!=='local');if(context==='received'){el('receivedAudioSettings').classList.toggle('hidden',meta.kind!=='local');el('receivedAudioSettings').open=false;}
  if(meta.kind==='local'){audio.preload=context==='preview'?'metadata':'none';audio.src=localSource(current)}else{audio.removeAttribute('src');audio.load();status(meta.provider?'Écoute ce titre directement dans la carte.':'Le lecteur officiel s’ouvre sur demande. Tu peux régler le son dans le lecteur.')}syncVolume();updateButton()
 }
-async function startLocal(quiet=false){if(catalog[current].kind!=='local'||trimInvalid||(current==='custom'&&!customSource))return;if(activeRange&&(audio.currentTime<activeRange.start-.08||audio.currentTime>=activeRange.end-.04))seekToStart();const request=++playRequest;try{audio.volume=quiet?volume*.18:volume;await audio.play();if(request!==playRequest)return;playing=true;status('');updateButton();scheduleTrim();if(mode==='received'&&'mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:el('receivedTrackName').textContent,artist:'Vortex'});navigator.mediaSession.playbackState='playing'}catch{}}}catch{if(request!==playRequest)return;playing=false;status(mode==='received'?'Appuie sur l’icône pour activer le son.':'Appuie sur Écouter pour lancer la musique.');updateButton()}}
+let introActive=false;
+function prepareIntro(){
+ introActive=true;
+ playRequest++;
+ audio.pause();
+ if(catalog[current].kind!=='local'||!audio.hasAttribute('src'))return;
+ audio.preload='auto';
+ if(audio.readyState===0)audio.load();
+ else seekToStart();
+}
+function afterIntro(){
+ introActive=false;
+ startLocal();
+}
+async function startLocal(){if(introActive||catalog[current].kind!=='local'||trimInvalid||(current==='custom'&&!customSource))return;if(activeRange&&(audio.currentTime<activeRange.start-.08||audio.currentTime>=activeRange.end-.04))seekToStart();const request=++playRequest;try{audio.volume=volume;await audio.play();if(request!==playRequest)return;playing=true;status('');updateButton();scheduleTrim();if(mode==='received'&&'mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:el('receivedTrackName').textContent,artist:'Vortex'});navigator.mediaSession.playbackState='playing'}catch{}}}catch{if(request!==playRequest)return;playing=false;status(mode==='received'?'Appuie sur l’icône pour activer le son.':'Appuie sur Écouter pour lancer la musique.');updateButton()}}
 function openReceivedAudio(){}
 function toggle(){
  const meta=catalog[current];if(meta.kind==='none')return;
@@ -107,6 +121,6 @@ el('listenTrim').addEventListener('click',()=>{if(mode!=='preview'||trimDuration
 el('resetTrim').addEventListener('click',()=>{resetRange();try{audio.currentTime=0}catch{}});
 if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('play',()=>{if(mode==='received')startLocal()});navigator.mediaSession.setActionHandler('pause',()=>{playRequest++;audio.pause();playing=false;updateButton()})}catch{}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='preview'&&catalog[current].kind==='local'){playRequest++;audio.pause();playing=false;updateButton()}});
-window.EclatMusic={file,cleanMusic,cleanCustom,cleanTrim,editorTrim,formatTime,sourceFor:(d)=>{const k=cleanMusic(d.music);return k==='custom'?(d.customMusic?.clipUrl||cleanCustom(d.customMusic)?.url||customBlob):catalog[k].kind==='local'?localSource(k):null},editorCustom,editorPreview,canShare,showTrack,stopAll,startLocal,openReceivedAudio,openPicker,kind:k=>catalog[cleanMusic(k)].kind};setCustomVisible();showTrack(el('music').value,'preview');
+window.EclatMusic={file,cleanMusic,cleanCustom,cleanTrim,editorTrim,formatTime,sourceFor:(d)=>{const k=cleanMusic(d.music);return k==='custom'?(d.customMusic?.clipUrl||cleanCustom(d.customMusic)?.url||customBlob):catalog[k].kind==='local'?localSource(k):null},editorCustom,editorPreview,canShare,showTrack,stopAll,prepareIntro,afterIntro,startLocal,openReceivedAudio,openPicker,kind:k=>catalog[cleanMusic(k)].kind};setCustomVisible();showTrack(el('music').value,'preview');
 })();
 

@@ -28,7 +28,7 @@ function audio(){
   if(id.startsWith('bell')){const i=Number(id.slice(4));bell([523.25,587.33,659.25,783.99,698.46,880][i%6],i%2?.5:-.5)}
  }
  const gain=()=>g.gain.setTargetAtTime(muted?0:volume*.45,c.currentTime,.04);
- return {cue,resume:()=>c.resume().catch(()=>{}),mute(v){muted=v;gain()},volume(v){volume=v;gain()},close(){try{g.gain.setTargetAtTime(0,c.currentTime,.02);setTimeout(()=>c.close().catch(()=>{}),100)}catch{}}};
+ return {cue,resume:()=>c.resume().catch(()=>{}),mute(v){muted=v;gain()},volume(v){volume=v;gain()},close(){try{g.disconnect();c.close().catch(()=>{})}catch{}}};
 }
 /* Glyph outlines derived from Montserrat Bold.
 Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
