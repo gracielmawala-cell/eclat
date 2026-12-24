@@ -7,7 +7,7 @@
   const decoder = new TextDecoder('utf-8', { fatal: true });
   const occasions = ['christmas','newyear','birthday','thanks','celebrate'];
   const themes = ['rubis','forest','night','rose','cream','frost','kin','lune','jardin'];
-  const effects = ['all','snow','crystal','sparkle','none'];
+  const effects = ['all','snow','crystal','sparkle','none','monument','midnight'];
   const music = ['jingle-bells','none','custom','we-wish','deck-halls','o-tannenbaum','joy-to-world','sugar-plum','silent-night','first-noel','fete-kinshasa','lelo','mulunge','auditorat','grand-monde','eloko','yo-pe','loi','yolele','bilolo','likolo','nde-na-tingamo','papa-sec','noel-kin','etoile-noel','minuit-fleuve','bougies'];
   function encode64(bytes) {
     let s = '';
