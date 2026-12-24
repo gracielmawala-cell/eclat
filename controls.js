@@ -8,7 +8,7 @@
 
     occasion: { title: 'Choisir une occasion', icons: {christmas:'❄',newyear:'✦',birthday:'✺',thanks:'♡',celebrate:'✧'} },
     effect: { title: 'Choisir une animation', icons: {monument:'◆',midnight:'✺',all:'✦',none:'—'}, desc: {monument:'Lettres en relief, sol miroir et ciel de fête',midnight:'Compte à rebours, or et feux d’artifice',all:'Introduction adaptée à l’occasion',none:'Carte fixe, sans particules'}, names:{all:'Auto · selon l’occasion',none:'Sans animation'} },
-    music: {title:'Choisir une musique',search:true,icons:{none:'—',custom:'＋'},names:{custom:'Importer ma musique'},desc:{'we-wish':'Clochettes · instrumental','noel-soukous':'Guitares et grelots · instrumental',none:'Aucun son à l’ouverture',custom:'Choisis un fichier depuis ton appareil'}}
+    music: {title:'Choisir une musique',search:true,icons:{none:'—',custom:'＋'},names:{custom:'Importer ma musique'},desc:{"wish-choir":"Chorale en anglais · spinningmerkaba","we-wish":"Clochettes",'noel-soukous':'Guitares et grelots · instrumental',none:'Aucun son à l’ouverture',custom:'Choisis un fichier depuis ton appareil'}}
   };
   const node = (tag, cls, content) => {
     const e = document.createElement(tag);
@@ -286,14 +286,6 @@
     select.addEventListener('change',sync);
     trigger.addEventListener('click',()=>openPicker(select,config,trigger));
     sync();
-    if(id==='music'){
-      const wish=document.getElementById('wishListen');
-      wish.hidden=false;
-      wish.onclick=()=>{
-        openPicker(select,config,trigger);
-        entries.find(row=>row.value==='we-wish')?.button.click();
-      };
-    }
     controls[id]=trigger;
   });
 })();
