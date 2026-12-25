@@ -12,6 +12,7 @@ const localFiles={
 };
 const localSource=k=>k==='papa-sec'?'./music/papa-sec.mp3?v=audio24b':'./music/'+(localFiles[k]||k)+'.mp3';
 const catalog={
+ 'melodie-fete':{title:'Mélodie de fête',desc:'Instrumental dansant · 1 min',kind:'local'},
  'noel-soukous':{title:'Noël en soukous',desc:'Guitares et grelots · instrumental',kind:'local'},
  'noel-kin':{title:'Noël à Kinshasa',desc:'Rumba de Noël · instrumental',kind:'local'},
  'etoile-noel':{title:'Étoile de Noël',desc:'Valse de Noël · instrumental',kind:'local'},
